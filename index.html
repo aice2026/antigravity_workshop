@@ -10193,10 +10193,11 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
       return { byIndex, unplaced, mainIdx, followupIdx };
     }
 
-    function renderActionItem(stepId, stepNum, keySuffix, num, action, talkOpen, promptMeta, inlinePrompts = [], beforePromptHtml = '') {
+    function renderActionItem(stepId, stepNum, keySuffix, num, action, talkOpen, promptMeta, inlinePrompts = [], beforePromptHtml = '', isActiveCell = false) {
       const actType = Object.hasOwn(VALID_ACTION_TYPES, action.type) ? action.type : 'click';
       const actTag = action.tag || actType.toUpperCase();
       const actKey = `${stepId}:${keySuffix}`;
+      const isActDone = doneActions.has(actKey);
       const isSshAlt = keySuffix.startsWith('ssh-');
       const pointLabel = isSshAlt ? `${stepNum}.S${num}` : `${stepNum}.${num}`;
       const actionDomId = `action-${stepId}-${keySuffix}`;
@@ -10218,6 +10219,7 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
       const cmdId = `cmd-${stepId}-${keySuffix}`;
       const snipId = `snip-${stepId}-${keySuffix}`;
       const sayBtnName = hasSay ? registerUniqueBtnName(`${scope} · Talk Track`) : '';
+      const actDoneBtnName = registerUniqueBtnName(`${scope} · Check Off Action`);
       const snippetLabelText = action.snippetLabel ? rewriteSeqText(action.snippetLabel, promptMeta) : '';
       const snipBtnName = hasSnippet ? registerUniqueBtnName(`Snippet ${cmdTag} · ${snippetLabelText || 'Copy'}`) : '';
       const inlinePromptsHtml = inlinePrompts.length
@@ -10246,8 +10248,15 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
       }
 
       return `
-        <li class="action-item act-type-${actType}${inlinePrompts.length ? ' has-inline-prompt' : ''}" id="${esc(actionDomId)}" data-point-id="${esc(pointLabel)}">
-          <span class="action-num" aria-label="Step ${esc(pointLabel)}">${esc(pointLabel)}</span>
+        <li class="action-item act-type-${actType}${inlinePrompts.length ? ' has-inline-prompt' : ''}${isActiveCell ? ' is-active-cell' : ''}${isActDone ? ' is-act-done' : ''}" id="${esc(actionDomId)}" data-step-id="${esc(stepId)}" data-act-key="${esc(actKey)}" data-key-suffix="${esc(keySuffix)}" data-point-id="${esc(pointLabel)}">
+          <button class="action-num ${isActDone ? 'is-act-done' : ''}" type="button"
+                  data-toggle-act-done="${esc(actKey)}"
+                  data-step-id="${esc(stepId)}"
+                  data-point-label="${esc(pointLabel)}"
+                  data-btn-name="${esc(actDoneBtnName)}"
+                  aria-pressed="${isActDone}"
+                  aria-label="${isActDone ? `Action ${esc(pointLabel)} completed — click to unmark` : `Mark action ${esc(pointLabel)} complete and spotlight the next cell`}"
+                  data-tip="${isActDone ? `Action ${esc(pointLabel)} checked off. Click again to unmark.` : `Click to check off ${esc(pointLabel)} and automatically advance focus to the next cell.`}">${isActDone ? `✓ ${esc(pointLabel)}` : esc(pointLabel)}</button>
           <div class="action-main">
             <div class="action-top">
               <div class="action-title-wrap">
@@ -10261,7 +10270,7 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
                 </button>
               ` : ''}
             </div>
-            ${action.detail ? `<div class="action-detail act-text">${escInline(action.detail, { scope, promptMeta })}</div>` : ''}
+            ${action.detail ? `<div class="action-detail act-text">${renderFocusableProse(action.detail, { scope, promptMeta })}</div>` : ''}
             ${guiText ? `
               <div class="act-gui-box gui-box os-gui-${esc(activeOsSpec.key)}" data-gui-os="${esc(activeOsSpec.key)}">
                 <div class="act-gui-head">
@@ -10551,6 +10560,15 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
       const phaseBadgeHtml = step.isLiveFinale
         ? '<span class="phase-badge-finale">Live Finale · Audience Prompt</span>'
         : '<span class="phase-badge-prerun">Pre-Run · Host Showcase</span>';
+      const isCurrentStep = currentVisibleStepId === step.id || (!currentVisibleStepId && stepNum === 1);
+      const storedCellKey = activeStepCells.get(step.id);
+      let activeCellKey = '';
+      if (storedCellKey !== undefined && Number(storedCellKey) < visibleActions.length) {
+        activeCellKey = String(storedCellKey);
+      } else if (visibleActions.length) {
+        const firstUndone = visibleActions.findIndex((_, i) => !doneActions.has(`${step.id}:${i}`));
+        activeCellKey = String(firstUndone >= 0 ? firstUndone : 0);
+      }
 
       const continueText = step.nextStepId
         ? (checked ? `✓ Completed · Continue to Step ${step.nextStepNum} →` : `✓ Complete Step ${stepNum} & Continue to Step ${step.nextStepNum} →`)
@@ -10560,7 +10578,7 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
         : `Mark final Step ${stepNum} complete and view your Completion Celebration and Next-Day Takeaways.`;
 
       return `
-        <article class="step-card ${checked ? 'is-done' : ''} ${step.isLiveFinale ? 'is-live-finale' : ''}" id="step-${step.id}" data-step-id="${esc(step.id)}" data-step-num="${stepNum}">
+        <article class="step-card ${checked ? 'is-done' : ''} ${isCurrentStep ? 'is-current-step' : ''} ${step.isLiveFinale ? 'is-live-finale' : ''}" id="step-${step.id}" data-step-id="${esc(step.id)}" data-step-num="${stepNum}">
           <div class="step-head">
             <div class="step-head-left">
               <div class="step-badges">
@@ -10584,7 +10602,7 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
             <!-- Beat 1: What You Will Accomplish -->
             <div class="step-goal-box">
               <span class="beat-label">What You Will Accomplish</span>
-              <p class="step-goal step-objective">${escInline(step.goal, { scope: `Step ${stepNum} Goal`, promptMeta })}</p>
+              <p class="step-goal step-objective">${renderFocusableProse(step.goal, { scope: `Step ${stepNum} Goal`, promptMeta })}</p>
             </div>
 
             <!-- Beat 2: Readiness Check (only when step has prerequisites) -->
@@ -10612,7 +10630,7 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
                   ` : ''}
                 </div>
                 <ol class="action-list">
-                  ${visibleActions.map((a, idx) => renderActionItem(step.id, stepNum, String(idx), idx + 1, a, talkOpen, promptMeta, actionPromptsMap.get(idx) || [], idx === mainIdx ? finaleBuilderHtml : '')).join('')}
+                  ${visibleActions.map((a, idx) => renderActionItem(step.id, stepNum, String(idx), idx + 1, a, talkOpen, promptMeta, actionPromptsMap.get(idx) || [], idx === mainIdx ? finaleBuilderHtml : '', String(idx) === activeCellKey)).join('')}
                 </ol>
                 ${sshHiddenActions.length ? `
                   <details class="ssh-callout">
@@ -11451,6 +11469,11 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
       clone.querySelectorAll('.modal-backdrop.open, .dropdown-pop.open, .combo-menu.open, .os-picker-menu.open, .checkpoint-tab-panel.open').forEach(el => el.classList.remove('open'));
       clone.querySelectorAll('.focus-target-arrive, .prompt-spotlight, .btn-copied, .is-listening').forEach(el => el.classList.remove('focus-target-arrive', 'prompt-spotlight', 'btn-copied', 'is-listening'));
       clone.querySelectorAll('.tt-sent.tt-done, .tt-sent.tt-next').forEach(el => el.classList.remove('tt-done', 'tt-next'));
+      clone.querySelectorAll('.is-act-done').forEach(el => el.classList.remove('is-act-done'));
+      clone.querySelectorAll('button.action-num[data-point-label]').forEach(btn => {
+        btn.textContent = btn.getAttribute('data-point-label') || '';
+        btn.setAttribute('aria-pressed', 'false');
+      });
       clone.querySelectorAll('.finale-input').forEach(inp => { inp.value = ''; inp.setAttribute('value', ''); });
       clone.querySelectorAll('.finale-preset-chip.is-active').forEach(ch => ch.classList.remove('is-active'));
       const cloneSpec = getFinaleSpec(state.activeTab, getCtx());
@@ -12642,6 +12665,21 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
         renderAll();
       });
 
+      // Guided Focus Readability Mode Toggle (persisted in localStorage, in-place zero-scroll toggle)
+      document.getElementById('btn-focus-toggle')?.addEventListener('click', () => {
+        state.focusMode = state.focusMode === false;
+        try { localStorage.setItem(STORAGE_KEY_FOCUS, state.focusMode ? '1' : '0'); } catch { /* ignore */ }
+        const focusOn = state.focusMode !== false;
+        document.body.classList.toggle('focus-mode', focusOn);
+        const btn = document.getElementById('btn-focus-toggle');
+        const lbl = document.getElementById('focus-toggle-label');
+        if (btn) {
+          btn.classList.toggle('is-on', focusOn);
+          btn.setAttribute('aria-pressed', String(focusOn));
+        }
+        if (lbl) lbl.textContent = focusOn ? 'Focus: On' : 'Focus: Off';
+      });
+
       // Header & modal buttons
       document.getElementById('btn-open-brd').addEventListener('click', () => openModal('modal-brd'));
       document.getElementById('btn-open-kit').addEventListener('click', () => openModal('modal-kit'));
@@ -12820,12 +12858,20 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
 
       document.getElementById('ref-search').addEventListener('input', e => renderCheatSheet(e.target.value));
 
-      // Reset progress for active workbook steps
+      // Reset progress for active workbook steps & sub-actions
       document.getElementById('btn-reset-progress').addEventListener('click', () => {
         const c = getCtx();
         const activeSteps = getActiveWorkbookSteps(buildSteps(c), c, state.activeTab);
-        for (const s of activeSteps) doneSteps.delete(s.id);
+        for (const s of activeSteps) {
+          doneSteps.delete(s.id);
+          activeStepCells.delete(s.id);
+          const prefix = `${s.id}:`;
+          for (const k of Array.from(doneActions)) {
+            if (k.startsWith(prefix)) doneActions.delete(k);
+          }
+        }
         persistDone();
+        persistDoneActions();
         renderAll();
         showToast('Workbook progress cleared');
       });
@@ -12854,6 +12900,58 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
         }
         if (!e.target.closest('.menu-wrap')) {
           printPop.classList.remove('open');
+        }
+
+        // Clickable Action Number Pill (X.Y): check off sub-action and auto-advance spotlight to next cell
+        const actDoneBtn = e.target.closest('[data-toggle-act-done]');
+        if (actDoneBtn) {
+          const actKey = actDoneBtn.getAttribute('data-toggle-act-done');
+          const stepId = actDoneBtn.getAttribute('data-step-id');
+          const ptLabel = actDoneBtn.getAttribute('data-point-label') || '';
+          const li = actDoneBtn.closest('.action-item');
+          const list = li ? li.closest('.action-list') : null;
+          if (actKey && li) {
+            const nowDone = !doneActions.has(actKey);
+            if (nowDone) doneActions.add(actKey);
+            else doneActions.delete(actKey);
+            persistDoneActions();
+            li.classList.toggle('is-act-done', nowDone);
+            actDoneBtn.classList.toggle('is-act-done', nowDone);
+            actDoneBtn.setAttribute('aria-pressed', String(nowDone));
+            actDoneBtn.textContent = nowDone ? `✓ ${ptLabel}` : ptLabel;
+            actDoneBtn.setAttribute('data-tip', nowDone
+              ? `Action ${ptLabel} checked off. Click again to unmark.`
+              : `Click to check off ${ptLabel} and automatically advance focus to the next cell.`);
+
+            if (list && stepId) {
+              const items = Array.from(list.querySelectorAll(':scope > .action-item'));
+              let nextActive = li;
+              if (nowDone) {
+                const curPos = items.indexOf(li);
+                nextActive = items.slice(curPos + 1).find(el => !el.classList.contains('is-act-done'))
+                  || items.find(el => !el.classList.contains('is-act-done'))
+                  || li;
+              }
+              const nextSuffix = nextActive.getAttribute('data-key-suffix') || '0';
+              activeStepCells.set(stepId, nextSuffix);
+              items.forEach(el => el.classList.toggle('is-active-cell', el === nextActive));
+            }
+          }
+          return;
+        }
+
+        // Keep last-interacted action cell cleanly spotlighted inside its step (non-blocking)
+        const clickedActionCell = e.target.closest('.action-item[data-step-id]');
+        if (clickedActionCell) {
+          const sid = clickedActionCell.getAttribute('data-step-id');
+          const ks = clickedActionCell.getAttribute('data-key-suffix');
+          const list = clickedActionCell.closest('.action-list');
+          if (sid && ks !== null && list) {
+            activeStepCells.set(sid, ks);
+            list.querySelectorAll(':scope > .action-item').forEach(el => {
+              el.classList.toggle('is-active-cell', el === clickedActionCell);
+            });
+          }
         }
 
         // Dynamic Preview Candidate Page button & Launch Recommended Track inside #host-procedure-card
