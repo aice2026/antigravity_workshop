@@ -12935,6 +12935,9 @@ Define objective pass/fail exit checks (node --check, bash -n, /browser, JSON sc
               const nextSuffix = nextActive.getAttribute('data-key-suffix') || '0';
               activeStepCells.set(stepId, nextSuffix);
               items.forEach(el => el.classList.toggle('is-active-cell', el === nextActive));
+              if (nowDone && e.detail > 0) {
+                try { actDoneBtn.blur(); } catch { /* ignore */ }
+              }
             }
           }
           return;

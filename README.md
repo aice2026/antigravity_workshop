@@ -43,12 +43,12 @@ Participants view the single workbook configured in **Host Studio**, organized i
    - Hovering, clicking, or Tabbing (`:focus-within`) onto any dimmed step, action cell, or individual sentence (`.rd-sent`) smoothly brings it to **100% high-contrast clarity**; clicking any numbered pill (`1.1`, `2.2`) checks off that sub-action (`✓`) and automatically advances the spotlight to the next cell. Print/PDF output automatically renders at uniform 100% contrast.
 7. **Full-Width Responsive Layout, 4-Beat Step Cards & Sticky Progress Strip**:
    - Single-row desktop header, responsive `1440×900` desktop and `390×844` mobile layouts, 4-tile At-a-Glance Blueprint, 4-Beat Step Cards with **`✓ Complete Step X & Continue`**, top sticky `1`..`N` progress strip with live `IntersectionObserver` scroll highlight, and a 100% Completion Celebration + track-tailored **4 Habits to Carry Into Tomorrow**.
-7. **Authentic Presenter Red Laser Pointer + `A-`/`100%`/`A+` Content-Only Font Scaler**:
+8. **Authentic Presenter Red Laser Pointer + `A-`/`100%`/`A+` Content-Only Font Scaler**:
    - Full-viewport Retina `<canvas id="laser-canvas">` with white-hot core, vivid `#ff1717` ring, 520ms tapered comet tail, and click ripples (desktop default ON, persisted in `localStorage`).
    - `--content-scale` (`85%`–`145%`) scales workbook prose, prompts, examples, Finale builders, and commands while keeping header chrome crisp.
-8. **Streamlined Host Studio (`Ctrl+Shift+H` / `Cmd+Shift+H` or `?admin=1`)**:
+9. **Streamlined Host Studio (`Ctrl+Shift+H` / `Cmd+Shift+H` or `?admin=1`)**:
    - Select from the **5 Fixed Workbook Tracks** + searchable **Industry** (13 verticals + Custom) + searchable **Profile** (12 leadership/role designations) + **Audience Type** (5 session types) + optional session details, with a two-phase **`Step 1 → Step N`** Run-of-Show (**Phase 1: Host Pre-Run & Showcase** + **Phase 2: Live Audience Finale**), opaque `?w=` Participant Share URLs, Host Links (`?w=&m=`), Offline HTML export (clean blank Finale reset), and Print Runbooks.
-9. **Selected-OS Content + WCAG High-Contrast Light & Dark Themes**:
+10. **Selected-OS Content + WCAG High-Contrast Light & Dark Themes**:
    - Compact single-pill OS selector (**Windows** default · **macOS** · **Linux**) displays commands, paths, shortcuts, and Visual GUI steps tailored strictly to the chosen OS. Solid opaque color tokens maintain `>= 4.5:1` text contrast and `>= 7:1` code contrast in both Light and Dark themes.
 
 ## URL Query Parameters
