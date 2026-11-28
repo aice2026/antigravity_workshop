@@ -1,0 +1,22 @@
+# Example ~/.ssh/config for Antigravity Remote SSH + Local Browser Access
+# Copy and customize placeholders before appending to ~/.ssh/config
+
+Host antigravity-dev-vm
+  HostName <your-remote-vm-ip-or-dns>
+  User <your-linux-username>
+  IdentityFile ~/.ssh/id_ed25519
+  ForwardAgent yes
+  ServerAliveInterval 60
+  ServerAliveCountMax 3
+
+  # Forward remote localhost dev servers directly to your local browser:
+  LocalForward 5173 127.0.0.1:5173   # Vite / React dev server
+  LocalForward 4200 127.0.0.1:4200   # Angular CLI dev server
+  LocalForward 8080 127.0.0.1:8080   # Node static server (server.mjs) / API
+
+  # Optional: connect through a bastion host
+  # ProxyJump bastion-user@bastion.example.com
+
+# Quick connect:
+#   ssh antigravity-dev-vm
+# Then open http://localhost:8080 (or :5173 / :4200) in your local browser!

@@ -1,0 +1,19 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "0 9 * * 1-5",
+    "python3",
+    "digest.py",
+    "--data=${DATA_FILE}"
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Pipeline Risk Digest",
+  "description": "Scans the local opportunities dataset every weekday at 9:00 AM and outputs a concise risk summary.",
+  "arguments": [
+    {
+      "key": "DATA_FILE",
+      "description": "Path to opportunities JSON dataset",
+      "default": "./data/opportunities.json"
+    }
+  ]
+}

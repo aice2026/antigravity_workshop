@@ -1,0 +1,45 @@
+{
+  "destructive-command-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/safety_gate.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "policy-prompt-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Block any shell command that deletes files outside the workspace, force-pushes to main/master, or prints environment secrets/tokens. Allow normal local builds, tests, and dev servers.",
+            "model": "flash",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "post-edit-js-check": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --check app.js 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

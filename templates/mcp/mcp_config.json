@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "chrome_headless": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--isolated",
+        "--headless=true",
+        "--no-usage-statistics"
+      ],
+      "timeout": 600000
+    },
+    "local_sqlite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlite",
+        "--db-path",
+        "./data/portal.db"
+      ],
+      "disabled": true
+    },
+    "remote_github_example": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer <YOUR_TOKEN>",
+        "Content-Type": "application/json"
+      },
+      "disabled": true
+    }
+  }
+}

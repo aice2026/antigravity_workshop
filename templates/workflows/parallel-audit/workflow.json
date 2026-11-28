@@ -1,0 +1,14 @@
+{
+  "name": "parallel-audit",
+  "description": "Fans out 4 parallel read-only audit agents (Security, Accessibility, Data Contract, and QA Readiness) over a local web portal and aggregates a single JSON report.",
+  "entry": "workflow.py",
+  "args": {
+    "type": "object",
+    "properties": {
+      "target_dir": {
+        "type": "string",
+        "description": "Workspace-relative path to the web app directory (default: '.')"
+      }
+    }
+  }
+}

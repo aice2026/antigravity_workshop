@@ -1,0 +1,18 @@
+{
+  "name": "portal-starter-plugin",
+  "displayName": "Executive Portal Starter Kit",
+  "description": "Bundles security/a11y rules, a progressive portal QA skill, and fail-closed safety hooks for building hardened executive web dashboards.",
+  "category": "development",
+  "keywords": [
+    "web",
+    "security",
+    "accessibility",
+    "dashboard",
+    "workshop"
+  ],
+  "suggestedPrompts": [
+    "Run /quick-audit on this dashboard workspace",
+    "Check server.mjs for CSP headers and path traversal protection",
+    "Verify WCAG AA contrast on dark-mode select controls"
+  ]
+}

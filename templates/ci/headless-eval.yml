@@ -1,0 +1,42 @@
+# Google Antigravity — Headless CI Security, Accessibility & Eval Gate
+# Copy to: .github/workflows/headless-eval.yml
+# Where to use: Automated PR security reviews, nightly quality sweeps,
+# and measurable Skill/Rule eval benchmarks using the exact same .agents/ rules as local dev.
+
+name: Antigravity Headless Security & Eval Gate
+
+on:
+  pull_request:                         # Run automatically on every pull request
+  schedule:
+    - cron: '0 6 * * 1-5'               # Run a weekday 06:00 UTC quality & drift sweep
+  workflow_dispatch:                    # Allow manual on-demand runs
+
+jobs:
+  antigravity-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js v20 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run headless Antigravity audit (JSON output)
+        run: |
+          # Uses the workspace's .agents/ rules, skills, and fail-closed hooks automatically
+          agy -p "Audit index.html, app.js, and server.mjs for XSS sinks (innerHTML/outerHTML/document.write), strict CSP/nosniff/Referrer-Policy headers, and WCAG 2.1 AA contrast. Return strictly valid JSON: {\"status\":\"PASS\"|\"FAIL\",\"blockers\":[\"...\"]}." \
+            --output-format json > audit_result.json
+
+      - name: Fail build on any blocker
+        run: |
+          node -e "
+            const fs = require('fs');
+            const res = JSON.parse(fs.readFileSync('audit_result.json', 'utf8'));
+            console.log('Antigravity Audit Status:', res.status, 'Blockers:', (res.blockers || []).length);
+            if (res.status !== 'PASS' || (res.blockers && res.blockers.length > 0)) {
+              console.error('Blockers found:', res.blockers);
+              process.exit(1);
+            }
+          "
