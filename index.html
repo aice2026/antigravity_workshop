@@ -1061,7 +1061,7 @@
     }
 
     a {
-      color: var(--g-blue);
+      color: var(--g-blue-text);
       text-decoration: none;
     }
     a:hover {
@@ -1615,7 +1615,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--g-blue);
+      color: var(--g-blue-text);
       margin-bottom: 6px;
     }
 
@@ -3739,7 +3739,7 @@
       padding: 2px 10px;
       border-radius: var(--radius-pill);
       background: var(--g-blue);
-      color: #ffffff;
+      color: var(--ink-on-accent);
       border: 1px solid var(--g-blue);
       font-size: 0.72rem;
       font-weight: 700;
@@ -4062,11 +4062,9 @@
       color: var(--ink-primary);
     }
 
-    /* Keep actionable pills, strong terms, and code paths crisp even inside supporting sentences */
+    /* Keep strong terms and code paths crisp inside supporting sentences (preserve semantic button/chip contrast) */
     body.focus-mode .rd-sent strong,
-    body.focus-mode .rd-sent code,
-    body.focus-mode .rd-sent .inline-action-btn,
-    body.focus-mode .rd-sent .ui-chip {
+    body.focus-mode .rd-sent code {
       color: var(--ink-primary);
     }
 
@@ -4130,7 +4128,7 @@
       letter-spacing: 0.01em;
       font-variant-numeric: tabular-nums;
       background: var(--g-blue);
-      color: #ffffff;
+      color: var(--ink-on-accent);
       box-shadow: 0 2px 8px rgba(26, 115, 232, 0.24);
       flex-shrink: 0;
     }
@@ -4542,6 +4540,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .modal-head h3 {
@@ -4556,9 +4555,14 @@
     .modal-body {
       padding: 18px 22px;
       overflow-y: auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 18px;
+    }
+
+    .modal-body > * {
+      flex-shrink: 0;
     }
 
     .modal-foot {
@@ -4570,6 +4574,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .form-section {
@@ -4585,7 +4590,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--g-blue);
+      color: var(--g-blue-text);
     }
 
     .form-grid {
@@ -5765,6 +5770,56 @@
       }
       .cheatbook-page {
         padding: 14px 12px 48px;
+      }
+    }
+
+    /* Final Print Routing Overrides (placed after all screen page-routing rules) */
+    @media print {
+      body.print-student #page-candidate,
+      body.print-facilitator #page-candidate,
+      body.is-cheatbook-page.print-student #page-candidate,
+      body.is-cheatbook-page.print-facilitator #page-candidate,
+      body.is-host-page.print-student #page-candidate,
+      body.is-host-page.print-facilitator #page-candidate {
+        display: block !important;
+      }
+      body.print-student #page-cheatbook,
+      body.print-facilitator #page-cheatbook,
+      body.print-student #page-host,
+      body.print-facilitator #page-host,
+      body.print-student .cb-controls,
+      body.print-facilitator .cb-controls,
+      body.print-student .cb-back-btn,
+      body.print-facilitator .cb-back-btn {
+        display: none !important;
+      }
+      body.print-cheatbook #page-cheatbook,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) #page-cheatbook {
+        display: block !important;
+        padding: 0 !important;
+      }
+      body.print-cheatbook #page-candidate,
+      body.print-cheatbook #page-host,
+      body.print-cheatbook .cb-controls,
+      body.print-cheatbook .cb-back-btn,
+      body.print-cheatbook .cb-card-actions,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) #page-candidate,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) #page-host,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-controls,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-back-btn,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-card-actions {
+        display: none !important;
+      }
+      body.print-cheatbook .cb-grid,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      body.print-cheatbook .cb-card,
+      body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #dadce0 !important;
       }
     }
   </style>
@@ -7162,6 +7217,7 @@
       const savedClean = { ...saved };
       delete savedClean.admin;
       delete savedClean.locked;
+      delete savedClean.trackLocked;
 
       const formOverlay = {};
       if (decodedForm) {
@@ -7217,8 +7273,10 @@
         adminVal = 0;
       }
 
-      // Lock participant view to the specific workbook track configured in a Host Share Link / Offline HTML
-      const isSharedSingleTrack = Boolean((decodedForm || baked.locked === true) && adminVal === 0 && merged.activeTab !== 'all');
+      // Lock participant view ONLY when explicitly flagged by a single-track Host Share Link or Offline HTML
+      const explicitUrlLock = Boolean(decodedForm && decodedForm.trackLocked === true);
+      const explicitBakedLock = Boolean(baked.trackLocked === true || (baked.locked === true && baked.trackLocked !== false));
+      const isSharedSingleTrack = Boolean((explicitUrlLock || explicitBakedLock) && adminVal === 0 && merged.activeTab !== 'all');
       merged.trackLocked = isSharedSingleTrack;
 
       merged.admin = adminVal;
@@ -7279,15 +7337,18 @@
       } catch { /* ignore */ }
     }
 
-    function buildOpaqueQueryString(forAdmin = false) {
+    function buildOpaqueQueryString(forAdmin = false, { lockSingleTrack = false } = {}) {
       const filled = extractFilledForm(state, { forCandidate: !forAdmin });
+      if (!forAdmin && lockSingleTrack && state.activeTab !== 'all') {
+        filled.trackLocked = true;
+      }
       const wToken = encodeOpaqueState(filled);
       return forAdmin ? `w=${wToken}&m=${OPAQUE_ADMIN_TOKEN}` : `w=${wToken}`;
     }
 
     function syncUrlWithState() {
       const isAdmin = state.admin === 1;
-      let qs = buildOpaqueQueryString(isAdmin);
+      let qs = buildOpaqueQueryString(isAdmin, { lockSingleTrack: !isAdmin && Boolean(state.trackLocked) });
       if (cheatBookOpen && !hostStudioOpen && state.showCheatBook !== false) {
         qs += '&view=cheatbook';
         if (cbState.query.trim()) {
@@ -7311,6 +7372,7 @@
         const toSave = { ...state };
         delete toSave.admin;
         delete toSave.locked;
+        delete toSave.trackLocked;
         localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(toSave));
       } catch { /* ignore storage quota errors */ }
       syncUrlWithState();
@@ -12665,6 +12727,39 @@ document.getElementById('q').addEventListener('input',async e=>{
       return { mode: isOr ? 'or' : 'and', tokens: Array.from(new Set(tokens)) };
     }
 
+    function toggleCbCommandToken(rawQuery, cmd) {
+      const trimmedCmd = String(cmd || '').trim();
+      if (!trimmedCmd) return String(rawQuery || '').trim();
+      const raw = String(rawQuery || '').trim();
+      if (!raw) return trimmedCmd;
+      const isOr = /\s+(?:or|\|)\s+/i.test(raw) || raw.includes('|');
+      if (isOr) {
+        const branches = raw
+          .split(/(?:\s+or\s+|\|)+/i)
+          .map(s => s.trim())
+          .filter(Boolean);
+        const targetLower = trimmedCmd.toLowerCase();
+        const idx = branches.findIndex(b => b.toLowerCase() === targetLower);
+        if (idx >= 0) branches.splice(idx, 1);
+        else branches.push(trimmedCmd);
+        return branches.join(' | ');
+      }
+      const phrasePattern = trimmedCmd
+        .split(/\s+/)
+        .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('\\s+');
+      const phraseRe = new RegExp(`(?:^|[\\s,]+)${phrasePattern}(?=$|[\\s,]+)`, 'i');
+      if (phraseRe.test(raw)) {
+        return raw
+          .replace(new RegExp(`(?:^|[\\s,]+)${phrasePattern}(?=$|[\\s,]+)`, 'gi'), ' ')
+          .replace(/^[\s,]+|[\s,]+$/g, '')
+          .replace(/,\s*,+/g, ', ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+      return `${raw} ${trimmedCmd}`.trim();
+    }
+
     function highlightCbText(rawText, tokens) {
       const text = String(rawText || '');
       if (!tokens || !tokens.length) return esc(text);
@@ -12704,15 +12799,22 @@ document.getElementById('q').addEventListener('input',async e=>{
           ...(card.tags || []),
           card.prompt
         ].join(' ').toLowerCase();
+        const matchesToken = (tok) => {
+          if (hay.includes(tok)) return true;
+          if (mode === 'or' && /\s/.test(tok)) {
+            return tok.split(/\s+/).every(w => hay.includes(w));
+          }
+          return false;
+        };
         const ok = mode === 'or'
-          ? tokens.some(tok => hay.includes(tok))
-          : tokens.every(tok => hay.includes(tok));
+          ? tokens.some(matchesToken)
+          : tokens.every(matchesToken);
         if (!ok) continue;
         let score = 0;
         for (const tok of tokens) {
           if (titleCmd.includes(tok)) score += 3;
           else if ((card.tags || []).some(t => t.toLowerCase().includes(tok))) score += 2;
-          else score += 1;
+          else if (matchesToken(tok)) score += 1;
         }
         matched.push({ card, score });
       }
@@ -13189,6 +13291,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         state.presenterMode = false;
         hostStudioOpen = false;
       } else {
+        state.trackLocked = false;
         hostStudioOpen = Boolean(openStudio);
         if (hostStudioOpen) cheatBookOpen = false;
       }
@@ -13221,12 +13324,12 @@ document.getElementById('q').addEventListener('input',async e=>{
     function buildShareUrl(adminVal = 0) {
       const url = new URL(window.location.href);
       url.hash = '';
-      url.search = `?${buildOpaqueQueryString(adminVal === 1)}`;
+      url.search = `?${buildOpaqueQueryString(adminVal === 1, { lockSingleTrack: adminVal !== 1 })}`;
       return url.toString();
     }
 
     function downloadCustomerStandaloneHtml() {
-      const bakedObj = { ...state, admin: 0, locked: true, presenterMode: false };
+      const bakedObj = { ...state, admin: 0, locked: true, trackLocked: state.activeTab !== 'all', presenterMode: false };
       const safeJson = JSON.stringify(bakedObj).replace(/<\//g, '<\\/');
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll('.modal-backdrop.open, .dropdown-pop.open, .combo-menu.open, .os-picker-menu.open, .checkpoint-tab-panel.open').forEach(el => el.classList.remove('open'));
@@ -14513,11 +14616,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         const cmdBtn = e.target.closest('[data-cb-cmd]');
         if (cmdBtn) {
           const cmd = cmdBtn.getAttribute('data-cb-cmd') || '';
-          const parts = cbState.query.trim() ? cbState.query.trim().split(/\s+/) : [];
-          const idx = parts.findIndex(p => p.toLowerCase() === cmd.toLowerCase());
-          if (idx >= 0) parts.splice(idx, 1);
-          else parts.push(cmd);
-          cbState.query = parts.join(' ');
+          cbState.query = toggleCbCommandToken(cbState.query, cmd);
           const inp = document.getElementById('cb-search');
           if (inp) inp.value = cbState.query;
           syncUrlWithState();
@@ -14683,6 +14782,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           ...DEFAULT_STATE,
           admin: 1,
           locked: false,
+          trackLocked: false,
           laserPointer: state.laserPointer,
           contentScale: state.contentScale
         };
@@ -14739,6 +14839,19 @@ document.getElementById('q').addEventListener('input',async e=>{
       // Footer switch to Host Studio (uses same passcode-aware flow)
       document.getElementById('footer-unlock-link').addEventListener('click', e => {
         e.preventDefault();
+        e.stopPropagation();
+        closeToolsMenu();
+        closeOsPicker();
+        if (state.admin === 1) {
+          closeHostPopover();
+          hostStudioOpen = true;
+          cheatBookOpen = false;
+          syncStudioFormFromState();
+          syncUrlWithState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         if ((state.hostPasscode || '').trim()) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           openHostPopover();
