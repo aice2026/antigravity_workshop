@@ -4113,6 +4113,143 @@
       }
     }
 
+    /* =========================================================================
+       MINIMAL CANDIDATE VIEW, STACKED COMMAND PILLS & STRICT NEXT-STEP NUMBERING
+       ========================================================================= */
+    .step-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      background: var(--g-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.24);
+      flex-shrink: 0;
+    }
+
+    .step-card.is-done .step-num-pill {
+      background: var(--g-green);
+      box-shadow: none;
+    }
+
+    .step-card.is-live-finale .step-num-pill {
+      display: none;
+    }
+
+    .cmd-stack {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--act-prompt-soft);
+      color: var(--act-prompt-text);
+      border: 1px solid color-mix(in srgb, var(--act-prompt) 48%, transparent);
+      white-space: nowrap;
+    }
+
+    .cmd-plus {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .readiness-top-wrap {
+      margin-bottom: 16px;
+    }
+
+    /* Shared Utility Handout inside Cheat Sheet Modal */
+    .utility-handout-box {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--g-blue);
+      background: var(--g-blue-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .utility-handout-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--g-blue-text);
+    }
+
+    .utility-handout-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    /* Candidate View (body.is-locked): Minimal explanation — directions + copyable prompts only */
+    body.is-locked .step-goal-box,
+    body.is-locked .mini-example-stack,
+    body.is-locked .step-head .chip,
+    body.is-locked .step-head .phase-badge-prerun,
+    body.is-locked .hero-desc,
+    body.is-locked .track-banner p,
+    body.is-locked .recap-lead,
+    body.is-locked .step-foot-label {
+      display: none !important;
+    }
+
+    body.is-locked .step-body {
+      padding: 14px 20px 16px;
+      gap: 12px;
+    }
+
+    body.is-locked .step-foot {
+      justify-content: flex-end;
+      padding-top: 10px;
+    }
+
+    body.is-locked .actions-header {
+      display: none;
+    }
+
+    body.is-locked .actions-header.has-env-toggle {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    body.is-locked .actions-header.has-env-toggle .actions-heading {
+      display: none;
+    }
+
+    body.is-locked .hero-card {
+      padding: 16px 22px;
+      gap: 10px;
+    }
+
+    body.is-locked .track-banner {
+      padding: 12px 18px;
+    }
+
     /* Self-Check + Stuck Row */
     .verify-row {
       display: grid;
@@ -4988,7 +5125,7 @@
         <!-- Card 1: Workbook Track, Industry, Profile & Audience Type -->
         <article class="studio-card">
           <div class="studio-card-head">
-            <span class="studio-card-num" aria-hidden="true">1</span>
+            <span class="material-symbols-outlined" style="color:var(--g-blue);margin-top:2px" aria-hidden="true">tune</span>
             <div>
               <h2>Workbook Track &amp; Audience</h2>
               <p>Select a fixed workbook track and tailor the business context to your room.</p>
@@ -5039,7 +5176,7 @@
         <!-- Card 2: Optional Session Identity & Room Controls -->
         <article class="studio-card">
           <div class="studio-card-head">
-            <span class="studio-card-num" aria-hidden="true">2</span>
+            <span class="material-symbols-outlined" style="color:var(--g-blue);margin-top:2px" aria-hidden="true">badge</span>
             <div>
               <h2>Optional Session Details</h2>
               <p>Add an organization or host name and choose whether participants can view Talk Track notes.</p>
@@ -5204,9 +5341,17 @@
         </button>
       </div>
       <div class="modal-body">
+        <div class="utility-handout-box" aria-label="Shared Utility Handout">
+          <div class="utility-handout-title">Shared Utility Handout — Anytime Session Controls</div>
+          <ul class="utility-handout-list">
+            <li><strong>Undo &amp; Branching:</strong> <code>/rewind</code> (<code>/undo</code>) to roll back a step · <code>/fork</code> (<code>/branch</code>) to explore an alternate design safely.</li>
+            <li><strong>Context Control:</strong> <code>/btw</code> for quick side questions while active work continues · <code>/compact</code> &amp; <code>/context</code> to keep long sessions sharp.</li>
+            <li><strong>Remote Steering:</strong> <code>/remote-control</code> to monitor and approve long <code>/swarm</code> or <code>/teamwork</code> runs from another browser or device.</li>
+          </ul>
+        </div>
         <div class="ffield">
           <label for="ref-search">Filter commands, @-mentions, or shortcuts</label>
-          <input id="ref-search" type="text" placeholder="Type /plan, /swarm, /browser, @file, hooks, MCP..."
+          <input id="ref-search" type="text" placeholder="Type /plan, /swarm, /boost, /rewind, /browser, /hooks, /mcp..."
                  data-tip="Filter the quick-reference cheat sheet live by command name, category, or use case.">
         </div>
         <table class="l10-table" id="ref-table">
@@ -5828,42 +5973,42 @@
       {
         id: 'easy',
         label: 'Easy',
-        subtitle: 'Browser-First: Antigravity Web, Prototype, Starter Skills & Live Finale',
-        desc: 'Runs in Google Chrome via Antigravity Web (antigravity.google.com) — turn BRD.md into an interactive HTML prototype with localStorage, starter Rules & Skills, and a live audience finale.',
-        stepCount: 'Step 1 → Step 5 (4 Pre-Run + Live Finale)',
-        tip: 'Select Easy — Chrome Browser Antigravity Web (Steps 1–4 Pre-Run Showcase + Step 5 Live Audience Finale).'
+        subtitle: 'Zero-Repeat Single-Feature Build (Antigravity Web · Chrome)',
+        desc: 'Ship a clean, tested browser feature in Chrome (antigravity.google.com) using 11 distinct commands across 6 practical steps + Live Audience Finale.',
+        stepCount: 'Steps 1–6 · 11 Commands + Live Finale',
+        tip: 'Select Easy — 6-step Zero-Repeat Single-Feature Build in Antigravity Web + Live Audience Finale.'
       },
       {
         id: 'medium',
         label: 'Medium',
-        subtitle: 'Local PC: Frontend + Node.js JSON Backend & Live Finale',
-        desc: 'Antigravity Web connected to your Local PC — build a Frontend + Node.js REST Backend persisting data in backend JSON (data/*.json) using Rules, Skills, /plan, /swarm, /owl & /browser.',
-        stepCount: 'Step 1 → Step 7 (6 Pre-Run + Live Finale)',
-        tip: 'Select Medium — Local PC Frontend + Node.js JSON Backend (Steps 1–6 Pre-Run Showcase + Step 7 Live Audience Finale).'
+        subtitle: 'Full-Stack Feature + Live Browser Proof (Local PC + Node.js)',
+        desc: 'Build a Frontend + Node.js JSON Backend (server.mjs + data/*.json) and verify live in Chrome using 16 distinct commands across 8 steps + Live Finale.',
+        stepCount: 'Steps 1–8 · 16 Commands + Live Finale',
+        tip: 'Select Medium — 8-step Full-Stack Feature + Live Browser Proof + Live Audience Finale.'
       },
       {
         id: 'hard',
         label: 'Hard',
-        subtitle: 'Remote GCP VM (gcloud) + Google Cloud Firestore & Governance',
-        desc: 'Provision a Remote GCE VM for code and Google Cloud Firestore for managed cloud data via gcloud, paired with Specialist Roles, Cloud MCP, Fail-Closed Hooks, /goal & a live cloud finale.',
-        stepCount: 'Step 1 → Step 7 (6 Pre-Run + Live Finale)',
-        tip: 'Select Hard — Remote GCE VM + Google Cloud Firestore via gcloud (Steps 1–6 Pre-Run Showcase + Step 7 Live Audience Finale).'
+        subtitle: 'Multi-Agent Systems & Hard Bug Squashing (GCE VM + Cloud Firestore)',
+        desc: 'Refactor multi-module cloud systems in parallel and isolate concurrency/query bottlenecks on a Remote GCE VM + Google Cloud Firestore using 20 distinct commands across 10 steps.',
+        stepCount: 'Steps 1–10 · 20 Commands + Live Finale',
+        tip: 'Select Hard — 10-step Multi-Agent Systems & Cloud Debugging + Live Audience Finale.'
       },
       {
         id: 'pro',
         label: 'Pro',
-        subtitle: 'Extreme Antigravity: Canonical Prompt Anatomy, Skills, Worktrees, Workflows, Plugins, Sidecars & CI',
-        desc: 'Teaches canonical 6-block Pro prompt structure alongside Skill scripts, Git worktree /swarm + Best-of-N, Python workflows, Team Plugins, Sidecars & Cloud Build/CI evals.',
-        stepCount: 'Step 1 → Step 8 (7 Pre-Run + Live Finale + Guide)',
-        tip: 'Select Pro — Full Pro Prompt Engineering & Advanced Capabilities (Steps 1–7 Pre-Run Showcase + Step 8 Live Audience Finale).'
+        subtitle: 'Automated Production Engineering Factory (6-Block XML Prompts)',
+        desc: 'Wire live MCP infrastructure, safety gates, hooks, custom agents, workflows, swarm, schedules, and team skill packaging using 26 distinct commands across 15 steps.',
+        stepCount: 'Steps 1–15 · 26 Commands + Live Finale',
+        tip: 'Select Pro — 15-step Production Engineering Factory with Canonical 6-Block XML Prompts + Live Finale.'
       },
       {
         id: 'all',
         label: 'All Levels',
-        subtitle: 'Complete End-to-End Antigravity Web Masterclass',
-        desc: 'Unified progression across Browser (Easy) → Local PC Backend (Medium) → GCP VM + Cloud Firestore (Hard) → Pro Capabilities + Live Audience Finale.',
-        stepCount: 'Step 1 → Step 20 (19 Pre-Run + Live Finale + Guide)',
-        tip: 'Select All Levels — Complete End-to-End Masterclass (Steps 1–19 Pre-Run Showcase + Step 20 Live Audience Finale).'
+        subtitle: 'Complete Zero-Repeat Master Factory (All 28 Commands)',
+        desc: 'Every single Antigravity development command taught once across 16 progressive steps (Pro Factory + /owl & /generative_ui polish) + Live Audience Finale.',
+        stepCount: 'Steps 1–16 · All 28 Commands + Live Finale',
+        tip: 'Select All Levels — Complete 16-step Zero-Repeat Master Path covering all 28 development commands.'
       }
     ];
 
@@ -5906,26 +6051,35 @@
     };
 
     const CHEAT_SHEET_ROWS = [
-      { cmd: '/plan <task>', cat: 'Planning', use: 'Research workspace, draft implementation_plan.md Artifact, and pause for inline review before editing.' },
-      { cmd: '/grill-me <idea>', cat: 'Planning', use: 'Have Antigravity interview you one question at a time to clarify requirements and edge cases upfront.' },
-      { cmd: '/swarm <task>', cat: 'Multi-Agent', use: 'Spawn Coordinator + named parallel workers (and optional verifier) communicating on a shared message board.' },
-      { cmd: '/run-workflow <task>', cat: 'Multi-Agent', use: 'Execute a Python async orchestration script (phase, parallel, pipeline, schema-validated agent calls).' },
-      { cmd: '/browser <task>', cat: 'Verification', use: 'Drive Chrome via DevTools MCP to inspect DOM, console/network telemetry, Lighthouse audits, clicks, and screenshots.' },
-      { cmd: '/owl or /review-agent', cat: 'Quality Audit', use: 'Run adversarial read-only Critic + Coder audit to verify DOM safety, CSP headers, layout, and accessibility before sign-off.' },
-      { cmd: '/goal <criteria>', cat: 'Autonomous', use: 'Keep iterating until every stated test, lint, and browser verification condition passes.' },
-      { cmd: '/btw <question>', cat: 'Context', use: 'Ask a quick read-only side question while an active build or swarm turn continues uninterrupted.' },
-      { cmd: '/compact [focus]', cat: 'Context', use: 'Summarize long conversation history into a clean checkpoint to keep high-signal context sharp.' },
-      { cmd: '/learn [topic]', cat: 'Customization', use: 'Reflect on fixes and patterns from the current session and propose a reusable AGENTS.md rule or SKILL.md.' },
-      { cmd: '/schedule · /automation', cat: 'Automation', use: 'Set up recurring cron timers or background scheduled agents.' },
-      { cmd: '@file · @dir · @BRD.md', cat: 'Context', use: 'Attach exact workspace files or folders cleanly into any prompt.' },
-      { cmd: 'AGENTS.md', cat: 'Customization', use: 'Concise (<30 lines) startup rules placed at project root or .agents/AGENTS.md.' },
-      { cmd: '.agents/skills/<name>/SKILL.md', cat: 'Customization', use: 'Progressive-disclosure workflow guide with optional scripts/ and references/.' },
-      { cmd: '.agents/hooks.json', cat: 'Guardrails', use: 'Lifecycle command or LLM prompt hooks (PreToolUse fail-closed safety gate, PostToolUse linter, Stop gate).' },
-      { cmd: '.agents/mcp_config.json', cat: 'Tools (MCP)', use: 'Connect stdio or Streamable HTTP Model Context Protocol servers (gcloud_mcp, chrome_headless, internal APIs).' },
-      { cmd: 'git worktree + /swarm', cat: 'Pro Parallel', use: 'Isolate competing parallel workers on dedicated Git branches so Best-of-N selection runs with clean branch separation.' },
-      { cmd: 'plugin.json (${PLUGIN_ROOT})', cat: 'Pro Packaging', use: 'Package approved Rules, Skills, Agents, Hooks, and MCP servers into one portable org-wide toggleable bundle.' },
-      { cmd: 'sidecar.json (has_web_ui)', cat: 'Pro Automation', use: 'Run recurring cron Sidecars or embed live interactive web panels & MCP Apps right inside Antigravity.' },
-      { cmd: 'agy -p "<prompt>" --output-format json', cat: 'Headless CI', use: 'Run non-interactive Antigravity audits and eval gates in Cloud Build (gcloud) or GitHub CI with machine-parseable JSON output.' }
+      { cmd: '/rewind (/undo)', cat: 'Utility Handout', use: 'Roll back the previous step cleanly to test a fresh direction.' },
+      { cmd: '/fork (/branch)', cat: 'Utility Handout', use: 'Fork the current conversation to explore an alternate design safely.' },
+      { cmd: '/btw <question>', cat: 'Utility Handout', use: 'Ask a quick read-only side question while active work continues uninterrupted.' },
+      { cmd: '/compact · /context', cat: 'Utility Handout', use: 'Inspect token usage and summarize long history into a crisp checkpoint.' },
+      { cmd: '/remote-control', cat: 'Utility Handout', use: 'Monitor and approve long /swarm or /teamwork runs from another browser or phone.' },
+      { cmd: '/codesearch', cat: 'Discovery', use: 'Search routes, helpers, callers, and conventions across the workspace.' },
+      { cmd: '/add-dir <path>', cat: 'Discovery', use: 'Mount sibling or shared contract directories into the active workspace.' },
+      { cmd: '/grill-me <idea>', cat: 'Planning', use: 'Answer one sharp question at a time with smart defaults to lock requirements.' },
+      { cmd: '/plan <task>', cat: 'Planning', use: 'Draft a file-by-file implementation_plan.md blueprint and pause for approval.' },
+      { cmd: '/model · /effort', cat: 'Reasoning', use: 'Switch between deep reasoning and fast models and tune thinking effort.' },
+      { cmd: '/owl', cat: 'Build & Polish', use: 'Guided long-horizon implementation and architectural consistency across files.' },
+      { cmd: '/goal <criteria>', cat: 'Autonomous', use: 'Iterate autonomously until every stated test, lint, and verification check passes.' },
+      { cmd: '/boost', cat: 'Deep Reasoning', use: 'Trigger multi-agent deep reasoning to isolate races, memory leaks, or slow queries.' },
+      { cmd: '/swarm', cat: 'Multi-Agent', use: 'Dispatch parallel specialized workers and a @verifier on a shared message board.' },
+      { cmd: '/teamwork', cat: 'Multi-Agent', use: 'Coordinate an autonomous team to migrate downstream services, SDKs, and tests together.' },
+      { cmd: '/run-workflow', cat: 'Orchestration', use: 'Execute a scripted multi-stage Python workflow with schema-validated phases.' },
+      { cmd: '/agents', cat: 'Oversight', use: 'Create custom personas and monitor or steer active subagents in Agent Manager.' },
+      { cmd: '/tasks', cat: 'Runtime', use: 'Monitor background dev servers, watchers, and test runners live.' },
+      { cmd: '/browser', cat: 'Verification', use: 'Drive Chrome to test user flows, inspect console/network telemetry, and capture screenshots.' },
+      { cmd: '/generative_ui', cat: 'Visual UI', use: 'Prototype rich interactive HTML components and visualizations directly inline.' },
+      { cmd: '/diff · /open', cat: 'Review', use: 'Inspect every modified line in the interactive diff viewer and open key files in the editor.' },
+      { cmd: '/artifact', cat: 'Verification', use: 'Inspect generated blueprints, screenshots, traces, and walkthrough summaries.' },
+      { cmd: '/skills · /plugin', cat: 'Extensions', use: 'Install domain bundles via /plugin and activate domain standards via /skills.' },
+      { cmd: '/mcp', cat: 'Integrations', use: 'Connect live databases, GitHub, cloud tools, and observability via Model Context Protocol.' },
+      { cmd: '/permissions', cat: 'Safety', use: 'Set granular tool approval rules for database queries, shell commands, and external APIs.' },
+      { cmd: '/hooks', cat: 'Guardrails', use: 'Attach deterministic PreToolUse / PostToolUse shell checks (syntax, lint, tests, safety).' },
+      { cmd: '/schedule', cat: 'Automation', use: 'Configure recurring automated health checks, dependency audits, or nightly regressions.' },
+      { cmd: '/learn', cat: 'Memory', use: 'Compile verified session fixes into permanent .agents/rules/ or SKILL.md guidelines.' },
+      { cmd: '/agy-customizations · /migrate-workflows', cat: 'Packaging', use: 'Package rules, hooks, and workflows into standardized reusable team skills and plugins.' }
     ];
 
     // -------------------------------------------------------------------------
@@ -6383,20 +6537,17 @@
         const tip = 'Switch the Practitioner Playbook view to the streamlined 3-Stage Minimum track (Swarm Build, Adversarial Audit, Live Browser QA).';
         return `<button type="button" class="inline-action-btn inline-act-kit" data-inline-action="set-med-depth" data-med-depth="3stage" data-btn-name="${esc(btnName)}" data-tip="${esc(tip)}"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span><span>${esc(label)}</span></button>`;
       }
-      if (label === 'Copy Prompt' || /^Copy Prompt\s+\d+(?:\.\d+)?B?$/i.test(label)) {
-        if (promptMeta && promptMeta.promptId) {
-          const requestedId = label === 'Copy Prompt' ? promptMeta.promptId : label.replace(/^Copy\s+/i, '');
+      if (label === 'Copy Prompt' || label === 'Copy Follow-Up' || /^Copy Prompt\s+\d+(?:\.\d+)?B?$/i.test(label)) {
+        if (promptMeta && promptMeta.promptPreId) {
           const isFollowup = Boolean(
-            promptMeta.followupId && (
-              requestedId.toLowerCase() === promptMeta.followupId.toLowerCase() ||
-              /B$/i.test(label)
+            promptMeta.followupPreId && (
+              label === 'Copy Follow-Up' || /B$/i.test(label)
             )
           );
-          const targetId = isFollowup && promptMeta.followupPreId ? promptMeta.followupPreId : promptMeta.promptPreId;
-          const pId = isFollowup && promptMeta.followupId ? promptMeta.followupId : promptMeta.promptId;
-          const displayText = `Copy ${pId}`;
+          const targetId = isFollowup ? promptMeta.followupPreId : promptMeta.promptPreId;
+          const displayText = isFollowup ? 'Copy Follow-Up Prompt' : 'Copy Prompt';
           const btnName = registerUniqueBtnName(`${scope} · ${displayText}`);
-          const tip = `Copy ${pId} to your clipboard so you can paste it into Antigravity.`;
+          const tip = 'Copy this prompt to your clipboard and paste it into Antigravity.';
           return `<button type="button" class="inline-action-btn inline-act-prompt" data-inline-action="copy-prompt" data-copy-target="${esc(targetId)}" data-btn-name="${esc(btnName)}" data-tip="${esc(tip)}"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span><span>${esc(displayText)}</span></button>`;
         }
       }
@@ -6455,13 +6606,8 @@
       return `<button type="button" class="ui-chip ui-chip-btn ${isClicked ? 'chip-clicked' : ''}" data-ui-chip="${esc(label)}" data-btn-name="${esc(btnName)}" data-tip="${esc(tip)}"><span class="material-symbols-outlined ui-chip-ico" aria-hidden="true">${isClicked ? 'check' : 'touch_app'}</span><span>${esc(label)}</span></button>`;
     }
 
-    function rewriteSeqText(str, promptMeta) {
-      const s = String(str ?? '');
-      if (!promptMeta) return s;
-      return s.replace(/\bPrompt\s+\d+(B)?\b(?!\.\d)/g, (match, isB) => {
-        if (isB) return promptMeta.followupId || match;
-        return promptMeta.promptId || match;
-      });
+    function rewriteSeqText(str) {
+      return String(str ?? '');
     }
 
     function escInline(str, opts = {}) {
