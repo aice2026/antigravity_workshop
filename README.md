@@ -1,60 +1,51 @@
-# Google Antigravity · Hands-On Masterclass
+# Google Antigravity · Hands-On Guide
 
-*Smart-Stacked Zero-Repeat Curriculum — Minimal Candidate Workbook & Full Host Studio*
+A public-safe, self-contained single-file HTML guide (`index.html`) paired with `.agents/` reference templates (`templates/`). Built for effortless, minimum-word usability across two clean views — **Steps** and **Cheat Book** — plus a streamlined **Host Studio** for live sessions.
 
-A **public-safe, self-contained single-file interactive HTML masterclass** paired with canonical embedded `.agents/` Reference Templates. Designed for crisp, distraction-free live workshops where the **Host explains concepts verbally** (using built-in `Talk Track` and live `Prompter` coaching) while **Candidates follow minimal, numbered next-step directions and copyable prompts**.
+## Two Views + Host Studio
 
-## Smart-Stacked Zero-Repeat 4-Class Syllabus (+ Complete 16-Step Factory)
+1. **Steps (`#page-candidate`)** — Pick a class directly at the top (`Easy` · `Medium` · `Hard` · `Pro` · `All`), follow numbered steps `1..N` (`1.1`, `1.2`) with 1-click copyable prompts, expand **Setup Check** / **Expected Result** / **Quick Fix** only when needed, and finish with the interactive **Live Finale** (`★`).
+2. **Cheat Book (`#page-cheatbook`)** — Single-page gallery of **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Rescue`) covering all **28 dev commands + 6 utility commands**.
+   - **Multi-keyword search**: Type space- or comma-separated keywords (e.g., `dark select`, `390px /browser`, `race async`) to match all words, or `|` / `OR` (e.g., `undo | fork`) to match any word, with live `<mark>` highlighting and relevance ranking.
+   - **Clickable command pills & bookmarks**: Click any `/command` pill to filter, bookmark favorites with `★`, download **4 pure-frontend starter `.html` files**, or expand the **All 34 Commands** quick table at the bottom.
+   - **Deep links**: Share filtered views directly via `?view=cheatbook&q=dark+select`.
+3. **Host Studio (`#page-host`, `Ctrl+Shift+H` / `Cmd+Shift+H` or `Host` button)** — Pick Class, Industry, Role, Audience, optional branding/passcode/feedback URL, and toggle Talk Track or Cheat Book visibility. Copy opaque Attendee Links (`?w=`), Host Links (`?w=&m=`), download standalone Offline HTML, or print PDF Guides and Host Runbooks.
 
-Every class covers distinct, result-oriented Antigravity development commands with **zero command repetition inside any class** (stacking 1–3 complementary commands per step), followed by a dedicated unnumbered **Live Audience Fill-in-the-Blank Finale** card (`★`). Pure conversation and remote utilities (`/rewind`, `/fork`, `/btw`, `/compact`, `/context`, `/remote-control`) live in the dedicated **Shared Utility Handout** at the top of the **Cheat Sheet** modal.
+## Classes (0 Repeated Commands per Class)
 
-| Track | Execution & Data Architecture | Core Steps + Finale | Unique Commands (0 Repeats) | Prompt Difficulty & Structure |
+| Class | Environment | Steps + Finale | Unique Commands | Prompt Style |
 | :--- | :--- | :--- | :---: | :--- |
-| **Easy** | **Browser-First** (`antigravity.google.com`) · Self-contained `prototype.html` + `localStorage` | `1 → 6` + **Live Finale** | **11** | **Plain English** — short, readable everyday prompts + 3-blank Live Finale |
-| **Medium** | **Local PC Frontend + Node.js JSON Backend** (`server.mjs` + `data/*.json`) | `1 → 8` + **Live Finale** | **16** | **Structured Full-Stack** — REST contracts, UI/security skills & browser proof + 4-blank Live Finale |
-| **Hard** | **Remote GCP GCE VM (`gcloud`) + Google Cloud Firestore (IAM/ADC)** | `1 → 10` + **Live Finale** | **20** | **Production Cloud & Multi-Agent** — cross-repo discovery, swarms, `/boost` race diagnosis & private tunnel QA + 5-blank Live Finale |
-| **Pro** | **Automated Production Engineering Factory** (Local PC or GCP VM via `gcloud`) | `1 → 15` + **Live Finale** | **26** | **Canonical 6-Block XML** (`<role>`, `<context>`, `<objective>`, `<contract>`, `<constraints>`, `<verification>`) on every prompt + 6-block Live Finale |
-| **All Levels** | **Complete Zero-Repeat Factory** (Pro's 15 steps + dedicated `/owl` + `/generative_ui` polish step) | `1 → 16` + **Live Finale** | **All 28** | **Canonical 6-Block XML** covering every Antigravity development command once + 6-block Live Finale |
+| **Easy** | Antigravity Web (Chrome) · `prototype.html` + `localStorage` | `1 → 6` + `★` | **11** | Plain English + 3-field Live Finale |
+| **Medium** | Local PC + Node.js JSON Backend (`server.mjs` + `data/*.json`) | `1 → 8` + `★` | **16** | Structured Full-Stack + 4-field Live Finale |
+| **Hard** | Remote GCP GCE VM (`gcloud`) + Cloud Firestore (IAM/ADC) | `1 → 10` + `★` | **20** | Production Cloud & Multi-Agent + 5-field Live Finale |
+| **Pro** | Production Factory (Local PC or GCP VM) | `1 → 15` + `★` | **26** | 6-Block XML (`<role>` → `<verification>`) + XML Live Finale |
+| **All** | Complete Path (Pro + `/owl` & `/generative_ui` polish) | `1 → 16` + `★` | **28** | 6-Block XML covering all 28 dev commands once + XML Live Finale |
 
-## Workshop Experience & Key Capabilities
+Pure session utilities (`/rewind`, `/undo`, `/fork`, `/branch`, `/btw`, `/context`, `/compact`, `/remote-control`) live under **Rescue** in the **Cheat Book** and the **All 34 Commands** quick table.
 
-1. **Minimal-Explanation Candidate View + Rich Host Coaching (`Talk Track` & Live `Prompter`)**:
-   - **Candidate View (`admin=0`, default)**: Displays strictly **Step Number + Title + Stacked Command Pills**, 1-line imperative next-step directions (`1.1`, `1.2`), **Copy Prompt** box, essential selected-OS setup command where required, and a prominent **`Done · Next → Step X+1`** footer button.
-   - **Host View (`Ctrl+Shift+H` / `Cmd+Shift+H` or `?admin=1`)**: Preserves full conceptual framing, collapsible working examples, interactive **Talk Track** panels, hover/pin scrollable tooltips, floating bottom-right **Live Teleprompter** (with optional Web Speech API sentence tracking on `https://` or `http://localhost`), and the two-phase Run-of-Show.
-2. **Strict Next-Step-Only Numbering (Starting at `1`)**:
-   - Keeps sequential execution numbering (`1..N` on step cards & sticky progress pills, `1.1`/`1.2` on action cells, `Done · Next → Step X+1` on footer actions) unmistakably clear while removing competing secondary numbers.
-   - A compact collapsible **Environment Readiness Check** sits cleanly above Step 1 so Step 1 is always the syllabus's Step 1.
-3. **Two-Phase Masterclass Rhythm + Zero-Repeat Live Audience Finale**:
-   - **Phase 1 (`1 → N`)**: Hosts execute the single authoritative best-practice workflow ahead of class to showcase verified live diffs, screenshots, tests, and cloud deployments.
-   - **Phase 2 (`Live Finale`, `★`)**: Embeds a difficulty-matched **Interactive Fill-in-the-Blank Prompt Builder** (`[____ LABEL ____]` blanks, live `<pre>` assembly, 3 industry-tailored **Audience Inspiration** chips, **Clear Blanks**, and **Copy Prompt**) with zero repeated slash commands.
-4. **Shared Utility Cheat Sheet Handout (`Cheat Sheet` Modal)**:
-   - Separates pure conversation and remote-steering utilities (`/rewind` / `/undo`, `/fork` / `/branch`, `/btw`, `/compact`, `/context`, `/remote-control`) into a highlighted handout banner above the searchable 34-command reference table.
-5. **Guided Focus Readability Mode (Active-Step, Active-Cell & Sentence Spotlight)**:
-   - Enabled by default (`Focus: On` toggle in the sticky progress strip, persisted in `localStorage`) so participants focus cleanly on their current step and active cell while surrounding items soften calmly until hovered or focused.
-   - Clicking any action pill (`1.1`, `1.2`) checks off that sub-action (`✓`) and advances the spotlight automatically. Print/PDF output renders at uniform 100% contrast.
-6. **Selected-OS Content, Presenter Red Laser Pointer, `A-`/`100%`/`A+` Scaler & WCAG Light/Dark Themes**:
-   - Single-pill OS selector (**Windows** default · **macOS** · **Linux**) tailors every command, path, and shortcut strictly to the chosen OS.
-   - Includes a Retina `<canvas>` presenter laser pointer, content-only font scaler (`85%`–`145%`), opaque `?w=` Participant Share URLs, Host Links (`?w=&m=`), Offline HTML export (resetting Live Finale blanks cleanly), and Print Runbooks.
+## Built-In Ergonomics
 
-## URL Query Parameters
+- **Clean Header**: `Steps` | `Cheat Book`, `BRD.md`, single-pill OS selector (`Windows` · `macOS` · `Linux`), 1-click `Host`, compact `Tools` menu (`A-` / `100%` / `A+` text size, `.agents/` Templates, Presenter Laser Pointer [off by default], Print PDF), and 1-click Light/Dark theme.
+- **Guided Focus Mode (`Focus`)**: Spotlights the active step and action cell while softly dimming surrounding cards until hovered or checked off (`1.1` → `✓ 1.1`).
+- **Host Coaching (`admin=1`)**: Full `Talk Track` notes, inline/hover scrollable tooltips, and floating live `Prompter` with optional voice sentence highlighting (`https://` or `http://localhost`).
 
-| Parameter | Example Values | Effect |
+## URL Parameters
+
+| Parameter | Example | Effect |
 | :--- | :--- | :--- |
-| `w` | `<opaque_token>` | Non-readable Base64URL salted-XOR encoded Host Studio configuration (auto-synced live; overrides `localStorage`; supports `#w=...` fallback) |
-| `m` | `<opaque_host_token>` | Non-readable Host Studio token included in Host Links (omitted from Participant Share Links) |
-| `admin` | `0` (default), `1` | Minimal Candidate View (`0`, default) vs. Full-Page Host Studio & Talk Tracks (`1`). Legacy `?host=1` and `?locked=1` remain supported |
-| `os` | `windows` (default), `mac`, `linux` | Selects the sole OS shown across commands, readiness checks, shortcuts, and paths |
-| `activeTab` | `easy`, `medium`, `hard`, `pro`, `all` | Selects the active fixed workbook track (`6 / 8 / 10 / 15 / 16` steps; legacy `map` maps cleanly to `all`) |
-| `industry` | `dn`, `bfsi`, `ites`, `public_sector`, `conglo`, `telco`, `retail`, `cpg`, `manufacturing`, `hcls`, `media`, `energy`, `travel`, `custom` | Tailors business brief (`BRD.md`), KPIs, key filter, audit focus, and Live Finale Inspiration presets |
-| `designation` | `mixed`, `ceo`, `cfo`, `cto`, `cio`, `ciso`, `cpo`, `coo`, `cdao`, `architect`, `swe`, `delivery` | Tailors Run-of-Show, executive talking hooks, and Host Talk Track Framing |
-| `audienceType` | `exec-briefing`, `business-strategy`, `product-ops`, `arch-tech`, `cross-functional` | Adapts pacing and session narrative emphasis |
-| `showHostTips` | `0` (default), `1` | Allows candidates to toggle `Talk Track` notes in Candidate View |
-| `clientName` | `NovaBank` | Personalizes page headline, `BRD.md`, Live Finale `<context>`, and Run-of-Show |
-| `hostName` | `Alex` | Displays host attribution in blueprint and footer |
-| `env` | `local`, `ssh` | Switches Local PC vs. Remote GCE VM readiness profile |
-| `presenter` | `1` | Expands all `Talk Track` coaching walkthroughs (requires `admin=1`) |
+| `w` | `<opaque_token>` | Opaque encoded Host Studio setup (overrides `localStorage`; supports `#w=`) |
+| `m` | `<opaque_host_token>` | Opens directly in Host Studio (included in Host Links only) |
+| `view` | `cheatbook` | Opens directly into the single-page Cheat Book |
+| `q` | `dark+select` | Pre-fills the Cheat Book multi-keyword search bar |
+| `admin` | `0` (default), `1` | Attendee View (`0`) vs. Host Studio & Talk Track (`1`) |
+| `os` | `windows`, `mac`, `linux` | Selects the sole OS shown across commands and paths |
+| `activeTab` | `easy`, `medium`, `hard`, `pro`, `all` | Selects the active class |
+| `industry` | `dn`, `bfsi`, `retail`, `hcls`, ... | Tailors `BRD.md`, KPIs, filters, and Live Finale ideas |
+| `designation` | `mixed`, `ceo`, `cto`, `swe`, ... | Tailors Run-of-Show and Host talking hooks |
+| `audienceType` | `exec-briefing`, `cross-functional`, ... | Tailors pacing and Host framing |
+| `clientName` / `hostName` | `NovaBank` / `Alex` | Personalizes header, `BRD.md`, and footer |
 | `theme` | `light`, `dark` | Sets default visual theme |
 
-## Companion Files (`templates/`)
+## Templates (`templates/`)
 
-See `templates/README.md` for copy paths covering `BRD.md`, `AGENTS.md`, `portal-qa/SKILL.md` (+ `scripts/verify_portal.sh`), `hooks.json` (+ `safety_gate.sh`), `mcp_config.json`, custom specialist roles (`architect.md`, `security-critic.md`), Python Dynamic Workflows, Scheduled/UI Sidecars, a portable `plugin.json` capability bundle, and `ci/headless-eval.yml`. Every template is also embedded inside `index.html` under **Reference Templates** (filtered per track).
+See `templates/README.md` for copy paths (`BRD.md`, `AGENTS.md`, `portal-qa/SKILL.md`, `hooks.json`, `mcp_config.json`, specialist agents, Python workflows, scheduled sidecars, `plugin.json`, and CI evals). Every template is also embedded under **Tools → Templates (`.agents/`)**.
