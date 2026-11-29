@@ -5518,15 +5518,15 @@
     }
 
     .step-list {
-      gap: 18px;
+      gap: 36px;
     }
 
     .step-head {
-      padding: 13px 18px;
+      padding: 18px 22px 16px;
     }
 
     .step-title {
-      font-size: calc(18px * var(--content-scale));
+      font-size: calc(19.5px * var(--content-scale));
     }
 
     .sticky-progress-inner {
@@ -13638,7 +13638,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (btn) {
         const promptCopy = isPrompt || btn.hasAttribute('data-copy-prompt') || btn.getAttribute('data-inline-action') === 'copy-prompt';
         flashButtonState(btn, promptCopy
-          ? { icon: 'check', text: '✓ Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' }
+          ? { icon: 'check', text: 'Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' }
           : { icon: 'check', text: 'Copied', duration: 1800 });
       }
     }
@@ -13657,7 +13657,7 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       const canonicalBtn = box.querySelector('.prompt-bar .copy-btn');
       if (canonicalBtn) {
-        flashButtonState(canonicalBtn, { icon: 'check', text: '✓ Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' });
+        flashButtonState(canonicalBtn, { icon: 'check', text: 'Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' });
       }
     }
 

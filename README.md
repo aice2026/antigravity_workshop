@@ -4,8 +4,8 @@ A public-safe, self-contained single-file HTML guide (`index.html`) paired with 
 
 ## Two Views + Host Studio
 
-1. **Steps (`#page-candidate`)** — Pick a class directly at the top (`Easy` · `Medium` · `Hard` · `Pro` · `All`), follow numbered steps `1..N` (`1.1`, `1.2`) with 1-click copyable prompts, expand **Setup Check** / **Expected Result** / **Quick Fix** only when needed, and finish with the interactive **Live Finale** (`★`).
-2. **Cheat Book (`#page-cheatbook`)** — Single-page gallery of **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Rescue`) covering all **28 dev commands + 6 utility commands**.
+1. **Steps (`#page-candidate`)** — Pick a class directly at the top (`Easy` · `Medium` · `Hard` · `Pro` · `All`), see the dismissible 3-step welcome loop, follow outcome-first numbered steps `1..N` (`1.1`, `1.2`) with visible 1-line Goals, hoverable slash-command tooltips, primary blue **Copy Prompt** buttons (`✓ Copied — Paste in AGY`), wait-time notes on autonomous steps, auto-folding completed steps with **Current: Step X** quick jump, and finish with the interactive **Live Finale** (`★`) plus a **"What You Just Unlocked"** bridge.
+2. **Cheat Book (`#page-cheatbook`)** — Single-page gallery of **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Safety & Rescue`) led by the **Safety & Rescue Moves** handout (`/rewind`, `/fork`, `/btw`, `/context`, `/compact`, `/remote-control`).
    - **Multi-keyword search**: Type space- or comma-separated keywords (e.g., `dark select`, `390px /browser`, `race async`) to match all words, or `|` / `OR` (e.g., `undo | fork`) to match any word, with live `<mark>` highlighting and relevance ranking.
    - **Clickable command pills & bookmarks**: Click any `/command` pill to filter, bookmark favorites with `★`, download **4 pure-frontend starter `.html` files**, or expand the **All 34 Commands** quick table at the bottom.
    - **Deep links**: Share filtered views directly via `?view=cheatbook&q=dark+select`.
@@ -21,13 +21,13 @@ A public-safe, self-contained single-file HTML guide (`index.html`) paired with 
 | **Pro** | Production Factory (Local PC or GCP VM) | `1 → 15` + `★` | **26** | 6-Block XML (`<role>` → `<verification>`) + XML Live Finale |
 | **All** | Complete Path (Pro + `/owl` & `/generative_ui` polish) | `1 → 16` + `★` | **28** | 6-Block XML covering all 28 dev commands once + XML Live Finale |
 
-Pure session utilities (`/rewind`, `/undo`, `/fork`, `/branch`, `/btw`, `/context`, `/compact`, `/remote-control`) live under **Rescue** in the **Cheat Book** and the **All 34 Commands** quick table.
+Pure session utilities (`/rewind`, `/undo`, `/fork`, `/branch`, `/btw`, `/context`, `/compact`, `/remote-control`) are highlighted at the top of the **Cheat Book** as **Safety & Rescue Moves** and listed in the **All 34 Commands** quick table.
 
 ## Built-In Ergonomics
 
-- **Clean Header**: `Steps` | `Cheat Book`, `BRD.md`, single-pill OS selector (`Windows` · `macOS` · `Linux`), 1-click `Host`, compact `Tools` menu (`A-` / `100%` / `A+` text size, `.agents/` Templates, Presenter Laser Pointer [off by default], Print PDF), and 1-click Light/Dark theme.
-- **Guided Focus Mode (`Focus`)**: Spotlights the active step and action cell while softly dimming surrounding cards until hovered or checked off (`1.1` → `✓ 1.1`).
-- **Host Coaching (`admin=1`)**: Full `Talk Track` notes, inline/hover scrollable tooltips, and floating live `Prompter` with optional voice sentence highlighting (`https://` or `http://localhost`).
+- **Clean Header & Auto-Detected OS**: `Steps` | `Cheat Book`, `BRD.md`, auto-detected single-pill OS selector (`Windows` · `macOS` · `Linux` — preserves exact scroll position on OS or Light/Dark Theme toggle), 1-click `Host`, compact `Tools` menu (`A-` / `100%` / `A+` text size, `.agents/` Templates, Presenter Laser Pointer [off by default], Print PDF), and 1-click Light/Dark theme.
+- **Crisp Default + Optional Guided Focus Mode (`Focus: Off`)**: Every step renders crisp and bright on first load; toggle `Focus` on anytime to spotlight only the active step and cell.
+- **Host Coaching (`admin=1`)**: Full `Talk Track` notes, inline/hover scrollable tooltips, debounced URL state sync while typing in Host Studio, and floating live `Prompter` with optional voice sentence highlighting (`https://` or `http://localhost`).
 
 ## URL Parameters
 
