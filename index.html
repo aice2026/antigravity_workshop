@@ -6283,6 +6283,15 @@
       </div>
     </div>
 
+    <div class="utility-handout-box" style="margin-bottom:16px" aria-label="Safety and Rescue Moves">
+      <div class="utility-handout-title">Safety &amp; Rescue Moves — Undo &amp; Steer Fearlessly</div>
+      <ul class="utility-handout-list">
+        <li><strong>Undo &amp; Branch:</strong> <code>/rewind</code> (<code>/undo</code>) restores the previous step cleanly · <code>/fork</code> (<code>/branch</code>) lets you test an alternate idea safely.</li>
+        <li><strong>Ask &amp; Stay Sharp:</strong> <code>/btw</code> answers a quick side question mid-build · <code>/context</code> &amp; <code>/compact</code> keep long chats crisp.</li>
+        <li><strong>Remote Monitor:</strong> <code>/remote-control</code> lets you check and approve long runs from another browser or phone.</li>
+      </ul>
+    </div>
+
     <div class="cb-controls">
       <div class="cb-search-row">
         <div class="cb-search-wrap">
@@ -7227,11 +7236,11 @@
     };
 
     const CHEAT_SHEET_ROWS = [
-      { cmd: '/rewind (/undo)', cat: 'Utility Handout', use: 'Roll back the previous step cleanly to test a fresh direction.' },
-      { cmd: '/fork (/branch)', cat: 'Utility Handout', use: 'Fork the current conversation to explore an alternate design safely.' },
-      { cmd: '/btw <question>', cat: 'Utility Handout', use: 'Ask a quick read-only side question while active work continues uninterrupted.' },
-      { cmd: '/compact · /context', cat: 'Utility Handout', use: 'Inspect token usage and summarize long history into a crisp checkpoint.' },
-      { cmd: '/remote-control', cat: 'Utility Handout', use: 'Monitor and approve long /swarm or /teamwork runs from another browser or phone.' },
+      { cmd: '/rewind (/undo)', cat: 'Safety & Rescue', use: 'Roll back the previous step cleanly to test a fresh direction.' },
+      { cmd: '/fork (/branch)', cat: 'Safety & Rescue', use: 'Fork the current conversation to explore an alternate design safely.' },
+      { cmd: '/btw <question>', cat: 'Safety & Rescue', use: 'Ask a quick read-only side question while active work continues uninterrupted.' },
+      { cmd: '/compact · /context', cat: 'Safety & Rescue', use: 'Inspect token usage and summarize long history into a crisp checkpoint.' },
+      { cmd: '/remote-control', cat: 'Safety & Rescue', use: 'Monitor and approve long /swarm or /teamwork runs from another browser or phone.' },
       { cmd: '/codesearch', cat: 'Discovery', use: 'Search routes, helpers, callers, and conventions across the workspace.' },
       { cmd: '/add-dir <path>', cat: 'Discovery', use: 'Mount sibling or shared contract directories into the active workspace.' },
       { cmd: '/grill-me <idea>', cat: 'Planning', use: 'Answer one sharp question at a time with smart defaults to lock requirements.' },
@@ -8475,11 +8484,11 @@ function buildEasySteps(c) {
       tier: 'easy',
       commands: ['/codesearch', '/grill-me'],
       phaseTag: 'Map & Scope',
-      title: 'Map & Scope',
+      title: 'Scan Existing Files & Lock Scope',
       mins: fmtMins(5, c),
       estMins: 5,
       core: true,
-      goal: `Open **Antigravity Web** (\`antigravity.google.com\`), add \`BRD.md\`, scan existing workspace files with \`/codesearch\`, and answer 3 quick \`/grill-me\` questions to lock scope for **${c.appName}**.`,
+      goal: `Read \`BRD.md\` and answer 3 quick questions so Antigravity knows exactly what to build for **${c.appName}**.`,
       features: ['/codesearch', '/grill-me', 'BRD.md', 'Antigravity Web'],
       actions: [
         {
@@ -8493,15 +8502,15 @@ function buildEasySteps(c) {
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Run prompt & confirm 3 quick questions',
-          detail: 'Pick or confirm the suggested defaults.',
+          title: 'Copy & paste prompt, then confirm 3 quick questions',
+          detail: 'Accept or tweak the suggested defaults.',
           onlyEnv: null,
           say: 'Stack /codesearch and /grill-me first so Antigravity reads BRD.md and workspace files, then interviews you one sharp question at a time with smart defaults.'
         }
       ],
-      promptLabel: 'Easy Prompt · Map & Scope',
-      prompt: `/codesearch Scan \`@BRD.md\` and existing workspace files for naming and layout conventions. Then \`/grill-me\` with 3 short questions (each with a smart default) to lock the 4 KPI cards, \`${c.keyFilter}\` filter, and detail panel for ${c.appName} (${c.ind.short} · ${c.reg.label}).`,
-      see: 'Antigravity summarizes your workspace files and asks 3 concise questions with smart defaults to confirm feature scope.',
+      promptLabel: 'Easy Prompt · Scan & Scope',
+      prompt: `/codesearch Read \`@BRD.md\` and list existing workspace files. Then \`/grill-me\` with 3 short questions (each with a smart default) to lock the 4 KPI cards, \`${c.keyFilter}\` filter, and detail drawer for ${c.appName}.`,
+      see: 'Antigravity lists your files and asks 3 short questions with defaults.',
       stuck: 'Upload `BRD.md` via [[BRD.md]] first so `@BRD.md` resolves cleanly in chat.',
       talk: {
         intro: `Welcome ${audience}! Step 1 pairs \`/codesearch\` with \`/grill-me\` so we understand existing workspace conventions and lock clear requirements for **${c.appName}** upfront. ${c.ind.analogy}`,
@@ -8516,17 +8525,17 @@ function buildEasySteps(c) {
       tier: 'easy',
       commands: ['/plan', '/model', '/effort'],
       phaseTag: 'Blueprint & Brain',
-      title: 'Blueprint & Brain',
+      title: 'Review the Blueprint First',
       mins: fmtMins(6, c),
       estMins: 6,
       core: true,
-      goal: 'Select a deep reasoning `/model` at `high` `/effort`, draft a file-by-file `/plan` for `prototype.html`, and approve the blueprint before editing code.',
+      goal: 'Draft a clear plan for `prototype.html` and approve the layout before any code is written.',
       features: ['/plan', '/model', '/effort', 'implementation_plan.md'],
       actions: [
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Pick deep /model at high /effort & run prompt',
+          title: 'Pick a deep reasoning /model at high /effort & paste prompt',
           detail: '',
           onlyEnv: null,
           say: 'Now stack /model, /effort, and /plan: give the agent strong reasoning at high effort to architect our blueprint before writing a single line of code.'
@@ -8534,18 +8543,18 @@ function buildEasySteps(c) {
         {
           type: 'click',
           tag: 'CLICK',
-          title: 'Review plan & click Proceed',
-          detail: `Check that 4 KPI cards, the \`${c.keyFilter}\` filter, sortable table, and Detail Drawer appear in the plan, then click [[Proceed]].`,
+          title: 'Review the plan & click Proceed',
+          detail: `Confirm 4 KPI cards, the \`${c.keyFilter}\` filter, table, and Detail Drawer are listed, then click [[Proceed]].`,
           onlyEnv: null,
           say: 'Review implementation_plan.md in the Side Panel, leave an optional inline comment if you want any tweak, and click Proceed to lock the blueprint.'
         }
       ],
-      promptLabel: 'Easy Prompt · Blueprint & Brain',
-      prompt: `/plan Using a deep reasoning \`/model\` at \`high\` \`/effort\`, draft a clear blueprint for single-file \`prototype.html\` for ${c.appName} (${c.ind.short} · ${c.reg.label}): clean dark executive theme, 4 KPI cards, top \`${c.keyFilter}\` filter with Reset button, sortable table, Detail Drawer, browser \`localStorage\`, and 10 sample records across ${c.subRegionsStr}. Pause for approval first.${extraClause}`,
-      see: 'Antigravity writes a clean, reviewable `implementation_plan.md` covering layout, sample data, and interactivity, and pauses for [[Proceed]].',
+      promptLabel: 'Easy Prompt · Blueprint First',
+      prompt: `/plan Using a deep reasoning \`/model\` at \`high\` \`/effort\`, draft a clear plan for single-file \`prototype.html\` for ${c.appName}: dark theme, 4 KPI cards, top \`${c.keyFilter}\` filter with Reset, sortable table, Detail Drawer, browser \`localStorage\`, and 10 sample records (${c.subRegionsStr}). Pause for approval first.${extraClause}`,
+      see: '`implementation_plan.md` opens cleanly and waits for you to click [[Proceed]].',
       stuck: 'Choose [[plan]] from the slash popup menu so Antigravity enters planning mode before generating files.',
       talk: {
-        intro: 'Step 2 introduces **Blueprint & Brain**—combining `/plan`, `/model`, and `/effort` so the strongest reasoning shapes the architecture upfront.',
+        intro: 'Step 2 introduces **Review the Blueprint First**—combining `/plan`, `/model`, and `/effort` so strong reasoning shapes the layout upfront.',
         walkthrough: 'Open `implementation_plan.md` in the Side Panel and show how readable the file-by-file plan is for both technical and business stakeholders.',
         cue: 'Highlight the [[Proceed]] button and optional inline commenting directly inside the plan.',
         qa: 'Q: "When should I raise `/effort` to high?" A: During architecture and planning—investing deep reasoning early makes every downstream build step smooth.'
@@ -8557,11 +8566,12 @@ function buildEasySteps(c) {
       tier: 'easy',
       commands: ['/owl', '/skills'],
       phaseTag: 'Guided Deep Build',
-      title: 'Guided Deep Build',
+      title: 'Build Your Clickable Browser Prototype',
       mins: fmtMins(7, c),
       estMins: 7,
       core: true,
-      goal: `Activate domain coding standards via \`/skills\` alongside \`/owl\` to implement \`prototype.html\`, the \`+ New ${c.entity}\` form, \`localStorage\` persistence, and self-checks with long-horizon consistency.`,
+      waitNote: 'Takes ~25–45 sec while Antigravity writes prototype.html.',
+      goal: `Turn your approved plan into a working \`prototype.html\` with a \`+ New ${c.entity}\` form and browser save.`,
       features: ['/owl', '/skills', 'prototype.html', 'localStorage + Checks'],
       miniExamples: [
         {
@@ -8581,7 +8591,7 @@ description: "Check safe textContent rendering, dark-mode contrast, mobile layou
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Run build prompt for prototype.html',
+          title: 'Paste the build prompt for prototype.html',
           detail: '',
           onlyEnv: null,
           say: 'Stack /skills with /owl so coding standards stay active while /owl maintains long-horizon consistency across layout, form logic, and self-checks.'
@@ -8589,15 +8599,15 @@ description: "Check safe textContent rendering, dark-mode contrast, mobile layou
         {
           type: 'verify',
           tag: 'VERIFY',
-          title: 'Preview prototype.html and test filter + New record + Reset',
-          detail: `Open \`prototype.html\`, test the \`${c.keyFilter}\` dropdown, add one sample ${c.entity}, reload to confirm \`localStorage\`, and click [[Reset Demo Data]].`,
+          title: 'Open prototype.html & test filter, + New, and Reset',
+          detail: `Filter by \`${c.keyFilter}\`, add one sample ${c.entity}, reload to confirm save, and click [[Reset Demo Data]].`,
           onlyEnv: null,
           say: `Showcase the live ${c.appName} dashboard in Chrome—add one sample ${c.entity}, watch all 4 KPI cards recalculate, reload, and reset cleanly.`
         }
       ],
-      promptLabel: 'Easy Prompt · Guided Deep Build',
-      prompt: `/skills Activate clean UI, accessibility, and safe \`textContent\` coding standards (saving a starter \`.agents/skills/portal-qa/SKILL.md\`). Then use \`/owl\` to implement our approved \`prototype.html\` with a "+ New ${c.entity}" form, browser \`localStorage\` saving, a "Reset Demo Data" button, responsive mobile layout, and inline verification checks.${bonusClause}`,
-      see: '`prototype.html` and `.agents/skills/portal-qa/SKILL.md` are created cleanly; filtering, creating a record, reloading, and resetting all work smoothly.',
+      promptLabel: 'Easy Prompt · Build Prototype',
+      prompt: `/skills Activate clean UI and safe \`textContent\` standards (saving a starter \`.agents/skills/portal-qa/SKILL.md\`). Then use \`/owl\` to build our approved \`prototype.html\` with a "+ New ${c.entity}" form, browser \`localStorage\` saving, a "Reset Demo Data" button, and clean mobile layout.${bonusClause}`,
+      see: '`prototype.html` opens in Chrome with working filters, `+ New` form, browser save, and Reset.',
       stuck: 'Refresh Chrome after generation completes so the latest `prototype.html` loads cleanly.',
       talk: {
         intro: 'Step 3 pairs `/skills` with `/owl`—loading domain quality standards automatically while `/owl` guides a consistent, self-checked implementation.',
@@ -8612,25 +8622,25 @@ description: "Check safe textContent rendering, dark-mode contrast, mobile layou
       tier: 'easy',
       commands: ['/diff', '/open'],
       phaseTag: 'Inspect & Open',
-      title: 'Inspect & Open',
+      title: 'See Exactly What Changed',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
-      goal: 'Audit every modified line, error handler, and contrast detail in `/diff`, then jump straight to key sections of `prototype.html` in your editor with `/open`.',
+      goal: 'Review every generated line in `/diff` and jump straight to the KPI and filter code with `/open`.',
       features: ['/diff', '/open', 'Line-by-Line Audit', 'Editor Jump'],
       actions: [
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Inspect diff & jump to KPI code',
+          title: 'Paste prompt to inspect diff & open KPI code',
           detail: '',
           onlyEnv: null,
           say: 'Always inspect what the agent wrote! /diff opens the full interactive line audit, and /open jumps straight to our KPI and filter logic in the editor.'
         }
       ],
-      promptLabel: 'Easy Prompt · Inspect & Open',
-      prompt: `/diff Show a clear line-by-line audit of \`prototype.html\` highlighting form validation, safe \`textContent\` rendering, dark-mode contrast, and mobile layout. Then \`/open\` \`prototype.html\` directly at the KPI calculation and \`${c.keyFilter}\` filter section.`,
-      see: 'The interactive `/diff` highlights every added line cleanly, and `/open` focuses your editor directly on the KPI & filter code.',
+      promptLabel: 'Easy Prompt · See What Changed',
+      prompt: `/diff Show a clear line-by-line review of \`prototype.html\` checking form validation, dark-mode contrast, and mobile layout. Then \`/open\` \`prototype.html\` right at the KPI and \`${c.keyFilter}\` filter logic.`,
+      see: 'The diff highlights every added line and your editor opens straight on the KPI code.',
       stuck: 'Click any file row inside the Review panel to expand individual hunks.',
       talk: {
         intro: 'Step 4 builds human-in-the-loop confidence: `/diff` makes every line transparent, and `/open` jumps straight into the exact lines you want to verify.',
@@ -8645,25 +8655,25 @@ description: "Check safe textContent rendering, dark-mode contrast, mobile layou
       tier: 'easy',
       commands: ['/tasks'],
       phaseTag: 'Monitor & Verify',
-      title: 'Monitor & Verify',
+      title: 'Run Self-Checks & Watch Progress Live',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
-      goal: 'Run your script syntax check and local preview cleanly while monitoring background execution and exit status inside `/tasks`.',
+      goal: 'Run a quick syntax and structure check on `prototype.html` and track its live status in `/tasks`.',
       features: ['/tasks', 'Background Runner', 'Live Exit Status'],
       actions: [
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Run checks & inspect status in /tasks',
+          title: 'Paste prompt & watch the check finish in /tasks',
           detail: '',
           onlyEnv: null,
           say: 'Step 5 introduces `/tasks` so you can monitor running checks and preview servers cleanly in one dedicated drawer.'
         }
       ],
-      promptLabel: 'Easy Prompt · Monitor & Verify',
-      prompt: `/tasks Run our verification self-check on \`prototype.html\` (valid HTML structure, clean JavaScript syntax, safe \`textContent\` DOM checks, and sample record count) and start a clean preview check, reporting live task status and passing output in \`/tasks\`.`,
-      see: '`/tasks` displays the verification runner completing with a clean passing exit code and summary output.',
+      promptLabel: 'Easy Prompt · Run Live Check',
+      prompt: `/tasks Run a quick self-check on \`prototype.html\` confirming valid HTML, clean JavaScript syntax, safe text rendering, and 10 sample records, and show the passing status in \`/tasks\`.`,
+      see: '`/tasks` shows the check finishing with a clean green pass.',
       stuck: 'Open `/tasks` anytime to view live logs or stop a background preview cleanly.',
       talk: {
         intro: 'Step 5 keeps builds observable: `/tasks` gives you a live control panel for test suites, linters, and preview servers.',
@@ -8678,25 +8688,25 @@ description: "Check safe textContent rendering, dark-mode contrast, mobile layou
       tier: 'easy',
       commands: ['/artifact'],
       phaseTag: 'Final Walkthrough',
-      title: 'Final Walkthrough',
+      title: 'Review Your Finished Walkthrough',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
-      goal: 'Generate and review a polished implementation walkthrough and verification report inside `/artifact` ready for sign-off and your Live Audience Finale.',
+      goal: 'Create a short, shareable `walkthrough.md` summarizing everything built and verified.',
       features: ['/artifact', 'walkthrough.md', 'Sign-Off Report'],
       actions: [
         {
           type: 'prompt',
           tag: 'PROMPT',
-          title: 'Generate walkthrough in /artifact',
-          detail: 'Open `walkthrough.md` inside [[Artifacts]].',
+          title: 'Paste prompt & open walkthrough.md in Artifacts',
+          detail: 'Check the summary in [[Artifacts]] before the Live Finale.',
           onlyEnv: null,
           say: 'Finish our 6-step Easy build with `/artifact`: a crisp, shareable walkthrough summarizing every built feature and verified check before we jump into the Live Finale!'
         }
       ],
       promptLabel: 'Easy Prompt · Final Walkthrough',
-      prompt: `/artifact Generate a concise \`walkthrough.md\` summarizing \`prototype.html\` for ${c.appName}: list the 4 KPI cards, \`${c.keyFilter}\` filter, \`+ New ${c.entity}\` form, \`localStorage\` reset flow, verified checks, and a short 3-bullet demo guide.`,
-      see: '`walkthrough.md` opens cleanly in [[Artifacts]] with your complete feature summary and verification proof—ready for the Live Audience Finale below!',
+      prompt: `/artifact Write a short \`walkthrough.md\` summarizing \`prototype.html\` for ${c.appName}: list the KPI cards, \`${c.keyFilter}\` filter, \`+ New ${c.entity}\` form, verified checks, and a 3-bullet demo guide.`,
+      see: '`walkthrough.md` opens in [[Artifacts]] ready to share—now try the Live Finale below!',
       stuck: 'Click [[Artifacts]] in the side panel to reopen `walkthrough.md` anytime.',
       talk: {
         intro: 'Step 6 wraps our pre-run baseline with `/artifact`—turning finished work into an executive-ready walkthrough and sign-off record!',
@@ -8721,7 +8731,7 @@ function buildMediumSteps(c) {
       tier: 'medium',
       commands: ['/codesearch', '/grill-me', '/plan'],
       phaseTag: 'Spec & Architecture',
-      title: 'Spec & Architecture',
+      title: 'Lock Your Full-Stack API & UI Plan',
       mins: fmtMins(6, c),
       estMins: 6,
       core: true,
@@ -8768,7 +8778,7 @@ function buildMediumSteps(c) {
       tier: 'medium',
       commands: ['/plugin', '/skills'],
       phaseTag: 'UI & Security Standards',
-      title: 'UI & Security Standards',
+      title: 'Load UI & Security Quality Rules',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
@@ -8814,7 +8824,7 @@ description: "Enforce frontend-design and security-and-hardening across Frontend
       tier: 'medium',
       commands: ['/goal', '/permissions'],
       phaseTag: 'Autonomous Build Loop',
-      title: 'Autonomous Build Loop',
+      title: 'Build & Auto-Verify Frontend + Node API',
       mins: fmtMins(8, c),
       estMins: 8,
       core: true,
@@ -8864,7 +8874,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
       tier: 'medium',
       commands: ['/owl', '/generative_ui'],
       phaseTag: 'Guided State & UI Polish',
-      title: 'Guided State & UI Polish',
+      title: 'Sync Filter State & Preview KPI Layout',
       mins: fmtMins(6, c),
       estMins: 6,
       core: true,
@@ -8897,7 +8907,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
       tier: 'medium',
       commands: ['/browser', '/tasks'],
       phaseTag: 'Live Browser Verification',
-      title: 'Live Browser Verification',
+      title: 'Test Live Flows in Real Chrome',
       mins: fmtMins(6, c),
       estMins: 6,
       core: true,
@@ -8947,7 +8957,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
       tier: 'medium',
       commands: ['/artifact', '/diff'],
       phaseTag: 'Visual & Diff Audit',
-      title: 'Visual & Diff Audit',
+      title: 'Check Screenshots Beside Your Code Diff',
       mins: fmtMins(5, c),
       estMins: 5,
       core: true,
@@ -8980,7 +8990,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
       tier: 'medium',
       commands: ['/model', '/effort'],
       phaseTag: 'Fast Targeted Fixes',
-      title: 'Fast Targeted Fixes',
+      title: 'Patch Review Findings Rapidly',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
@@ -9013,7 +9023,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
       tier: 'medium',
       commands: ['/learn'],
       phaseTag: 'Capture Repo Rules',
-      title: 'Capture Repo Rules',
+      title: 'Save Verified Rules for Future Sessions',
       mins: fmtMins(4, c),
       estMins: 4,
       core: true,
@@ -9055,7 +9065,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/add-dir', '/codesearch'],
           phaseTag: 'Cross-Repo Discovery',
-          title: 'Cross-Repo Discovery',
+          title: 'Map Callers Across Mounted Cloud Repos',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9102,7 +9112,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/grill-me', '/owl'],
           phaseTag: 'Failure & Edge-Case Spec',
-          title: 'Failure & Edge-Case Spec',
+          title: 'Lock Cloud Retries, Idempotency & IAM',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9135,7 +9145,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/plan', '/artifact'],
           phaseTag: 'Phased Master Blueprint',
-          title: 'Phased Master Blueprint',
+          title: 'Approve a Phased Plan & Dependency Graph',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9171,7 +9181,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/swarm', '/goal', '/permissions'],
           phaseTag: 'Parallel Swarm Build',
-          title: 'Parallel Swarm Build',
+          title: 'Build Cloud API & UI in Parallel',
           mins: fmtMins(10, c),
           estMins: 10,
           core: true,
@@ -9221,7 +9231,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/agents', '/tasks'],
           phaseTag: 'Subagent Oversight',
-          title: 'Subagent Oversight',
+          title: 'Monitor Workers & Live VM Services',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9254,7 +9264,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/boost', '/model', '/effort'],
           phaseTag: 'Deep Bug & Race Diagnosis',
-          title: 'Deep Bug & Race Diagnosis',
+          title: 'Isolate & Fix Async Concurrency Races',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9290,7 +9300,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/teamwork'],
           phaseTag: 'Cross-Module Sync',
-          title: 'Cross-Module Sync',
+          title: 'Sync API, CSV Export & UI Together',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9326,7 +9336,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/browser'],
           phaseTag: 'End-to-End Load & UI Test',
-          title: 'End-to-End Load & UI Test',
+          title: 'Verify Live Cloud Data Over Private Tunnel',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9376,7 +9386,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/skills', '/diff'],
           phaseTag: 'Hardening & Final Audit',
-          title: 'Hardening & Final Audit',
+          title: 'Run Final Security & Concurrency Audit',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9409,7 +9419,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'hard',
           commands: ['/learn', '/agy-customizations'],
           phaseTag: 'Codify Architecture Rules',
-          title: 'Codify Architecture Rules',
+          title: 'Save Cloud Patterns into Workspace Rules',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9452,7 +9462,7 @@ Exit gate: \`node --check server.mjs\`, \`node --check app.js\`, and a local smo
           tier: 'pro',
           commands: ['/mcp', '/add-dir', '/permissions'],
           phaseTag: 'Wire Live Stack & Scope',
-          title: 'Wire Live Stack & Scope',
+          title: 'Connect Live MCP Tools & Safe Boundaries',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9546,7 +9556,7 @@ Connect live cloud and headless browser MCP servers, mount shared monorepo contr
           tier: 'pro',
           commands: ['/plugin', '/skills'],
           phaseTag: 'Install Domain Packs',
-          title: 'Install Domain Packs',
+          title: 'Load Team Packs & Build a QA Skill',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9602,7 +9612,7 @@ Verify installed domain packs via \`/plugin\`, activate security, ADR, and perfo
           tier: 'pro',
           commands: ['/hooks', '/agy-customizations'],
           phaseTag: 'Attach Auto-Guardrails',
-          title: 'Attach Auto-Guardrails',
+          title: 'Enforce Automatic Pre- & Post-Edit Hooks',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9672,7 +9682,7 @@ Attach fail-closed \`PreToolUse\` command guardrails and automatic \`PostToolUse
           tier: 'pro',
           commands: ['/codesearch', '/grill-me'],
           phaseTag: 'Schema-Aware Spec',
-          title: 'Schema-Aware Spec',
+          title: 'Map Live Schemas & Lock Tenant SLAs',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9725,7 +9735,7 @@ Map existing codebase symbols and data contracts with \`/codesearch\`, then cond
           tier: 'pro',
           commands: ['/plan', '/model', '/effort'],
           phaseTag: 'Multi-Phase Blueprint',
-          title: 'Multi-Phase Blueprint',
+          title: 'Draft & Approve a 4-Phase Master Plan',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -9782,7 +9792,7 @@ Define exact file paths, JSON record schema, and DOM IDs across four phases:
           tier: 'pro',
           commands: ['/agents'],
           phaseTag: 'Build Custom Personas',
-          title: 'Build Custom Personas',
+          title: 'Create Least-Privilege Specialist Agents',
           mins: fmtMins(5, c),
           estMins: 5,
           core: true,
@@ -9837,7 +9847,7 @@ Author three reusable Markdown custom agent personas with explicit YAML frontmat
           tier: 'pro',
           commands: ['/run-workflow'],
           phaseTag: 'Deterministic Pipeline',
-          title: 'Deterministic Pipeline',
+          title: 'Run a Scripted Python Audit Pipeline',
           mins: fmtMins(7, c),
           estMins: 7,
           core: true,
@@ -9893,7 +9903,7 @@ Author \`workflow.json\` and \`workflow.py\` orchestrating a deterministic 3-sta
           tier: 'pro',
           commands: ['/swarm'],
           phaseTag: 'Parallel Feature Swarm',
-          title: 'Parallel Feature Swarm',
+          title: 'Ship Parallel Features on Git Worktrees',
           mins: fmtMins(8, c),
           estMins: 8,
           core: true,
@@ -9949,7 +9959,7 @@ Dispatch three specialized workers on isolated \`git worktree\` branches plus a 
           tier: 'pro',
           commands: ['/goal', '/tasks'],
           phaseTag: 'Autonomous Test Loop',
-          title: 'Autonomous Test Loop',
+          title: 'Run Integration Tests Until 100% Green',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -10005,7 +10015,7 @@ Verify in \`tests/integration.test.mjs\`:
           tier: 'pro',
           commands: ['/boost'],
           phaseTag: 'Deep Query & Load Tuning',
-          title: 'Deep Query & Load Tuning',
+          title: 'Profile & Tune Concurrent API Latency',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -10058,7 +10068,7 @@ Profile hot API query/aggregation paths and concurrent write behavior using \`/b
           tier: 'pro',
           commands: ['/browser', '/artifact'],
           phaseTag: 'Live UI & Trace Proof',
-          title: 'Live UI & Trace Proof',
+          title: 'Capture Live Chrome & Lighthouse Proof',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -10111,7 +10121,7 @@ Drive complete multi-tenant and responsive user journeys in Chrome with \`/brows
           tier: 'pro',
           commands: ['/teamwork'],
           phaseTag: 'Cross-Repo Rollout',
-          title: 'Cross-Repo Rollout',
+          title: 'Sync Client SDK, Cloud Build & CI Evals',
           mins: fmtMins(7, c),
           estMins: 7,
           core: true,
@@ -10180,7 +10190,7 @@ Use \`/teamwork\` to synchronize a typed client SDK helper (\`sdk/records_client
           tier: 'pro',
           commands: ['/schedule'],
           phaseTag: 'Scheduled Audits & Bots',
-          title: 'Scheduled Audits & Bots',
+          title: 'Automate Weekday Morning Risk Digests',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -10248,7 +10258,7 @@ Configure a weekday morning risk-digest and regression audit schedule via \`/sch
           tier: 'pro',
           commands: ['/diff', '/open'],
           phaseTag: 'Final Changeset Inspection',
-          title: 'Final Changeset Inspection',
+          title: 'Inspect Security & Hook Diffs Line by Line',
           mins: fmtMins(4, c),
           estMins: 4,
           core: true,
@@ -10301,7 +10311,7 @@ Present a crisp, grouped \`/diff\` audit of all modified files, then \`/open\` o
           tier: 'pro',
           commands: ['/learn', '/migrate-workflows'],
           phaseTag: 'Package into a Team Skill',
-          title: 'Package into a Team Skill',
+          title: 'Package Everything into a 1-Click Plugin',
           mins: fmtMins(6, c),
           estMins: 6,
           core: true,
@@ -10376,7 +10386,7 @@ Capture verified session conventions via \`/learn\`, convert any legacy workflow
         tier: 'pro',
         commands: ['/owl', '/generative_ui'],
         phaseTag: 'Guided State & Interactive UI Polish',
-        title: 'Guided State & Interactive UI Polish',
+        title: 'Polish UI State & Preview Widget Inline',
         mins: fmtMins(6, c),
         estMins: 6,
         core: true,
@@ -12784,7 +12794,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       { id: 'prompts', label: 'Prompts' },
       { id: 'rules', label: 'Rules' },
       { id: 'automate', label: 'Automate' },
-      { id: 'rescue', label: 'Rescue' }
+      { id: 'rescue', label: 'Safety & Rescue' }
     ];
 
     const STARTER_HTML_FILES = {
@@ -13353,7 +13363,7 @@ document.getElementById('q').addEventListener('input',async e=>{
               <article class="cb-card" data-cb-card="${esc(card.id)}">
                 <div class="cb-card-top">
                   <div class="cb-card-cmds">
-                    ${card.commands.map(cmd => `<button class="cb-cmd-btn" type="button" data-cb-cmd="${esc(cmd)}" title="Filter by ${esc(cmd)}">${esc(cmd)}</button>`).join('')}
+                    ${card.commands.map(cmd => `<button class="cb-cmd-btn" type="button" data-cb-cmd="${esc(cmd)}" data-tip="${esc(getCmdWhyTip(cmd))} — Click to filter">${esc(cmd)}</button>`).join('')}
                   </div>
                   <div class="cb-card-meta">
                     <span class="cb-level-tag cb-lvl-${esc(card.level)}">${esc(card.level)}</span>
@@ -13374,9 +13384,9 @@ document.getElementById('q').addEventListener('input',async e=>{
                     <span>Prompt</span>
                     <div class="cb-card-actions">
                       ${starter ? `<button class="btn btn-sm" type="button" data-cb-starter="${esc(card.starterKey)}">Starter .html</button>` : ''}
-                      <button class="btn btn-sm copy-btn" type="button" data-copy-target="${esc(preId)}">
+                      <button class="btn btn-sm copy-btn prompt-copy-primary" type="button" data-copy-target="${esc(preId)}" data-copy-prompt="1">
                         <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">content_copy</span>
-                        <span>Copy</span>
+                        <span>Copy Prompt</span>
                       </button>
                     </div>
                   </div>
@@ -15325,12 +15335,28 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       document.getElementById('ref-search')?.addEventListener('input', e => renderCheatSheet(e.target.value));
 
+      // Jump directly to first incomplete step
+      document.getElementById('btn-jump-current')?.addEventListener('click', e => {
+        const sid = e.currentTarget.getAttribute('data-jump-current');
+        if (!sid) return;
+        if (foldedSteps.has(sid)) {
+          foldedSteps.delete(sid);
+          renderAll();
+        }
+        const target = document.getElementById(`step-${sid}`);
+        if (target) {
+          highlightCurrentStepPill(sid);
+          smoothFocusElement(target, { block: 'start' });
+        }
+      });
+
       // Reset progress for active workbook steps & sub-actions
       document.getElementById('btn-reset-progress').addEventListener('click', () => {
         const c = getCtx();
         const activeSteps = getActiveWorkbookSteps(buildSteps(c), c, state.activeTab);
         for (const s of activeSteps) {
           doneSteps.delete(s.id);
+          foldedSteps.delete(s.id);
           activeStepCells.delete(s.id);
           const prefix = `${s.id}:`;
           for (const k of Array.from(doneActions)) {
@@ -15604,15 +15630,50 @@ document.getElementById('q').addEventListener('input',async e=>{
           return;
         }
 
+        // Dismiss 3-step Welcome Banner cleanly
+        if (e.target.closest('#btn-dismiss-welcome')) {
+          welcomeDismissed = true;
+          try { localStorage.setItem(STORAGE_KEY_WELCOME, '1'); } catch { /* ignore */ }
+          document.getElementById('welcome-loop-banner')?.remove();
+          return;
+        }
+
+        // Fold / Unfold completed step card
+        const foldBtn = e.target.closest('[data-toggle-fold]');
+        if (foldBtn) {
+          const sid = foldBtn.getAttribute('data-toggle-fold');
+          if (sid) {
+            if (foldedSteps.has(sid)) foldedSteps.delete(sid);
+            else foldedSteps.add(sid);
+            preserveStepScroll(() => renderAll());
+          }
+          return;
+        }
+        const unfoldHead = e.target.closest('[data-unfold-head]');
+        if (unfoldHead && !e.target.closest('button')) {
+          const sid = unfoldHead.getAttribute('data-unfold-head');
+          if (sid && foldedSteps.has(sid)) {
+            foldedSteps.delete(sid);
+            preserveStepScroll(() => renderAll());
+            return;
+          }
+        }
+
         // Prominent Mark Done / Done toggle button (Step Card header)
         const toggleDoneBtn = e.target.closest('[data-toggle-done]');
         if (toggleDoneBtn) {
           const stepId = toggleDoneBtn.getAttribute('data-toggle-done');
           if (stepId) {
-            if (doneSteps.has(stepId)) doneSteps.delete(stepId);
-            else doneSteps.add(stepId);
+            if (doneSteps.has(stepId)) {
+              doneSteps.delete(stepId);
+              foldedSteps.delete(stepId);
+            } else {
+              doneSteps.add(stepId);
+              foldedSteps.add(stepId);
+              showToast('Step marked done ✓');
+            }
             persistDone();
-            renderAll();
+            preserveStepScroll(() => renderAll());
           }
           return;
         }
@@ -15654,15 +15715,25 @@ document.getElementById('q').addEventListener('input',async e=>{
           return;
         }
 
-        // Beat 4 Flow Button: Complete Step X & Continue to Step X+1 (or Finish Workshop)
+        // Beat 4 Flow Button: Complete Step X, fold cleanly, flash green confirmation & smoothly glide to Step X+1
         const completeNextBtn = e.target.closest('[data-complete-next]');
         if (completeNextBtn) {
           const stepId = completeNextBtn.getAttribute('data-complete-next');
           const nextId = completeNextBtn.getAttribute('data-next-step');
+          const stepCardEl = stepId ? document.getElementById(`step-${stepId}`) : null;
+          const stepNumAttr = stepCardEl ? stepCardEl.getAttribute('data-step-num') : '';
           if (stepId) {
             doneSteps.add(stepId);
+            foldedSteps.add(stepId);
+            if (nextId && nextId !== 'workshop-recap-anchor') foldedSteps.delete(nextId);
             persistDone();
             renderAll();
+            const foldedEl = document.getElementById(`step-${stepId}`);
+            if (foldedEl) {
+              foldedEl.classList.add('is-done-flash');
+              setTimeout(() => foldedEl.classList.remove('is-done-flash'), 900);
+            }
+            showToast(stepNumAttr ? `✓ Step ${stepNumAttr} complete` : '✓ Live Finale complete');
           }
           if (nextId) {
             const target = nextId === 'workshop-recap-anchor'
@@ -15670,7 +15741,7 @@ document.getElementById('q').addEventListener('input',async e=>{
               : document.getElementById(`step-${nextId}`);
             if (target) {
               if (nextId !== 'workshop-recap-anchor') highlightCurrentStepPill(nextId);
-              smoothFocusElement(target, { block: 'start', onlyIfOffscreen: true });
+              smoothFocusElement(target, { block: 'start' });
             }
           }
           return;
@@ -15685,6 +15756,10 @@ document.getElementById('q').addEventListener('input',async e=>{
         const jumpStepBtn = e.target.closest('[data-jump-step]');
         if (jumpStepBtn) {
           const sid = jumpStepBtn.getAttribute('data-jump-step');
+          if (sid && foldedSteps.has(sid)) {
+            foldedSteps.delete(sid);
+            renderAll();
+          }
           const target = document.getElementById(`step-${sid}`);
           if (target) {
             highlightCurrentStepPill(sid);
@@ -15752,8 +15827,10 @@ document.getElementById('q').addEventListener('input',async e=>{
 
         const copyBtn = e.target.closest('[data-copy-target]');
         if (copyBtn) {
-          const pre = document.getElementById(copyBtn.getAttribute('data-copy-target'));
-          if (pre) copyText(pre.textContent, copyBtn);
+          const tid = copyBtn.getAttribute('data-copy-target') || '';
+          const pre = document.getElementById(tid);
+          const isPrompt = copyBtn.hasAttribute('data-copy-prompt') || /^(prompt-|follow-|cb-prompt-)/.test(tid);
+          if (pre) copyText(pre.textContent, copyBtn, { isPrompt });
           return;
         }
 
