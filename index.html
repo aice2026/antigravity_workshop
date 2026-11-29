@@ -65,6 +65,8 @@
       --bg-page: #edf1f6;
       --bg-surface: #ffffff;
       --bg-surface-alt: #f7f9fc;
+      --bg-surface-2: #edf2f8;
+      --bg-card: #ffffff;
       --bg-card-head: #f2f5fa;
       --bg-card-head-alt: #e9eff7;
       --bg-cell-light: #ffffff;
@@ -152,6 +154,8 @@
       --bg-page: #0e1013;
       --bg-surface: #181b20;
       --bg-surface-alt: #1e2228;
+      --bg-surface-2: #242933;
+      --bg-card: #181b20;
       --bg-card-head: #21252c;
       --bg-card-head-alt: #272c35;
       --bg-cell-light: #232830;
@@ -2410,36 +2414,40 @@
       margin-top: 8px;
     }
 
-    /* Step Cards (Generous vertical separation & alternating accomplishment tones) */
+    /* Step Cards (Generous vertical separation, crisp elevation & distinct section dividers) */
     .step-list {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 36px;
     }
 
     .step-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 3px 10px rgba(32, 33, 36, 0.08), 0 1px 3px rgba(32, 33, 36, 0.05);
       overflow: hidden;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    html[data-theme="dark"] .step-card {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     .step-card:nth-child(even) {
       background: var(--bg-surface-alt);
     }
 
-    /* Beat 1: What You Will Accomplish Callout */
+    /* Beat 1: Concise 1-line "Why / Goal" Callout (Always visible to Candidates & Hosts) */
     .step-goal-box {
       background: var(--g-blue-soft);
       border: 1px solid var(--os-mac-border);
       border-left: 4px solid var(--g-blue);
       border-radius: var(--radius-md);
-      padding: 14px 17px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .beat-label {
@@ -4242,8 +4250,7 @@
       color: var(--ink-primary);
     }
 
-    /* Candidate View (body.is-locked): Minimal explanation — directions + copyable prompts only */
-    body.is-locked .step-goal-box,
+    /* Candidate View (body.is-locked): Clear 1-line Goal + crisp directions + unmistakable primary Copy Prompt */
     body.is-locked .mini-example-stack,
     body.is-locked .step-head .chip,
     body.is-locked .step-head .phase-badge-prerun,
@@ -4255,13 +4262,254 @@
     }
 
     body.is-locked .step-body {
-      padding: 14px 20px 16px;
-      gap: 12px;
+      padding: 18px 22px 20px;
+      gap: 18px;
+    }
+
+    body.is-locked .step-goal-box {
+      padding: 10px 15px;
+      margin-bottom: 2px;
+    }
+
+    body.is-locked .step-goal-box .step-goal {
+      margin: 0;
+      font-size: calc(15px * var(--content-scale));
+      line-height: 1.5;
+    }
+
+    body.is-locked .action-list {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      gap: 14px;
+    }
+
+    body.is-locked .prompt-box.is-inline-prompt {
+      margin-top: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
     body.is-locked .step-foot {
       justify-content: flex-end;
-      padding-top: 10px;
+      margin-top: 6px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border-subtle);
+    }
+
+    /* Distinct Header & Primary Blue Copy Prompt Hierarchy */
+    .step-head {
+      padding: 18px 22px 16px;
+      border-bottom: 1.5px solid var(--bg-cell-border);
+    }
+
+    .step-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-step-fold {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-step-fold:hover {
+      border-color: var(--g-blue);
+      color: var(--g-blue-text);
+      background: var(--g-blue-soft);
+    }
+
+    .step-card.is-done.is-folded {
+      background: var(--g-green-soft);
+      border-color: var(--g-green);
+      box-shadow: none;
+    }
+
+    .step-card.is-done.is-folded .step-head {
+      background: var(--g-green-soft);
+      border-bottom: none;
+      padding: 12px 20px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .step-card.is-done.is-folded .step-body {
+      display: none !important;
+    }
+
+    .step-card.is-done-flash {
+      box-shadow: 0 0 0 3px var(--g-green), var(--shadow-md) !important;
+    }
+
+    .prompt-copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-paste-hint {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .btn.prompt-copy-primary {
+      background: var(--g-blue);
+      border-color: var(--g-blue);
+      color: var(--ink-on-accent);
+      font-weight: 700;
+      padding: 7px 14px;
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
+    }
+
+    .btn.prompt-copy-primary:hover {
+      background: var(--g-blue-hover);
+      border-color: var(--g-blue-hover);
+      color: var(--ink-on-accent);
+    }
+
+    .btn.prompt-copy-primary.is-copied-cue {
+      background: var(--g-green);
+      border-color: var(--g-green);
+      color: var(--ink-on-accent);
+    }
+
+    /* Slash pill plain-English hover cue */
+    .cmd-pill[data-tip] {
+      cursor: help;
+      transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+
+    .cmd-pill[data-tip]:hover {
+      border-color: var(--g-blue);
+      background: var(--g-blue-soft);
+      color: var(--g-blue-text);
+    }
+
+    /* Expected wait-time micro-note on autonomous/multi-agent steps */
+    .step-wait-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--g-amber-soft);
+      border: 1px solid var(--os-win-border);
+      color: var(--g-amber-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Dismissible 3-Step Welcome Banner */
+    .welcome-loop-banner {
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--os-mac-border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-loop-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .welcome-loop-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--g-blue-text);
+      background: var(--g-blue-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .welcome-loop-arrow {
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* Jump to Current Step Pill inside Sticky Progress Bar */
+    .btn-jump-current {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--g-blue);
+      background: var(--g-blue-soft);
+      color: var(--g-blue-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .btn-jump-current:hover {
+      background: var(--g-blue);
+      color: var(--ink-on-accent);
+    }
+
+    /* Track-End "What You Just Unlocked" Bridge */
+    .unlock-bridge-card {
+      margin-top: 6px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--os-linux-border);
+      border-left: 4px solid var(--g-green);
+      background: var(--g-green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .unlock-bridge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .unlock-bridge-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--g-green-text);
+    }
+
+    .unlock-bridge-body {
+      margin: 0;
+      font-size: calc(15px * var(--content-scale));
+      color: var(--ink-primary);
+      line-height: 1.5;
     }
 
     body.is-locked .actions-header {
@@ -5990,11 +6238,17 @@
       <div class="sticky-prog-left">
         <span class="sticky-prog-label tabular" id="progress-text">0 / 6</span>
         <div class="sticky-prog-track" aria-hidden="true"><div class="sticky-prog-fill" id="progress-fill"></div></div>
-        <button class="focus-toggle-btn is-on" id="btn-focus-toggle" type="button" aria-pressed="true"
+        <button class="focus-toggle-btn" id="btn-focus-toggle" type="button" aria-pressed="false"
                 data-btn-name="Progress · Focus Mode"
-                data-tip="Spotlight active step and action.">
+                data-tip="Spotlight only the active step and action.">
           <span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span>
-          <span id="focus-toggle-label">Focus</span>
+          <span id="focus-toggle-label">Focus: Off</span>
+        </button>
+        <button class="btn-jump-current hidden" id="btn-jump-current" type="button"
+                data-btn-name="Progress · Jump to Current Step"
+                data-tip="Jump straight to your first incomplete step.">
+          <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">my_location</span>
+          <span id="jump-current-label">Current: Step 1</span>
         </button>
         <button class="btn btn-sm hidden" id="btn-reset-progress" type="button" data-btn-name="Progress · Reset">
           <span>Reset</span>
@@ -7012,9 +7266,26 @@
     //   1 = Host Studio View (enable via ?admin=1, opaque &m=, Ctrl+Shift+H, or header toggle)
     const DEFAULT_ADMIN_VIEW = 0;
 
+    function detectDefaultOs() {
+      try {
+        const nav = typeof navigator !== 'undefined' ? navigator : null;
+        const raw = [
+          nav && nav.userAgentData && nav.userAgentData.platform,
+          nav && nav.platform,
+          nav && nav.userAgent
+        ].filter(Boolean).join(' ');
+        if (/mac|iphone|ipad|ipod/i.test(raw)) return 'mac';
+        if (/linux|x11|ubuntu|fedora|cros/i.test(raw) && !/android/i.test(raw)) return 'linux';
+        if (/win/i.test(raw)) return 'windows';
+      } catch { /* fallback cleanly */ }
+      return 'windows';
+    }
+
+    const DETECTED_OS = detectDefaultOs();
+
     const DEFAULT_STATE = {
       admin: DEFAULT_ADMIN_VIEW, // 0 = Participant View (default), 1 = Host Studio (?admin=1 / &m=...)
-      os: 'windows',             // 'windows' (default) | 'mac' | 'linux'
+      os: DETECTED_OS,           // Auto-detected ('mac' | 'linux' | 'windows')
       industry: 'dn',
       designation: 'mixed',      // Profile / Role Designation
       audienceType: 'cross-functional', // Audience Type
@@ -7046,7 +7317,7 @@
       presenterMode: false,
       showHostTipsToCandidates: false,
       laserPointer: false,
-      focusMode: true,
+      focusMode: false,          // OFF by default so every step stays crisp on first load
       contentScale: 1.0,
       hostPasscode: '',
       feedbackUrl: '',
@@ -7068,7 +7339,8 @@
     const STORAGE_KEY_ACT_DONE = 'agy_workshop_v2_act_done';
     const STORAGE_KEY_PREREQS = 'agy_workshop_v2_prereqs';
     const STORAGE_KEY_LASER = 'agy_masterclass_laser_v2';
-    const STORAGE_KEY_FOCUS = 'agy_masterclass_focus_v1';
+    const STORAGE_KEY_FOCUS = 'agy_masterclass_focus_v2';
+    const STORAGE_KEY_WELCOME = 'agy_welcome_dismissed_v1';
     const STORAGE_KEY_FONT_SCALE = 'agy_masterclass_font_scale_v1';
     const STORAGE_KEY_CB_SAVED = 'agy_cheatbook_saved_v1';
 
@@ -7091,10 +7363,16 @@
     function loadStoredFocusPref() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_FOCUS);
-        if (raw === '0' || raw === 'false') return false;
         if (raw === '1' || raw === 'true') return true;
+        if (raw === '0' || raw === 'false') return false;
       } catch { /* ignore */ }
-      return true; // Guided Focus Readability Mode ON by default
+      return false; // Keep all steps crisp by default on first load
+    }
+
+    function loadStoredWelcomeDismissed() {
+      try {
+        return localStorage.getItem(STORAGE_KEY_WELCOME) === '1';
+      } catch { return false; }
     }
 
     function loadStoredFontScale() {
@@ -7295,7 +7573,7 @@
         merged.presenterMode = false;
       }
 
-      if (!Object.hasOwn(VALID_OS_KEYS, merged.os)) merged.os = 'windows';
+      if (!Object.hasOwn(VALID_OS_KEYS, merged.os)) merged.os = DETECTED_OS;
       if (!Object.hasOwn(INDUSTRIES, merged.industry)) merged.industry = 'dn';
       if (!Object.hasOwn(DESIGNATIONS, merged.designation)) merged.designation = 'mixed';
       if (!Object.hasOwn(REGIONS, merged.region)) merged.region = 'japac';
@@ -7310,6 +7588,7 @@
     let hostStudioOpen = state.admin === 1;
     let cheatBookOpen = state.showCheatBook !== false && _bootParams.get('view') === 'cheatbook' && !hostStudioOpen;
     let setupDrawerOpen = false;
+    let welcomeDismissed = loadStoredWelcomeDismissed();
     const cbState = {
       query: (_bootParams.get('q') || '').trim(),
       category: 'all',
@@ -7318,6 +7597,7 @@
     };
     let savedCheatCards = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_CB_SAVED) || '[]', []));
     let doneSteps = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_DONE) || '[]', []));
+    const foldedSteps = new Set(doneSteps); // Completed steps start folded into compact green headers (expandable anytime)
     let doneActions = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_ACT_DONE) || '[]', []));
     const activeStepCells = new Map(); // stepId -> active action keySuffix (e.g. '0', '1')
     let satisfiedPrereqs = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_PREREQS) || '[]', []));
@@ -7346,7 +7626,18 @@
       return forAdmin ? `w=${wToken}&m=${OPAQUE_ADMIN_TOKEN}` : `w=${wToken}`;
     }
 
+    let urlSyncTimer = null;
+    function scheduleSyncUrl(delayMs = 260) {
+      clearTimeout(urlSyncTimer);
+      urlSyncTimer = setTimeout(() => {
+        urlSyncTimer = null;
+        syncUrlWithState();
+      }, delayMs);
+    }
+
     function syncUrlWithState() {
+      clearTimeout(urlSyncTimer);
+      urlSyncTimer = null;
       const isAdmin = state.admin === 1;
       let qs = buildOpaqueQueryString(isAdmin, { lockSingleTrack: !isAdmin && Boolean(state.trackLocked) });
       if (cheatBookOpen && !hostStudioOpen && state.showCheatBook !== false) {
@@ -7367,7 +7658,7 @@
       }
     }
 
-    function persistState() {
+    function persistState({ debounceUrl = false } = {}) {
       try {
         const toSave = { ...state };
         delete toSave.admin;
@@ -7375,7 +7666,44 @@
         delete toSave.trackLocked;
         localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(toSave));
       } catch { /* ignore storage quota errors */ }
-      syncUrlWithState();
+      if (debounceUrl) scheduleSyncUrl(260);
+      else syncUrlWithState();
+    }
+
+    function preserveStepScroll(updateFn) {
+      const savedY = window.scrollY;
+      let anchorId = '';
+      let anchorTop = 0;
+      if (!hostStudioOpen && !cheatBookOpen) {
+        const hdr = document.getElementById('site-header');
+        const prog = document.getElementById('sticky-progress-bar');
+        const probeY = (hdr ? hdr.getBoundingClientRect().height : 56) + (prog ? prog.getBoundingClientRect().height : 46) + 16;
+        const cards = document.querySelectorAll('#track-content .step-card');
+        let bestDist = Infinity;
+        for (const card of cards) {
+          const rect = card.getBoundingClientRect();
+          const dist = Math.abs(rect.top - probeY);
+          if (rect.bottom >= probeY - 40 && dist < bestDist) {
+            bestDist = dist;
+            anchorId = card.id;
+            anchorTop = rect.top;
+          }
+        }
+      }
+      updateFn();
+      if (anchorId) {
+        const nextCard = document.getElementById(anchorId);
+        if (nextCard) {
+          const delta = nextCard.getBoundingClientRect().top - anchorTop;
+          if (Math.abs(delta) > 1) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' });
+            return;
+          }
+        }
+      }
+      if (Math.abs(window.scrollY - savedY) > 1) {
+        window.scrollTo({ top: savedY, behavior: 'instant' });
+      }
     }
 
     function persistDone() {
@@ -11361,6 +11689,22 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
         resetBtn.classList.toggle('hidden', completedCount === 0);
       }
 
+      const firstIncomplete = activeSteps.find(s => !doneSteps.has(s.id)) || null;
+      const jumpCurBtn = document.getElementById('btn-jump-current');
+      const jumpCurLbl = document.getElementById('jump-current-label');
+      if (jumpCurBtn && jumpCurLbl) {
+        if (firstIncomplete) {
+          jumpCurBtn.classList.remove('hidden');
+          jumpCurBtn.setAttribute('data-jump-current', firstIncomplete.id);
+          jumpCurLbl.textContent = firstIncomplete.isLiveFinale
+            ? 'Current: Finale'
+            : `Current: Step ${firstIncomplete.stepNum}`;
+        } else {
+          jumpCurBtn.classList.add('hidden');
+          jumpCurBtn.removeAttribute('data-jump-current');
+        }
+      }
+
       const pillsHtml = activeSteps.map(s => {
         const isDone = doneSteps.has(s.id);
         const isCur = currentVisibleStepId === s.id;
@@ -11437,6 +11781,62 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       `;
     }
 
+    const CMD_WHY_TIPS = {
+      '/codesearch': 'Scan workspace files and patterns first',
+      '/grill-me': 'Ask sharp questions to lock scope',
+      '/plan': 'Draft a reviewable blueprint before coding',
+      '/model': 'Pick deep reasoning or fast speed',
+      '/effort': 'Tune how deeply the agent thinks',
+      '/owl': 'Build multi-file features with steady focus',
+      '/skills': 'Load reusable team quality standards automatically',
+      '/diff': 'Review every edited line before accepting',
+      '/open': 'Jump straight to key code lines',
+      '/tasks': 'Watch dev servers and test runners',
+      '/artifact': 'Inspect plans, screenshots, and final walkthroughs',
+      '/plugin': 'Install a ready team extension bundle',
+      '/goal': 'Iterate hands-free until all checks pass',
+      '/permissions': 'Set safe file and command boundaries',
+      '/generative_ui': 'Preview interactive UI widgets right inline',
+      '/browser': 'Test flows live in real Chrome',
+      '/learn': 'Save today\'s fixes into permanent rules',
+      '/add-dir': 'Mount shared sibling folders into context',
+      '/swarm': 'Run parallel workers on one contract',
+      '/agents': 'Create and steer specialized subagent roles',
+      '/boost': 'Deep multi-step diagnosis for hard bugs',
+      '/teamwork': 'Sync schema, SDK, and UI updates',
+      '/agy-customizations': 'Manage workspace rules, templates, and setups',
+      '/mcp': 'Connect live database, cloud, and Chrome tools',
+      '/hooks': 'Enforce automatic pre- and post-edit checks',
+      '/run-workflow': 'Run scripted multi-stage Python pipelines',
+      '/schedule': 'Automate recurring weekday audits and digests',
+      '/migrate-workflows': 'Convert legacy workflows into reusable skills',
+      '/rewind': 'Undo the last step fearlessly',
+      '/undo': 'Undo the last step fearlessly',
+      '/fork': 'Branch safely to try alternate ideas',
+      '/branch': 'Branch safely to try alternate ideas',
+      '/btw': 'Ask a quick side question mid-build',
+      '/compact': 'Summarize long history into sharp context',
+      '/context': 'Check current chat token budget usage',
+      '/remote-control': 'Monitor and approve runs from mobile'
+    };
+
+    function getCmdWhyTip(cmd) {
+      const key = String(cmd || '').trim().toLowerCase();
+      return CMD_WHY_TIPS[key] || 'Antigravity slash command';
+    }
+
+    function getStepWaitNote(step) {
+      if (step && step.waitNote) return step.waitNote;
+      const cmds = Array.isArray(step && step.commands) ? step.commands : [];
+      if (cmds.includes('/swarm')) return 'Takes ~45–90 sec while parallel workers build and verify.';
+      if (cmds.includes('/goal')) return 'Takes ~30–60 sec while Antigravity builds and self-checks.';
+      if (cmds.includes('/run-workflow')) return 'Takes ~30–60 sec while scripted pipeline stages finish.';
+      if (cmds.includes('/teamwork')) return 'Takes ~45–75 sec while modules and tests synchronize.';
+      if (cmds.includes('/boost')) return 'Takes ~30–60 sec for deep multi-step root-cause analysis.';
+      if (cmds.includes('/browser')) return 'Takes ~20–45 sec while Chrome runs live clicks and checks.';
+      return '';
+    }
+
     function renderPromptBoxHtml(entry, isInline = true) {
       return `
         <div class="prompt-box ${isInline ? 'is-inline-prompt' : ''}">
@@ -11444,13 +11844,17 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
             <span class="prompt-bar-title">
               <span>${esc(entry.label)}</span>
             </span>
-            <button class="btn btn-sm copy-btn" type="button"
-                    data-copy-target="${esc(entry.preId)}"
-                    data-btn-name="${esc(entry.btnName)}"
-                    data-tip="${esc(entry.tip)}">
-              <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">content_copy</span>
-              <span>Copy</span>
-            </button>
+            <span class="prompt-copy-wrap">
+              <span class="prompt-paste-hint">Paste into Antigravity chat</span>
+              <button class="btn btn-sm copy-btn prompt-copy-primary" type="button"
+                      data-copy-target="${esc(entry.preId)}"
+                      data-copy-prompt="1"
+                      data-btn-name="${esc(entry.btnName)}"
+                      data-tip="${esc(entry.tip)}">
+                <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">content_copy</span>
+                <span>Copy Prompt</span>
+              </button>
+            </span>
           </div>
           <pre class="prompt-pre" id="${esc(entry.preId)}">${esc(entry.text)}</pre>
         </div>
@@ -11667,6 +12071,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
 
     function renderStepCard(step, c) {
       const checked = doneSteps.has(step.id);
+      const isFolded = checked && foldedSteps.has(step.id);
       const showHostTips = state.admin === 1 || Boolean(state.showHostTipsToCandidates);
       const talkOpen = showHostTips && (state.presenterMode || openTalkTracks.has(step.id));
       const isFin = Boolean(step.isLiveFinale);
@@ -11674,8 +12079,9 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       const stepLabel = stepNum !== null ? `Step ${stepNum}` : 'Live Finale';
       const stepCommands = Array.isArray(step.commands) ? step.commands : [];
       const cmdStackHtml = stepCommands.length
-        ? `<span class="cmd-stack" aria-label="Slash commands">${stepCommands.map((cmd, idx) => `${idx > 0 ? '<span class="cmd-plus">+</span>' : ''}<span class="cmd-pill">${esc(cmd)}</span>`).join('')}</span>`
+        ? `<span class="cmd-stack" aria-label="Slash commands">${stepCommands.map((cmd, idx) => `${idx > 0 ? '<span class="cmd-plus">+</span>' : ''}<span class="cmd-pill" data-tip="${esc(getCmdWhyTip(cmd))}">${esc(cmd)}</span>`).join('')}</span>`
         : '';
+      const waitNote = getStepWaitNote(step);
       const hasPrompt = Boolean(step.hasPrompt && step.prompt && String(step.prompt).trim());
       const promptId = `prompt-${step.id}`;
       const followId = `follow-${step.id}`;
@@ -11848,8 +12254,8 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
         : 'Mark complete and view your Next-Day Takeaways.';
 
       return `
-        <article class="step-card ${checked ? 'is-done' : ''} ${isCurrentStep ? 'is-current-step' : ''} ${isFin ? 'is-live-finale' : ''}" id="step-${step.id}" data-step-id="${esc(step.id)}" ${stepNum !== null ? `data-step-num="${stepNum}"` : ''}>
-          <div class="step-head">
+        <article class="step-card ${checked ? 'is-done' : ''} ${isFolded ? 'is-folded' : ''} ${isCurrentStep ? 'is-current-step' : ''} ${isFin ? 'is-live-finale' : ''}" id="step-${step.id}" data-step-id="${esc(step.id)}" ${stepNum !== null ? `data-step-num="${stepNum}"` : ''}>
+          <div class="step-head" ${isFolded ? `data-unfold-head="${esc(step.id)}"` : ''}>
             <div class="step-head-left">
               <div class="step-badges">
                 ${stepNum !== null ? `<span class="step-num-pill" aria-label="Step ${stepNum}">${stepNum}</span>` : ''}
@@ -11859,21 +12265,38 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
               </div>
               <h3 class="step-title">${escInline(step.title, { scope: `${stepLabel} Title`, promptMeta })}</h3>
             </div>
-            <button class="btn-step-done ${checked ? 'is-done' : ''}" type="button"
-                    data-toggle-done="${esc(step.id)}"
-                    data-btn-name="${esc(headDoneBtnName)}"
-                    aria-pressed="${checked}"
-                    data-tip="${checked ? 'Marked done. Click to unmark.' : `Mark ${stepLabel} complete.`}">
-              <span>${checked ? '✓ Done' : 'Mark Done'}</span>
-            </button>
+            <div class="step-head-actions">
+              ${checked ? `
+                <button class="btn-step-fold" type="button"
+                        data-toggle-fold="${esc(step.id)}"
+                        aria-expanded="${!isFolded}"
+                        data-tip="${isFolded ? 'Expand this completed step.' : 'Fold this completed step into a compact header.'}">
+                  <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">${isFolded ? 'expand_more' : 'expand_less'}</span>
+                  <span>${isFolded ? 'Show' : 'Fold'}</span>
+                </button>
+              ` : ''}
+              <button class="btn-step-done ${checked ? 'is-done' : ''}" type="button"
+                      data-toggle-done="${esc(step.id)}"
+                      data-btn-name="${esc(headDoneBtnName)}"
+                      aria-pressed="${checked}"
+                      data-tip="${checked ? 'Marked done. Click to unmark.' : `Mark ${stepLabel} complete.`}">
+                <span>${checked ? '✓ Done' : 'Mark Done'}</span>
+              </button>
+            </div>
           </div>
 
           <div class="step-body">
-            <!-- Host Context: What You Will Accomplish (hidden in minimal Candidate View) -->
+            <!-- Clear 1-Line Goal (Visible to both Candidates & Hosts) -->
             <div class="step-goal-box">
-              <span class="beat-label">Host Framing</span>
+              <span class="beat-label">Goal</span>
               <p class="step-goal step-objective">${renderFocusableProse(step.goal, { scope: `${stepLabel} Goal`, promptMeta })}</p>
             </div>
+            ${waitNote ? `
+              <div class="step-wait-note" role="note">
+                <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">schedule</span>
+                <span>${esc(waitNote)}</span>
+              </div>
+            ` : ''}
 
             ${stepPrereqs.length ? renderPrereqStack(stepPrereqs, `Readiness Check · ${c.os.label}`, stepLabel, c, `prereq-stack-${step.id}`) : ''}
 
@@ -12060,11 +12483,48 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       ];
     }
 
+    function getTrackUnlockBridge(trackId) {
+      if (trackId === 'easy') {
+        return {
+          nextTrack: 'medium',
+          nextLabel: 'Try Medium →',
+          body: 'You can now scope, blueprint, build, inspect diffs, and verify a browser prototype cleanly—ready for Medium\'s full-stack Node.js API, live Chrome testing, and permanent repo rules.'
+        };
+      }
+      if (trackId === 'medium') {
+        return {
+          nextTrack: 'hard',
+          nextLabel: 'Try Hard →',
+          body: 'You can now ship and verify full-stack features with live browser proof and saved rules—ready for Hard\'s multi-agent swarms, deep race debugging, and Google Cloud Firestore.'
+        };
+      }
+      if (trackId === 'hard') {
+        return {
+          nextTrack: 'pro',
+          nextLabel: 'Try Pro →',
+          body: 'You can now orchestrate parallel cloud swarms, squash race bugs, and harden IAM/ADC systems—ready for Pro\'s 6-Block XML prompts, Python pipelines, scheduled sidecars, and team plugins.'
+        };
+      }
+      if (trackId === 'pro') {
+        return {
+          nextTrack: 'all',
+          nextLabel: 'Explore All 28 →',
+          body: 'You now command the complete 6-Block XML engineering factory—ready to package your team\'s rules, skills, hooks, and CI evals into a 1-click organizational plugin.'
+        };
+      }
+      return {
+        nextTrack: '',
+        nextLabel: '',
+        body: 'You have walked through all 28 Antigravity development commands end to end—ready to ship governed, verified AI engineering workflows across any repository.'
+      };
+    }
+
     function renderWorkshopRecap(c, activeSteps) {
       const total = activeSteps.length;
       const doneCount = activeSteps.filter(s => doneSteps.has(s.id)).length;
       const allDone = total > 0 && doneCount === total;
       const takeaways = buildWorkshopTakeaways(c);
+      const bridge = getTrackUnlockBridge(state.activeTab);
       const printRecapBtnName = registerUniqueBtnName('Recap · Print or Save Workbook');
 
       const feedbackHref = /^https?:\/\//i.test(state.feedbackUrl || '') ? state.feedbackUrl.trim() : '';
@@ -12099,6 +12559,18 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
                 <p>${esc(t.body)}</p>
               </div>
             `).join('')}
+          </div>
+
+          <div class="unlock-bridge-card" aria-label="What you just unlocked">
+            <div class="unlock-bridge-text">
+              <span class="unlock-bridge-label">What You Just Unlocked</span>
+              <p class="unlock-bridge-body">${esc(bridge.body)}</p>
+            </div>
+            ${(bridge.nextTrack && !state.trackLocked) ? `
+              <button class="btn btn-primary btn-sm" type="button" data-quick-track="${esc(bridge.nextTrack)}">
+                <span>${esc(bridge.nextLabel)}</span>
+              </button>
+            ` : ''}
           </div>
         </section>
       `;
@@ -12179,6 +12651,21 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
 
     function renderActiveTrack(c, activeSteps, proRefPillars) {
       const root = document.getElementById('track-content');
+      const welcomeHtml = !welcomeDismissed ? `
+        <div class="welcome-loop-banner" id="welcome-loop-banner" role="region" aria-label="Quick start loop">
+          <div class="welcome-loop-steps">
+            <span class="welcome-loop-kicker">3-Step Loop</span>
+            <span>Open Antigravity</span>
+            <span class="welcome-loop-arrow" aria-hidden="true">→</span>
+            <span>Copy &amp; paste step prompt</span>
+            <span class="welcome-loop-arrow" aria-hidden="true">→</span>
+            <span>Verify &amp; click Next</span>
+          </div>
+          <button class="btn btn-sm btn-tonal" id="btn-dismiss-welcome" type="button" data-btn-name="Welcome Banner · Got It">
+            <span>Got it</span>
+          </button>
+        </div>
+      ` : '';
       const includeCapstone = state.activeTab === 'pro' || state.activeTab === 'all';
       const capstoneHtml = includeCapstone ? `
         <div class="host-tip-only">
@@ -12193,6 +12680,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       ` : '';
 
       root.innerHTML = `
+        ${welcomeHtml}
         <div class="step-list">${activeSteps.map(s => renderStepCard(s, c)).join('')}</div>
         ${renderWorkshopRecap(c, activeSteps)}
         ${capstoneHtml}
@@ -13058,7 +13546,8 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (cbEl) cbEl.checked = state.showCheatBook !== false;
     }
 
-    function readStudioFormIntoState() {
+    let studioTypingTimer = null;
+    function readStudioFormIntoState({ isTyping = false } = {}) {
       const audSel = document.getElementById('f-audience-type');
       if (audSel && Object.hasOwn(AUDIENCE_TYPES, audSel.value)) state.audienceType = audSel.value;
       const clientEl = document.getElementById('f-client');
@@ -13075,8 +13564,18 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (tipsEl) state.showHostTipsToCandidates = tipsEl.checked;
       const cbEl = document.getElementById('f-show-cheatbook');
       if (cbEl) state.showCheatBook = cbEl.checked;
-      persistState();
-      renderAll();
+      persistState({ debounceUrl: isTyping });
+      if (isTyping) {
+        clearTimeout(studioTypingTimer);
+        studioTypingTimer = setTimeout(() => {
+          studioTypingTimer = null;
+          renderHostProcedureCard(getCtx(), buildSteps(getCtx()));
+        }, 160);
+      } else {
+        clearTimeout(studioTypingTimer);
+        studioTypingTimer = null;
+        renderAll();
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -13092,21 +13591,23 @@ document.getElementById('q').addEventListener('input',async e=>{
       toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // ChatGPT-style subtle in-button feedback ("✓ Copied" / "✓ Opened")
-    function flashButtonState(btn, { icon = 'check', text = 'Copied', duration = 1800 } = {}) {
+    // ChatGPT-style subtle in-button feedback ("✓ Copied" / "✓ Copied — Paste in AGY")
+    function flashButtonState(btn, { icon = 'check', text = 'Copied', duration = 1800, cueCls = '' } = {}) {
       if (!btn) return;
       if (!btn._origHtml) btn._origHtml = btn.innerHTML;
       clearTimeout(btn._flashTimer);
       btn.classList.add('btn-copied');
+      if (cueCls) btn.classList.add(cueCls);
       btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">${esc(icon)}</span><span>${esc(text)}</span>`;
       btn._flashTimer = setTimeout(() => {
         if (btn._origHtml) btn.innerHTML = btn._origHtml;
         btn.classList.remove('btn-copied');
+        if (cueCls) btn.classList.remove(cueCls);
         btn._origHtml = null;
       }, duration);
     }
 
-    async function copyText(text, btn = null) {
+    async function copyText(text, btn = null, { isPrompt = false } = {}) {
       let ok = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -13124,10 +13625,15 @@ document.getElementById('q').addEventListener('input',async e=>{
         try { document.execCommand('copy'); } catch { /* ignore */ }
         ta.remove();
       }
-      if (btn) flashButtonState(btn, { icon: 'check', text: 'Copied', duration: 1800 });
+      if (btn) {
+        const promptCopy = isPrompt || btn.hasAttribute('data-copy-prompt') || btn.getAttribute('data-inline-action') === 'copy-prompt';
+        flashButtonState(btn, promptCopy
+          ? { icon: 'check', text: '✓ Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' }
+          : { icon: 'check', text: 'Copied', duration: 1800 });
+      }
     }
 
-    // In-place spotlight: pulse Prompt Box border & sync "Copied" without forcing unnecessary scroll
+    // In-place spotlight: pulse Prompt Box border & sync "✓ Copied — Paste in AGY" without forcing unnecessary scroll
     function spotlightPromptBox(targetPreId) {
       const pre = document.getElementById(targetPreId);
       if (!pre) return;
@@ -13141,7 +13647,7 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       const canonicalBtn = box.querySelector('.prompt-bar .copy-btn');
       if (canonicalBtn) {
-        flashButtonState(canonicalBtn, { icon: 'check', text: 'Copied', duration: 1800 });
+        flashButtonState(canonicalBtn, { icon: 'check', text: '✓ Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' });
       }
     }
 
@@ -14541,7 +15047,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             state.os = nextOs;
             closeOsPicker();
             persistState();
-            renderAll();
+            preserveStepScroll(() => renderAll());
           }
         });
       }
@@ -14588,7 +15094,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       // Cheat Book interactive search & filters
       document.getElementById('cb-search')?.addEventListener('input', e => {
         cbState.query = e.target.value;
-        syncUrlWithState();
+        scheduleSyncUrl(260);
         renderCheatBookPage(getCtx());
       });
       document.getElementById('cb-clear')?.addEventListener('click', () => {
@@ -14669,7 +15175,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       document.getElementById('btn-theme')?.addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         persistState();
-        renderAll();
+        preserveStepScroll(() => renderAll());
       });
 
       document.getElementById('btn-print-student')?.addEventListener('click', () => triggerPrint('student'));
@@ -14747,12 +15253,13 @@ document.getElementById('q').addEventListener('input',async e=>{
         hostPage.addEventListener('input', e => {
           const tid = e.target.id;
           if (tid === 'studio-industry-search' || tid === 'studio-designation-search') return;
-          readStudioFormIntoState();
+          const isText = e.target.tagName === 'INPUT' && e.target.type !== 'checkbox';
+          readStudioFormIntoState({ isTyping: isText });
         });
         hostPage.addEventListener('change', e => {
           const tid = e.target.id;
           if (tid === 'studio-industry-search' || tid === 'studio-designation-search') return;
-          readStudioFormIntoState();
+          readStudioFormIntoState({ isTyping: false });
         });
       }
 
