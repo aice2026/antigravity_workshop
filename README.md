@@ -1,21 +1,23 @@
 # Google Antigravity · Hands-On Guide
 
-A public-safe, self-contained single-file HTML guide (`index.html`) paired with `.agents/` reference templates (`templates/`). Built for effortless, minimum-word usability across three clean views — **Steps**, **Designer**, and **Cheat Book** — plus a streamlined **Host Studio** for live sessions.
+A public-safe, self-contained single-file HTML guide (`index.html`) paired with `.agents/` reference templates (`templates/`). Built for effortless, minimum-word usability across **three clean views** — **Workshop**, **Cheat Book**, and **Host & Designer**.
 
-## Three Views + Host Studio
+## Three Clean Views
 
-1. **Steps (`#page-candidate`)** — Pick a class directly at the top (`Easy` · `Medium` · `Hard` · `Pro` · `All`), see the dismissible 3-step welcome loop, follow outcome-first numbered steps `1..N` (`1.1`, `1.2`) with visible 1-line Goals, hoverable slash-command tooltips, primary blue **Copy Prompt** buttons (`✓ Copied — Paste in AGY`), wait-time notes on autonomous steps, auto-folding completed steps with **Current: Step X** quick jump, and finish with the interactive **Live Finale** (`★`) plus a **"What You Just Unlocked"** bridge.
-2. **Workshop Designer (`#page-custom`, `?view=designer` / `?view=custom`)** — Calm, minimum-effort 3-step **AI Workshop Curator** producing one ready-to-run **Final Sequence of Prompts**:
-   - **Step 1 — Pick Client Context & Skills**: Quick-pick pills right up front — optional **Starter** preset (`45m Exec` · `2h Hands-On` · `6h Full-Day` · `Multi-Day`), **Client Stage** (`Exploring` · `Evaluating` · `Pilot` · `Scaling`), **Current AI Tool** (`GitHub Copilot`, `Cursor`, `Claude Code`, `Gemini Code Assist`, `Amazon Q`, `ChatGPT Enterprise`, or `Starting Fresh`), **Top Pain Points** with 1-click *Auto-match skills*, and compact **Level & Prompt Count** selectors. Optional extra details (**Client Name, Industry, Session Duration, Primary Tech Stack, Discovery Notes**) tuck cleanly inside one collapsible `+ Optional: Client name, industry, stack & notes` drawer with a filled-count badge. Directly below sits the full-width **32-Skill Pill Catalog** (covering 34 commands) with phase filter pills, search, **one stationary horizontal explanation bar** that updates smoothly on hover/focus/tap, and a compact lifecycle-ordered **Selected Skills** strip with smart auto-placement and 1-click remove.
-   - **Step 2 — Curate with AI (Copy Prompt → Paste JSON)**: One unified 2-part AI handoff card:
-     - **A. Copy Prompt**: Choose between **two prompt modes only** — **Deep Analysis Prompt** (default: thorough multi-step analysis weaving client stage, current AI tool bridge, pain points, stack, and selected skills into one optimal sequence) or **Quick** (fast, concise single-pass prompt ready for Gemini, Antigravity, or any LLM) — and click **Copy AI Curation Prompt** (raw prompt stays collapsed behind `Preview prompt` until opened). Both modes generate **one single Final Sequence Workshop JSON**.
-     - **B. Paste AI Reply**: Paste the curated JSON reply into one clean textarea (resilient parser handles fenced ` ```json ` blocks, bare `{ ... }` objects, embedded code fences inside prompt strings, prose around JSON, and graceful fallback for older dual-JSON payloads) and click **Build Workshop** — or use quiet inline `Upload .json`, `Try Sample`, and `Reset`. Imported workshops persist automatically in `localStorage`.
-   - **Step 3 — Run Workshop**: Renders one clean **Final Sequence of Prompts** — compact **"What We're Building"** summary (`Live Draft` vs `✦ AI-Curated`, `0/K done` progress counter), **Execution Prompts | Host Talk Track** tabs (`Inline talk track` and `Expand all` toggles), click-to-reveal prompt cards (full prompt hidden until clicked, clickable `1..K` completion checks, immediate **Copy Prompt**, expected outcome, and host coaching), and a single export strip (**Copy Runbook**, **Download JSON**, **Proposal / Print**, **Share Link** — plus Markdown `.md` export in Proposal view).
-3. **Cheat Book (`#page-cheatbook`)** — Single-page gallery of **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Safety & Rescue`) led by the **Safety & Rescue Moves** handout (`/rewind`, `/fork`, `/btw`, `/context`, `/compact`, `/remote-control`).
+1. **Workshop (`#page-candidate`, `?view=workshop` / `?view=steps`)** — Run either a **Custom Curated Workshop** (launched straight from Host & Designer via **`Go to Workshop →`**) or any built-in track (`Easy` · `Medium` · `Hard` · `Pro` · `All`). Includes:
+   - Outcome-first numbered steps `1..N` (`1.1`, `1.2`) with visible 1-line Goals, hoverable slash-command tooltips, primary blue **Copy Prompt** buttons (`✓ Copied — Paste in AGY`), auto-folding completed steps with unified progress & **Current: Step X** quick jump, and interactive **Live Finale** (`★`) + **"What You Just Unlocked"** completion recap.
+   - One-click **`Export PDF`** directly in the workshop header (producing a clean, client-shareable Daylight Workshop Guide with a dedicated Page-1 cover block) and **`← Edit in Host`** (automatically hidden in locked Attendee links and Offline HTML exports).
+2. **Cheat Book (`#page-cheatbook`, `?view=cheatbook`)** — Single-page gallery of **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Safety & Rescue`) led by the **Safety & Rescue Moves** handout (`/rewind`, `/fork`, `/btw`, `/context`, `/compact`, `/remote-control`).
    - **Multi-keyword search**: Type space- or comma-separated keywords (e.g., `dark select`, `390px /browser`, `race async`) to match all words, or `|` / `OR` (e.g., `undo | fork`) to match any word, with live `<mark>` highlighting and relevance ranking.
    - **Clickable command pills & bookmarks**: Click any `/command` pill to filter, bookmark favorites with `★`, download **4 pure-frontend starter `.html` files**, or expand the **All 34 Commands** quick table at the bottom.
    - **Deep links**: Share filtered views directly via `?view=cheatbook&q=dark+select`.
-4. **Host Studio (`#page-host`, `Ctrl+Shift+H` / `Cmd+Shift+H` or `Host` button)** — Pick Class, Industry, Role, Audience, optional branding/passcode/feedback URL, and toggle Talk Track or Cheat Book visibility. Jump to **Steps** or **Workshop Designer**, copy opaque Attendee Links (`?w=`), Host Links (`?w=&m=`), download standalone Offline HTML, or print PDF Guides and Host Runbooks.
+3. **Host & Designer (`#page-custom`, `Host` nav tab, `Ctrl+Shift+H` / `Cmd+Shift+H`, or `?view=host` / `?view=designer` / `?view=custom`)** — Unified Host Studio & 3-step **AI Workshop Curator** with zero duplicated controls:
+   - **Navbar Pill Explanation Takeover**: Hovering or keyboard-focusing any skill pill or context/constraint pill cleanly overlays a single-line explanation + compatibility hint right inside the sticky top navbar (`#navbar-pill-inspector`) with zero vertical layout shift — saving vertical space while keeping explanations in one predictable place. On touch devices, tapping a pill opens the overlay with an explicit `×` dismiss button.
+   - **Step 1 — Pick Context, Platform & 42 Skills**: Quick-pick pills upfront for optional **Starter** preset (`45m Exec` · `2h Hands-On` · `6h Full-Day` · `Multi-Day`), **Client Stage**, **Current AI Tool**, **Target Platform** (`Web App`, `Backend / API`, `Android`, `iOS`, `Flutter`, `Data / Analytics`, `Cloud / IaC`, `CLI / Systems`), **Top Pain Points**, and **Format** (`Level`: `Easy` · `Medium` · `Hard` · `Pro` · `All`, plus `Prompts`: `Auto · 3 · 4 · 5 · 6 · 8`).
+   - **Collapsible Environment Constraints & Host Settings Drawer**: One optional drawer (`+ Optional: Environment Constraints, Client & Host Settings`) holds **5 Architect Constraint rows** (**Cloud Preference** [strictly isolating GCP, AWS, Azure, Multi-Cloud, On-Prem/VPC, or Local-Only], **Security & Network**, **OS & Workspace**, **Repo & Codebase** [co-selectable `BYOR` + `Monorepo`/`Polyrepo`], and **CI/CD & Git Host**) plus all **Host Studio controls** (Client Name, Industry, Duration, Role/Designation, Audience Type, Host Name, Host Passcode, Feedback URL, Tech Stack, Discovery Notes, Talk Track & Cheat Book toggles, Reset Defaults, and Exit Host Mode).
+   - **42 Platform-Aware Skills Catalog**: Full-width pill catalog with phase filter chips + **`Selected (N)`** filter chip, search, and inline **`Auto-match`** (matching active platforms, pain points, and constraints while filtering out compatibility cautions) + **`Clear`** buttons directly in the catalog header. Skills are automatically ordered along the engineering lifecycle (`Discover → Plan → Guardrails → Build → Verify → Automate → Rescue`) behind the scenes.
+   - **Step 2 — Curate with AI (Copy Prompt → Paste JSON)**: Choose between **Deep Analysis Prompt** (default) or **Quick** and copy a single constraint-aware curation prompt ready for Gemini, Antigravity, or any LLM; paste or upload the single-sequence JSON reply (resilient parser handles fenced ` ```json ` blocks, bare `{ ... }` objects, embedded code fences inside prompt strings, prose around JSON, and graceful fallback for older dual-JSON payloads) to load the curated workshop.
+   - **Step 3 — Run, Launch & Share**: Review **"What We're Building"** (`Live Draft` vs `✦ AI-Curated`, unified progress with Workshop view), toggle **Execution Prompts | Host Talk Track**, click **`Go to Workshop →`** to deliver directly in `#page-candidate`, click **`Export PDF`** (defaulting to a clean Client Workshop Document, with an optional **`Include Talk Track`** toggle), or open **`Share & Export ▾`** for **Copy Attendee Link**, **Copy Host Link**, **Download Offline HTML** (recommended for AI-Curated JSON workshops — bakes `workshopSource: 'curated'` and the full curated JSON losslessly), **Export Host Runbook PDF**, **Preview Full Proposal**, **Download JSON**, **Copy Markdown Runbook**, and **Download `.md`**.
 
 ## Workshop JSON Schema (v2.0)
 
@@ -28,7 +30,7 @@ Step 2A's curation prompt (**Deep Analysis Prompt** or **Quick**) emits **one si
   "subtitle": "Hands-on workshop progression bridging from GitHub Copilot to verified delivery.",
   "whatWereBuilding": {
     "headline": "One-line concrete outcome attendees build and verify together",
-    "summary": "2-3 sentence summary connecting current AI tool(s), stage, pain points, stack, and Antigravity workflow.",
+    "summary": "2-3 sentence summary connecting current AI tool(s), stage, platform, cloud/security constraints, pain points, stack, and Antigravity workflow.",
     "clientName": "NovaBank Platform Engineering",
     "industry": "Banking & Financial Services",
     "clientStage": "Active Evaluation / Trial",
@@ -54,7 +56,7 @@ Step 2A's curation prompt (**Deep Analysis Prompt** or **Quick**) emits **one si
       "skills": ["AGENTS.md", "/codesearch"],
       "goal": "Clear 1-line measurable goal for this step.",
       "whatToDo": ["Short concrete attendee action 1 (1 line).", "Short concrete attendee action 2 (1 line)."],
-      "prompt": "Complete, ready-to-paste Antigravity prompt tailored to the client stack, current AI tool transition, and pain points.",
+      "prompt": "Complete, ready-to-paste Antigravity prompt tailored to the client stack, constraints, current AI tool transition, and pain points.",
       "expectedOutcome": "Concrete observable proof visible to the whole room.",
       "talkTrack": "Natural spoken words the host says while introducing and narrating this step.",
       "hostCue": "Practical pacing, screen-share, or room facilitation cue.",
@@ -70,41 +72,43 @@ Step 2A's curation prompt (**Deep Analysis Prompt** or **Quick**) emits **one si
 }
 ```
 
-## Classes (0 Repeated Commands per Class)
+## Standard Built-In Tracks (0 Repeated Commands per Track)
 
-| Class | Environment | Steps + Finale | Unique Commands | Prompt Style |
+| Track | Environment | Steps + Finale | Unique Commands | Prompt Style |
 | :--- | :--- | :--- | :---: | :--- |
 | **Easy** | Antigravity Web (Chrome) · `prototype.html` + `localStorage` | `1 → 6` + `★` | **11** | Plain English + 3-field Live Finale |
 | **Medium** | Local PC + Node.js JSON Backend (`server.mjs` + `data/*.json`) | `1 → 8` + `★` | **16** | Structured Full-Stack + 4-field Live Finale |
-| **Hard** | Remote GCP GCE VM (`gcloud`) + Cloud Firestore (IAM/ADC) | `1 → 10` + `★` | **20** | Production Cloud & Multi-Agent + 5-field Live Finale |
-| **Pro** | Production Factory (Local PC or GCP VM) | `1 → 15` + `★` | **26** | 6-Block XML (`<role>` → `<verification>`) + XML Live Finale |
+| **Hard** | Remote Cloud VM + Managed NoSQL Database (IAM/ADC) | `1 → 10` + `★` | **20** | Production Cloud & Multi-Agent + 5-field Live Finale |
+| **Pro** | Production Factory (Local PC or Remote VM) | `1 → 15` + `★` | **26** | 6-Block XML (`<role>` → `<verification>`) + XML Live Finale |
 | **All** | Complete Path (Pro + `/owl` & `/generative_ui` polish) | `1 → 16` + `★` | **28** | 6-Block XML covering all 28 dev commands once + XML Live Finale |
 
 Pure session utilities (`/rewind`, `/undo`, `/fork`, `/branch`, `/btw`, `/context`, `/compact`, `/remote-control`) are highlighted at the top of the **Cheat Book** as **Safety & Rescue Moves** and listed in the **All 34 Commands** quick table.
 
-## Built-In Ergonomics
+## Built-In Ergonomics & PDF Export
 
-- **Clean Header & Auto-Detected OS**: `Steps` | `Designer` | `Cheat Book`, `BRD.md`, auto-detected single-pill OS selector (`Windows` · `macOS` · `Linux` — preserves exact scroll position on OS or Light/Dark Theme toggle), 1-click `Host`, compact `Tools` menu (`A-` / `100%` / `A+` text size, `.agents/` Templates, Presenter Laser Pointer [off by default], Print PDF), and 1-click Light/Dark theme.
+- **Clean 3-Tab Header & Auto-Detected OS**: `Workshop` | `Cheat Book` | `Host`, `BRD.md`, auto-detected single-pill OS selector (`Windows` · `macOS` · `Linux` — preserves exact scroll position on OS or Light/Dark Theme toggle), compact `Tools` menu (`A-` / `100%` / `A+` text size, `.agents/` Templates, Presenter Laser Pointer [off by default], **Export Workshop PDF**, **Export Host Runbook PDF**), and 1-click Light/Dark theme.
+- **One-Click Shareable PDF Export**: Uses native browser print-to-PDF with clean `@page` margins, forced Daylight print contrast (even from Dark Mode), a dedicated Page-1 document cover (`#print-doc-cover`), auto-expanded steps and full prompt blocks, clean pre-filled filenames (`<Client>-Antigravity-Workshop-Guide` vs `<Client>-Antigravity-Host-Runbook`), and strict hiding of internal host talk tracks and speaker bubbles on Client Workshop PDFs.
 - **Crisp Default + Optional Guided Focus Mode (`Focus: Off`)**: Every step renders crisp and bright on first load; toggle `Focus` on anytime to spotlight only the active step and cell.
-- **Host Coaching (`admin=1`)**: Full `Talk Track` notes, inline/hover scrollable tooltips, debounced URL state sync while typing in Host Studio, and floating live `Prompter` with optional voice sentence highlighting (`https://` or `http://localhost`).
+- **Host Coaching & Passcode Protection**: Full `Talk Track` notes, inline/hover scrollable tooltips, floating live `Prompter` with optional voice sentence highlighting (`https://` or `http://localhost`), and strict attendee-locked share links (`?locked=1` / baked Offline HTML / Attendee Links hide Host controls completely while respecting any configured `Host Passcode`).
 
 ## URL Parameters
 
 | Parameter | Example | Effect |
 | :--- | :--- | :--- |
-| `w` | `<opaque_token>` | Opaque encoded Host Studio setup (overrides `localStorage`; supports `#w=`) |
-| `m` | `<opaque_host_token>` | Opens directly in Host Studio (included in Host Links only) |
-| `view` | `designer`, `custom`, `cheatbook` | Opens directly into the Workshop Designer (`designer` or legacy `custom`) or Cheat Book |
-| `skills` | `agents-md,codesearch,plan,browser` | Optional comma-separated skill IDs for Workshop Designer |
-| `prompts` | `4` | Optional target number of curated prompts in Workshop Designer |
+| `w` | `<opaque_token>` | Opaque encoded Host & Designer setup (overrides `localStorage`; supports `#w=`) |
+| `m` | `<opaque_host_token>` | Unlocks Host Mode directly (included in Host Links only) |
+| `view` | `host`, `designer`, `custom`, `workshop`, `steps`, `cheatbook` | Routes directly to Host & Designer (`host` / `designer` / `custom`), Workshop (`workshop` / `steps`), or Cheat Book |
+| `locked` | `1` | Enables strict Attendee Locked Mode (hides `Host` tab, `← Edit in Host`, and footer unlock link) |
+| `skills` | `agents-md,codesearch,plan,browser` | Optional comma-separated skill IDs for Host & Designer |
+| `prompts` | `4` | Optional target number of curated prompts in Host & Designer |
 | `q` | `dark+select` | Pre-fills the Cheat Book multi-keyword search bar |
-| `admin` | `0` (default), `1` | Attendee View (`0`) vs. Host Studio & Talk Track (`1`) |
+| `admin` / `host` | `0` (default), `1` | Requests Host Mode (`1`); strictly prompts for `Host Passcode` whenever a passcode is configured without `&m=`, and never overrides Attendee Locked Mode |
 | `os` | `windows`, `mac`, `linux` | Selects the sole OS shown across commands and paths |
-| `activeTab` | `easy`, `medium`, `hard`, `pro`, `all` | Selects the active class |
+| `activeTab` | `easy`, `medium`, `hard`, `pro`, `all` | Selects the active standard track |
 | `industry` | `dn`, `bfsi`, `retail`, `hcls`, ... | Tailors `BRD.md`, KPIs, filters, and Live Finale ideas |
-| `designation` | `mixed`, `ceo`, `cto`, `swe`, ... | Tailors Run-of-Show and Host talking hooks |
+| `designation` | `mixed`, `ceo`, `cto`, `swe`, ... | Tailors Host framing and talking hooks |
 | `audienceType` | `exec-briefing`, `cross-functional`, ... | Tailors pacing and Host framing |
-| `clientName` / `hostName` | `NovaBank` / `Alex` | Personalizes header, `BRD.md`, and footer |
+| `clientName` / `hostName` | `NovaBank` / `Alex` | Personalizes header, cover block, `BRD.md`, and footer |
 | `theme` | `light`, `dark` | Sets default visual theme |
 
 ## Templates (`templates/`)
