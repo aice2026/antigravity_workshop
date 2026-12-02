@@ -1248,6 +1248,10 @@
       justify-content: center;
     }
 
+    .site-header.is-pill-touch .npi-close-btn {
+      display: inline-flex;
+    }
+
     @media (hover: none), (pointer: coarse) {
       .npi-close-btn {
         display: inline-flex;
@@ -4931,7 +4935,7 @@
       .talk-panel-bar,
       .host-switch-pop,
       .btn-step-done,
-      .step-fold-btn,
+      .btn-step-fold,
       .btn-complete-next,
       .step-foot,
       .checkpoint-tab-bar,
@@ -5021,16 +5025,16 @@
         max-width: 100%;
         padding: 0;
       }
-      .step-card {
+      .step-card, .action-item {
         box-shadow: none !important;
         break-inside: auto;
         border: 1px solid #dadce0 !important;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
-      .step-head {
+      .step-head, .action-head, .action-label-kicker {
         break-after: avoid;
       }
-      .hero-card, .l10-divider, .action-item {
+      .hero-card, .l10-divider, .step-goal-box {
         box-shadow: none !important;
         break-inside: avoid;
         border: 1px solid #dadce0 !important;
