@@ -22286,7 +22286,11 @@ document.getElementById('q').addEventListener('input',async e=>{
       ].join(', ');
 
       function isCoarseTouchPointer() {
-        return Boolean(window.matchMedia && window.matchMedia('(hover: none)').matches);
+        return Boolean(
+          (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches)) ||
+          (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
+          (window.innerWidth && window.innerWidth <= 860)
+        );
       }
 
       function refreshInspectedPillAfterAction(attrName, attrVal) {
