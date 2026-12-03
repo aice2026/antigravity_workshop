@@ -17864,20 +17864,33 @@ document.getElementById('q').addEventListener('input',async e=>{
       };
     }
 
-    function resolveAutoPromptCount(n) {
+    function resolveAutoPromptCount(selectedIdsOrCount) {
+      const ids = Array.isArray(selectedIdsOrCount) ? selectedIdsOrCount : null;
+      const n = ids ? ids.length : (Number(selectedIdsOrCount) || 0);
       if (n <= 0) return 0;
-      if (n <= 3) return n;
-      if (n <= 5) return 3;
-      if (n <= 8) return 4;
-      if (n <= 12) return 5;
-      if (n <= 18) return 6;
-      return Math.min(8, Math.ceil(n / 3));
+      if (n <= 2) return 1;
+
+      const byDensity = n <= 6 ? 2 : (n <= 10 ? 3 : (n <= 16 ? 4 : (n <= 24 ? 5 : Math.min(6, Math.ceil(n / 5)))));
+      if (!ids) return byDensity;
+
+      // Keep prompts minimal while respecting natural lifecycle macro-stages:
+      // Stage 1: Discover/Plan (p1-p2), Stage 2: Guardrails/Build (p3-p4), Stage 3: Verify/Automate/Rescue (p5-p7)
+      const macroStages = new Set();
+      for (const id of ids) {
+        const sk = CUSTOM_SKILL_MAP[id];
+        const pNum = sk ? (Number(String(sk.phase || 'p1').slice(1)) || 1) : 1;
+        macroStages.add(pNum <= 2 ? 1 : (pNum <= 4 ? 2 : 3));
+      }
+      if (n <= 4 && macroStages.size <= 1) return 1;
+      const stageFloor = macroStages.size >= 3 && n >= 5 ? 3 : Math.min(2, macroStages.size);
+      return Math.max(1, Math.min(n, Math.max(byDensity, stageFloor)));
     }
 
-    function resolveTargetPromptCount(n) {
+    function resolveTargetPromptCount(selectedIdsOrCount) {
+      const n = Array.isArray(selectedIdsOrCount) ? selectedIdsOrCount.length : (Number(selectedIdsOrCount) || 0);
       if (n <= 0) return 0;
       const req = Number(state.designerPromptCount) || 0;
-      if (req <= 0) return resolveAutoPromptCount(n);
+      if (req <= 0) return resolveAutoPromptCount(selectedIdsOrCount);
       return Math.max(1, Math.min(n, Math.round(req)));
     }
 
@@ -18132,8 +18145,8 @@ document.getElementById('q').addEventListener('input',async e=>{
       const selectedSet = new Set(selectedIds);
       const phaseById = Object.fromEntries(CUSTOM_SKILL_PHASES.map(p => [p.id, p]));
 
-      const targetPromptCount = resolveTargetPromptCount(selectedIds.length);
-      const autoPromptCount = resolveAutoPromptCount(selectedIds.length);
+      const targetPromptCount = resolveTargetPromptCount(selectedIds);
+      const autoPromptCount = resolveAutoPromptCount(selectedIds);
       const buckets = partitionSkillsIntoBuckets(selectedIds, targetPromptCount);
 
       let cursorMins = parseTimeToMins(intake.startTime);
@@ -18644,7 +18657,8 @@ document.getElementById('q').addEventListener('input',async e=>{
       const i = plan.intake;
       const modeId = normalizeDesignerAiMode(i.aiModeObj.id);
       const clientDisplay = c.client || `${c.ind.short} Engineering Team`;
-      const targetK = Math.max(1, plan.targetPromptCount || (state.designerPromptCount > 0 ? state.designerPromptCount : 4));
+      const isAutoCount = plan.isAutoBudget !== false && (Number(state.designerPromptCount) || 0) <= 0;
+      const targetK = Math.max(1, plan.targetPromptCount || (state.designerPromptCount > 0 ? state.designerPromptCount : 3));
       const selectedSkills = plan.selectedIds.map(id => CUSTOM_SKILL_MAP[id]).filter(Boolean);
       const phaseById = Object.fromEntries(CUSTOM_SKILL_PHASES.map(p => [p.id, p]));
       const notes = (state.customGoal || '').trim();
@@ -18731,9 +18745,19 @@ document.getElementById('q').addEventListener('input',async e=>{
           ? selectedSkills.map((sk, idx) => `${idx + 1}. ${sk.pillCmd} (${sk.label}) — ${sk.shortDesc}`).join('\n')
           : '1. Choose 4–6 core Antigravity skills matching the platform, cloud, and brief.';
 
+        const quickIntroLine = isAutoCount
+          ? `In a single pass, generate ONE ready-to-run Final Sequence Workshop JSON using the minimum sense-making number of prompts (guided minimum: ~${targetK}) tailored to the client context, architectural constraints, and selected Antigravity skills below.`
+          : `In a single pass, generate ONE ready-to-run Final Sequence Workshop JSON (${targetK} prompts, id: 1 to ${targetK}) tailored to the client context, architectural constraints, and selected Antigravity skills below.`;
+        const quickCountLine = isAutoCount
+          ? `- Target Prompt Count: Minimum sense-making count (guided minimum ~${targetK} prompts — group naturally related skills into cohesive milestones and avoid unnecessary splitting)`
+          : `- Target Prompt Count: EXACTLY ${targetK} execution prompts (id: 1..${targetK})`;
+        const quickRule1 = isAutoCount
+          ? `1. Emit EXACTLY ONE valid RFC 8259 JSON object inside a single \`\`\`json code block containing the minimum sense-making number of prompts (id: 1..K, guided minimum ~${targetK}).`
+          : `1. Emit EXACTLY ONE valid RFC 8259 JSON object inside a single \`\`\`json code block containing ${targetK} prompts (id: 1..${targetK}).`;
+
         return [
           'You are an Expert Google Antigravity Workshop Architect.',
-          `In a single pass, generate ONE ready-to-run Final Sequence Workshop JSON (${targetK} prompts, id: 1 to ${targetK}) tailored to the client context, architectural constraints, and selected Antigravity skills below.`,
+          quickIntroLine,
           'Smoothly bridge from the team\'s current AI tool(s) and pain points into the strongest hands-on workshop arc (Discover → Scope/Plan → Guardrails → Build → Live Proof → Scale/Rescue).',
           '',
           '=== CLIENT CONTEXT ===',
@@ -18743,7 +18767,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           `- Top Pain Points: ${i.painPhrase}`,
           `- Tech Stack & Verification: ${i.stackPhrase} (${i.primaryTestCmd})`,
           `- Duration & Level: ${i.durationObj.label} (~${i.durationObj.mins} min) · ${levelFormatGuidance}`,
-          `- Target Prompt Count: EXACTLY ${targetK} execution prompts (id: 1..${targetK})`,
+          quickCountLine,
           ...(notes ? [`- Discovery Notes: ${notes}`] : []),
           '',
           '=== ARCHITECTURAL CONSTRAINTS (MANDATORY) ===',
@@ -18753,7 +18777,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           quickSkills,
           '',
           '=== OUTPUT RULES ===',
-          `1. Emit EXACTLY ONE valid RFC 8259 JSON object inside a single \`\`\`json code block containing ${targetK} prompts (id: 1..${targetK}).`,
+          quickRule1,
           '2. Cover EVERY selected skill above inside "skills" arrays and actively invoke each command/file inside the "prompt" text.',
           `3. Honor ALL architectural constraints above (${i.platformPhrase}, ${i.cloudObj.full}, ${i.securityObj.label}, ${i.osIdeObj.label}, ${i.repoPhrase}, ${i.ciObj.label}).`,
           `4. Match Audience Level "${i.familiarity.label}" (${i.familiarity.promptBadge}), fit ~${i.durationObj.mins} min total, and keep all language positive and public-safe.`,
@@ -18774,15 +18798,25 @@ document.getElementById('q').addEventListener('input',async e=>{
           }).join('\n')
         : '1. Select the 4–6 highest-impact Antigravity capabilities matching the client platform, cloud, stage, current AI tools, and pain points.';
 
+      const deepStep2 = isAutoCount
+        ? `2. Architect the Single Optimal Minimum Sequence: Determine the minimum sense-making number of execution prompts (auto-guided minimum: ~${targetK}) that naturally combines all ${selectedSkills.length || 'selected'} skills into cohesive, high-signal milestones without artificial splitting — connecting familiar current-tool workflows early while progressing cleanly along a disciplined engineering delivery arc (Discover → Scope/Plan → Guardrails → Build → Live Proof → Scale/Rescue).`
+        : `2. Architect the Single Optimal Sequence: Organize all ${selectedSkills.length || 'selected'} skills into EXACTLY ${targetK} cohesive execution prompts that connect familiar current-tool workflows early while progressing cleanly along a disciplined engineering delivery arc (Discover → Scope/Plan → Guardrails → Build → Live Proof → Scale/Rescue).`;
+      const deepCountLine = isAutoCount
+        ? `- Target Prompt Count: Minimum sense-making count (auto-guided ~${targetK} prompts — keep the total prompt count as minimal and cohesive as possible without fragmenting natural steps)`
+        : `- Exact Target Prompt Count: ${targetK} execution prompts (numbered id: 1 to ${targetK})`;
+      const deepRule1 = isAutoCount
+        ? `1. Produce the minimum sense-making number of objects inside "prompts" (starting at id: 1; guided minimum ~${targetK}) forming ONE cohesive Final Sequence — combine naturally adjacent skills rather than splitting artificially.`
+        : `1. Produce EXACTLY ${targetK} objects inside "prompts" (id: 1 through ${targetK}) forming ONE cohesive Final Sequence.`;
+
       return [
         '/deepagent',
         'Act as an Expert Google Antigravity Workshop Architect. Perform a deep, multi-step analysis of the Client Discovery Brief, Architectural Constraints, and Selected Antigravity Skills below to design ONE optimal, ready-to-deliver Final Sequence Workshop JSON.',
         '',
         '=== DEEP ANALYSIS WORKFLOW ===',
         `1. Diagnose Transition & Environment Fit: Analyze the client's maturity stage ("${i.clientStage.label}"), current AI tool habits (${i.aiToolsPhrase}), target platform (${i.platformPhrase}), cloud (${i.cloudObj.full}), security posture (${i.securityObj.label}), top pain points (${i.painPhrase}), and tech stack (${i.stackPhrase}) to identify the most natural opening bridge and highest-impact native proof moments.`,
-        `2. Architect the Single Optimal Sequence: Organize all ${selectedSkills.length || 'selected'} skills into EXACTLY ${targetK} cohesive execution prompts that connect familiar current-tool workflows early while progressing cleanly along a disciplined engineering delivery arc (Discover → Scope/Plan → Guardrails → Build → Live Proof → Scale/Rescue).`,
+        deepStep2,
         '3. Craft Live Facilitation Depth: Write concrete, copy-paste-ready prompts using platform-native verification commands, observable expected outcomes, crisp attendee steps, conversational host talk tracks, tactical pacing cues, and fast /rewind recovery tips.',
-        '4. Self-Verify Before Output: Confirm exact prompt count, 100% selected-skill coverage, strict adherence to cloud/platform/security constraints, realistic timing within the target duration, positive public-safe wording, and strict RFC 8259 JSON validity — then emit ONE clean ```json code block ready to paste directly into Host & Designer.',
+        '4. Self-Verify Before Output: Confirm minimal sense-making prompt structure, 100% selected-skill coverage, strict adherence to cloud/platform/security constraints, realistic timing within the target duration, positive public-safe wording, and strict RFC 8259 JSON validity — then emit ONE clean ```json code block ready to paste directly into Host & Designer.',
         '',
         '=== CLIENT DISCOVERY BRIEF ===',
         `- Client / Team: ${clientDisplay}`,
@@ -18796,7 +18830,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         `- Field & Discovery Notes: ${notes || 'Keep examples realistic, practical, and directly tied to the platform, cloud, current AI tools, tech stack, and pain points above.'}`,
         `- Session Duration: ${i.durationObj.label} (~${i.durationObj.mins} min total)`,
         `- Audience Level & Prompt Format: ${levelFormatGuidance}`,
-        `- Exact Target Prompt Count: ${targetK} execution prompts (numbered id: 1 to ${targetK})`,
+        deepCountLine,
         '',
         '=== ARCHITECTURAL CONSTRAINTS (STRICTLY ENFORCED) ===',
         ...constraintLines,
@@ -18805,7 +18839,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         skillsSection,
         '',
         '=== CURATION & JSON RULES ===',
-        `1. Produce EXACTLY ${targetK} objects inside "prompts" (id: 1 through ${targetK}) forming ONE cohesive Final Sequence.`,
+        deepRule1,
         '2. Weave EVERY selected Antigravity skill above into at least one prompt\'s "skills" array and actively invoke its slash command or file workflow inside the "prompt" text.',
         '3. Ground every prompt, code artifact, test command, and example strictly in the client\'s Target Platform(s), Cloud Preference, Security & Network posture, OS, Repo Mode, CI/CD Host, Current AI Tool(s), Tech Stack, Industry, and Pain Points.',
         `4. Match the prompt writing style strictly to Audience Level "${i.familiarity.label}" (${i.familiarity.promptBadge}).`,
@@ -18920,7 +18954,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       const toolList = i.nonFreshAi.length ? i.nonFreshAi : ['GitHub Copilot'];
       const primaryTool = toolList[0];
       const notes = (state.customGoal || '').trim();
-      const desiredK = Math.max(3, Math.min(6, plan.targetPromptCount || 4));
+      const desiredK = Math.max(1, Math.min(6, plan.targetPromptCount || 3));
       const selectedSkills = plan.selectedIds.map(id => CUSTOM_SKILL_MAP[id]).filter(Boolean);
       const selectedCmds = selectedSkills.length
         ? selectedSkills.map(s => s.pillCmd)
@@ -19381,6 +19415,42 @@ document.getElementById('q').addEventListener('input',async e=>{
         return { kind: 'context', id: fmtId, dotCls: '', cmd: f.badge, title: f.title, mins: '', desc: f.desc, hint: `Best for: ${f.bestFor}`, isCaution: false, isSelected: false, statusText: 'Click to load' };
       }
 
+      const countAttr = el.getAttribute('data-wd-prompt-count');
+      if (countAttr !== null) {
+        const val = Number(countAttr);
+        const curReq = Number(state.designerPromptCount) || 0;
+        const isSel = val === 0 ? curReq <= 0 : curReq === val;
+        if (val === 0) {
+          const autoN = resolveAutoPromptCount(getOrderedSelectedSkillIds()) || 3;
+          return {
+            kind: 'context',
+            id: 'prompt-auto',
+            dotCls: '',
+            cmd: 'Prompts',
+            title: `Auto · Min (${autoN})`,
+            mins: '',
+            desc: 'Keeps the workshop at the minimum sense-making number of prompts by grouping related skills naturally until you choose a fixed count.',
+            hint: 'Default mode: guides both the Live Draft and AI Curation Prompt to stay minimal and cohesive.',
+            isCaution: false,
+            isSelected: isSel,
+            statusText: isSel ? '✓ Active' : 'Click for Auto · Min'
+          };
+        }
+        return {
+          kind: 'context',
+          id: `prompt-${val}`,
+          dotCls: '',
+          cmd: 'Prompts',
+          title: `Exactly ${val} Prompts`,
+          mins: '',
+          desc: `Pins the workshop strictly to ${val} execution prompts across all selected skills.`,
+          hint: 'Click Auto · Min anytime to return to the minimal sense-making prompt count.',
+          isCaution: false,
+          isSelected: isSel,
+          statusText: isSel ? '✓ Active' : `Click to pin ${val}`
+        };
+      }
+
       return null;
     }
 
@@ -19448,12 +19518,13 @@ document.getElementById('q').addEventListener('input',async e=>{
     }
 
     function renderPromptBudgetControlsHtml(selectedCount, targetPromptCount, autoPromptCount, isAutoBudget) {
-      const quickCounts = [3, 4, 5, 6, 8];
+      const quickCounts = [2, 3, 4, 5, 6, 8];
       const showStepper = !isAutoBudget && !quickCounts.includes(Number(state.designerPromptCount));
+      const autoLabel = autoPromptCount > 0 ? `Auto · Min (${autoPromptCount})` : 'Auto · Min';
       return `
         <div class="cw-seg-group" role="group" aria-label="Select target prompt count">
           <button class="cw-seg-btn ${isAutoBudget ? 'is-active' : ''}" type="button" data-wd-prompt-count="0" aria-pressed="${isAutoBudget}">
-            Auto (${autoPromptCount || 4})
+            ${autoLabel}
           </button>
           ${quickCounts.map(k => {
             const act = !isAutoBudget && Number(state.designerPromptCount) === k;
@@ -19965,9 +20036,12 @@ document.getElementById('q').addEventListener('input',async e=>{
         const showEditor = !isCurated || wdUi.importEditorOpen;
         const copyMasterBtnName = registerUniqueBtnName('Workshop Designer · Copy AI Curation Prompt');
         const isDeepMode = i.aiModeObj.id === 'deep';
+        const promptCountSummary = plan.isAutoBudget
+          ? `minimum sense-making prompts (~${targetK})`
+          : `exactly ${targetK} ${targetK === 1 ? 'prompt' : 'prompts'}`;
         const modeSummaryHtml = isDeepMode
-          ? `Thorough analysis bridging from <strong>${esc(i.primaryAiTool.short)}</strong> &amp; pain points into one Final Sequence JSON — ${targetK} ${targetK === 1 ? 'prompt' : 'prompts'} across ${plan.selectedIds.length} skills.`
-          : `Fast single-pass prompt for Gemini, Antigravity, or any LLM to output one Final Sequence JSON — ${targetK} ${targetK === 1 ? 'prompt' : 'prompts'} across ${plan.selectedIds.length} skills.`;
+          ? `Thorough analysis bridging from <strong>${esc(i.primaryAiTool.short)}</strong> &amp; pain points into one Final Sequence JSON — ${promptCountSummary} across ${plan.selectedIds.length} skills.`
+          : `Fast single-pass prompt for Gemini, Antigravity, or any LLM to output one Final Sequence JSON — ${promptCountSummary} across ${plan.selectedIds.length} skills.`;
 
         step2Inner.innerHTML = `
           <div class="cw-card-head">
@@ -22288,6 +22362,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         '[data-wd-ai-tool]',
         '[data-wd-pain]',
         '[data-wd-fam]',
+        '[data-wd-prompt-count]',
         '[data-wd-load-format]'
       ].join(', ');
 
@@ -22677,6 +22752,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             wdUi.expandedPrompts.clear();
             persistState();
             renderCustomWorkshopPage(getCtx());
+            refreshInspectedPillAfterAction('data-wd-prompt-count', String(Math.round(val)));
           }
           return;
         }
@@ -22684,9 +22760,10 @@ document.getElementById('q').addEventListener('input',async e=>{
         const stepBtn = e.target.closest('[data-wd-prompt-step]');
         if (stepBtn) {
           const delta = Number(stepBtn.getAttribute('data-wd-prompt-step')) || 0;
-          const n = Math.max(getOrderedSelectedSkillIds().length, 8);
+          const orderedIds = getOrderedSelectedSkillIds();
+          const n = Math.max(orderedIds.length, 8);
           if (n > 0 && delta !== 0) {
-            const cur = resolveTargetPromptCount(Math.max(getOrderedSelectedSkillIds().length, 1)) || 4;
+            const cur = resolveTargetPromptCount(orderedIds.length ? orderedIds : 1) || 3;
             state.designerPromptCount = Math.max(1, Math.min(n, cur + delta));
             wdUi.expandedPrompts.clear();
             persistState();
@@ -22695,7 +22772,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           return;
         }
 
-        // Quick Starter Presets
+        // Quick Starter Presets (preserve default Auto · Min prompt count until user chooses a fixed count)
         const fmtBtn = e.target.closest('[data-wd-load-format]');
         if (fmtBtn) {
           const fid = fmtBtn.getAttribute('data-wd-load-format');
@@ -22710,7 +22787,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             state.designerSessionFormat = preset.sessionFormat;
             state.designerDeliveryMode = preset.deliveryMode;
             state.customPromptStyle = preset.promptStyle || 'auto';
-            state.designerPromptCount = preset.id === 'exec-45' ? 3 : (preset.id === 'workshop-2h' ? 0 : 6);
+            state.designerPromptCount = 0;
             const pSkills = preset.items.filter(x => x.kind === 'skill').map(x => x.skillId);
             syncAgendaFromSkillIds(pSkills);
             wdUi.expandedPrompts.clear();
