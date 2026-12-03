@@ -1038,7 +1038,229 @@
     }
 
     .step-card, .l10-divider {
-      scroll-margin-top: 152px;
+      scroll-margin-top: var(--sticky-total, 148px);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Offline / air-gapped fallback: prevent raw Material Symbols snake_case ligature overflow */
+    html.icons-offline .material-symbols-outlined {
+      display: none !important;
+    }
+    html.icons-offline .btn-icon .material-symbols-outlined {
+      display: inline-block !important;
+      font-family: var(--font-sans) !important;
+      font-size: 0 !important;
+      line-height: 1 !important;
+    }
+    html.icons-offline #btn-tools-menu .material-symbols-outlined::after { content: '⋮'; font-size: 18px; }
+    html.icons-offline #btn-theme .material-symbols-outlined::after { content: '◐'; font-size: 16px; }
+    html.icons-offline [data-close-modal] .material-symbols-outlined::after,
+    html.icons-offline #btn-npi-close .material-symbols-outlined::after { content: '✕'; font-size: 14px; }
+
+    /* Zero-Flash Landing Access Gate (AGY/AGY Sign-In & Expired Link Screen) */
+    body.is-auth-gated #site-header,
+    body.is-auth-gated #sticky-progress-bar,
+    body.is-auth-gated #page-candidate,
+    body.is-auth-gated #page-custom,
+    body.is-auth-gated #page-cheatbook,
+    body.is-auth-gated .site-footer,
+    body.is-auth-gated #talk-prompter-dock,
+    body.is-auth-gated #talk-tooltip {
+      display: none !important;
+    }
+
+    .access-gate {
+      display: none;
+      min-height: calc(100vh - 3px);
+      padding: 28px 16px;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 15%, color-mix(in srgb, var(--g-blue-soft) 55%, transparent), transparent 46%),
+        radial-gradient(circle at 84% 82%, color-mix(in srgb, var(--g-green-soft) 45%, transparent), transparent 46%),
+        var(--bg-page);
+    }
+
+    body.is-auth-gated .access-gate {
+      display: flex;
+    }
+
+    .access-gate-shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .access-gate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 26px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .gate-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gate-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .gate-sub {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .gate-expiry-banner {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--g-amber-soft);
+      border: 1px solid color-mix(in srgb, var(--g-amber) 45%, transparent);
+      color: var(--g-amber-text);
+      font-size: 0.82rem;
+      line-height: 1.48;
+    }
+
+    .gate-expiry-banner strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.85rem;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gate-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gate-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .gate-input:focus {
+      border-color: var(--g-blue);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-blue) 18%, transparent);
+    }
+
+    .gate-pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .gate-pass-wrap .gate-input {
+      padding-right: 60px;
+    }
+
+    .gate-pass-toggle {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .gate-pass-toggle:hover {
+      color: var(--ink-primary);
+      background: var(--bg-tonal);
+    }
+
+    .gate-error {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--g-red-soft);
+      color: var(--g-red-text);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .gate-submit-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .gate-helper-note {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .gate-legal-foot {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      padding: 0 8px;
+    }
+
+    .gate-legal-foot .footer-link-btn {
+      font-size: 0.75rem;
+      margin-left: 4px;
+    }
+
+    .inline-svg-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: -2px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chip.session-valid-chip {
+      background: var(--g-green-soft);
+      color: var(--g-green-text);
+      border-color: color-mix(in srgb, var(--g-green) 35%, transparent);
     }
 
     a {
@@ -4600,6 +4822,387 @@
       flex-shrink: 0;
     }
 
+    /* Share & Projector QR Studio Modal (#modal-qr) */
+    .qr-modal-dialog {
+      max-width: 660px;
+    }
+
+    .qr-modal-dialog.is-projector {
+      max-width: 100vw;
+      width: 100vw;
+      max-height: 100vh;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+
+    .modal-backdrop.is-projector-backdrop {
+      padding: 0;
+      background: var(--bg-page);
+    }
+
+    .qr-modal-dialog.is-projector .qr-config-panel {
+      display: none !important;
+    }
+
+    .qr-modal-dialog.is-projector .modal-body {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px 32px;
+    }
+
+    .qr-modal-dialog.is-projector .qr-stage {
+      border: none;
+      background: transparent;
+      padding: 0;
+      gap: 16px;
+      max-width: 760px;
+    }
+
+    .qr-modal-dialog.is-projector .qr-canvas-frame {
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .qr-modal-dialog.is-projector .qr-svg-wrap svg {
+      width: min(56vh, 480px);
+      height: min(56vh, 480px);
+    }
+
+    .qr-modal-dialog.is-projector .qr-stage-title {
+      font-size: 1.55rem;
+    }
+
+    .qr-modal-dialog.is-projector .qr-url-preview {
+      font-size: 0.9rem;
+      max-width: 680px;
+    }
+
+    .qr-target-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qr-target-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .qr-target-tab:hover {
+      border-color: var(--g-blue);
+      color: var(--ink-primary);
+    }
+
+    .qr-target-tab.is-active {
+      background: var(--g-blue-soft);
+      border-color: var(--g-blue);
+      color: var(--g-blue-text);
+    }
+
+    .qr-config-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qr-expiry-card {
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qr-expiry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qr-expiry-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .qr-expiry-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .qr-exp-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .qr-exp-chip.is-active {
+      background: var(--g-blue-soft);
+      border-color: var(--g-blue);
+      color: var(--g-blue-text);
+    }
+
+    .qr-date-input {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+      padding: 4px 8px;
+    }
+
+    .qr-expiry-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .qr-check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .qr-local-warn {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--g-amber-soft);
+      border: 1px solid color-mix(in srgb, var(--g-amber) 45%, transparent);
+      color: var(--g-amber-text);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qr-base-input-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qr-base-input-row input {
+      flex: 1 1 220px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+    }
+
+    .qr-curated-notice {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--g-blue-soft);
+      border: 1px solid color-mix(in srgb, var(--g-blue) 35%, transparent);
+      color: var(--g-blue-text);
+      font-size: 0.79rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      text-align: center;
+    }
+
+    /* Forced solid white quiet zone EVEN IN DARK MODE so phone cameras scan reliably */
+    .qr-canvas-frame {
+      background: #ffffff !important;
+      color: #111111 !important;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #dadce0;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+
+    .qr-svg-wrap svg {
+      width: 248px;
+      height: 248px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-stage-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .qr-stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qr-density-badge {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .qr-density-badge.is-great { background: var(--g-green-soft); color: var(--g-green-text); }
+    .qr-density-badge.is-good { background: var(--g-blue-soft); color: var(--g-blue-text); }
+    .qr-density-badge.is-dense { background: var(--g-amber-soft); color: var(--g-amber-text); }
+    .qr-density-badge.is-overflow { background: var(--g-red-soft); color: var(--g-red-text); }
+
+    .qr-url-preview {
+      width: 100%;
+      max-width: 580px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .qr-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qr-legal-footnote {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Legal & Educational Disclaimer Modal (#modal-legal) & Footer Strip */
+    .legal-modal-dialog {
+      max-width: 720px;
+    }
+
+    .legal-tldr-card {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--g-blue-soft);
+      border: 1px solid color-mix(in srgb, var(--g-blue) 35%, transparent);
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .legal-tldr-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .legal-section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .legal-section-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+    }
+
+    .legal-section-item h4 {
+      margin: 0 0 5px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .legal-section-item p {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .footer-disclaimer-line {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .footer-link-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--g-blue-text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-link-btn:hover {
+      opacity: 0.85;
+    }
+
+    .print-legal-note {
+      display: none;
+    }
+
     .form-section {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -4947,11 +5550,39 @@
       .wd-export-strip,
       .wd-share-export-wrap,
       #btn-workshop-export-pdf,
+      #btn-workshop-share-qr,
+      #btn-cb-share-qr,
       #btn-back-to-host,
+      #footer-unlock-link,
+      #btn-open-legal,
+      #access-gate,
       .track-pill-bar,
       .setup-check-toggle,
       .welcome-loop-banner {
         display: none !important;
+      }
+      body.is-auth-gated #page-candidate,
+      body.is-auth-gated #page-custom,
+      body.is-auth-gated #page-cheatbook,
+      body.is-auth-gated #print-doc-cover,
+      body.is-auth-gated .site-footer {
+        display: none !important;
+      }
+      .print-legal-note {
+        display: block !important;
+        margin-top: 10px;
+        padding-top: 7px;
+        border-top: 1px solid #dadce0;
+        font-size: 8pt;
+        line-height: 1.4;
+        color: #5f6368;
+      }
+      .site-footer {
+        border-top: 1px solid #dadce0 !important;
+        margin-top: 14px !important;
+        padding: 8px 0 0 !important;
+        font-size: 8pt !important;
+        color: #5f6368 !important;
       }
       .print-doc-cover {
         display: block !important;
@@ -7814,8 +8445,53 @@
     }
   </style>
 </head>
-<body>
+<body class="is-auth-gated">
   <div class="google-accent-bar" aria-hidden="true"></div>
+
+  <!-- Zero-Flash Landing Access Gate (Sign-In & Expired Shared Link Screen) -->
+  <section class="access-gate" id="access-gate" aria-label="Workshop Access Sign-In">
+    <div class="access-gate-shell">
+      <div class="access-gate-card">
+        <div class="gate-brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="d1"></span><span class="d2"></span>
+            <span class="d3"></span><span class="d4"></span>
+          </div>
+          <div>
+            <h1 class="gate-title">Google Antigravity Workshop</h1>
+            <p class="gate-sub">Sign in to access the hands-on guide, or open an active same-day session link shared by your host.</p>
+          </div>
+        </div>
+
+        <div class="gate-expiry-banner hidden" id="gate-expiry-banner" role="status" aria-live="polite"></div>
+
+        <form class="gate-form" id="gate-login-form" autocomplete="off" novalidate>
+          <div class="gate-field">
+            <label for="gate-username">Username</label>
+            <input class="gate-input" id="gate-username" name="username" type="text" autocomplete="username" placeholder="Enter username" required>
+          </div>
+          <div class="gate-field">
+            <label for="gate-password">Password</label>
+            <div class="gate-pass-wrap">
+              <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+              <button class="gate-pass-toggle" id="btn-gate-toggle-pass" type="button" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="gate-error hidden" id="gate-error" role="alert">Invalid username or password. Please try again.</div>
+          <button class="btn btn-primary gate-submit-btn" id="btn-gate-login" type="submit">
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <p class="gate-helper-note">Attending a live session? Scan the QR code on the main screen or open your host's active session link directly — no sign-in required while the link is valid.</p>
+      </div>
+
+      <div class="gate-legal-foot">
+        <span>Unofficial educational workshop guide · Not an official Google or Google Cloud product · For educational use only.</span>
+        <button type="button" class="footer-link-btn" data-open-legal="1">Terms &amp; Disclaimer</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Sticky Header (Clean 3-View Nav + Zero-Shift Navbar Pill Inspector) -->
   <header class="site-header" id="site-header">
@@ -7940,6 +8616,13 @@
               <span class="dropdown-item-left">
                 <span class="material-symbols-outlined" aria-hidden="true">description</span>
                 <span>Export Host Runbook PDF</span>
+              </span>
+            </button>
+            <div class="tools-sep" id="tools-signout-sep"></div>
+            <button class="dropdown-item" id="btn-sign-out" type="button" role="menuitem" data-btn-name="Tools · Lock / Sign Out">
+              <span class="dropdown-item-left">
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span>Lock / Sign Out</span>
               </span>
             </button>
           </div>
@@ -8191,8 +8874,8 @@
             </div>
 
             <div class="cw-field">
-              <label for="cw-goal">Discovery Notes</label>
-              <textarea id="cw-goal" rows="2" placeholder="Paste repo constraints, compliance priorities, demo goals, or discovery takeaways..."></textarea>
+              <label for="cw-goal">Discovery Notes <span style="font-weight:400;color:var(--ink-muted)">(synthetic / non-confidential only — excluded from attendee links)</span></label>
+              <textarea id="cw-goal" rows="2" placeholder="Paste repo constraints, demo goals, or discovery takeaways (synthetic data only; never enter secrets or PII)..."></textarea>
             </div>
 
             <div class="wd-host-checks-row">
@@ -8270,6 +8953,10 @@
         <p>Search any keywords or commands. Click Copy to use.</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-tonal btn-sm cb-back-btn" id="btn-cb-share-qr" type="button" data-btn-name="Cheat Book · Share QR">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+          <span>Share / QR</span>
+        </button>
         <button class="btn btn-sm cb-back-btn" id="btn-cb-print" type="button" data-btn-name="Cheat Book · Print">
           <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">print</span>
           <span>Print</span>
@@ -8336,7 +9023,10 @@
   </section>
 
   <footer class="site-footer">
-    <div id="footer-left">Google Antigravity · <a href="https://antigravity.google/docs" target="_blank" rel="noopener noreferrer">Docs</a></div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div id="footer-left">Google Antigravity Hands-On Guide · <a href="https://antigravity.google/docs" target="_blank" rel="noopener noreferrer">Official Docs</a> · <button type="button" class="footer-link-btn" id="btn-open-legal" data-open-legal="1">Terms &amp; Disclaimer</button></div>
+      <div class="footer-disclaimer-line">Unofficial educational workshop guide · Not an official Google or Google Cloud product, documentation, endorsement, or SLA · Provided AS IS for educational use only.</div>
+    </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <span id="footer-host"></span>
       <a href="?view=host" id="footer-unlock-link">Host &amp; Designer</a>
@@ -8391,6 +9081,189 @@
           <pre class="prompt-pre" id="kit-file-content"></pre>
         </div>
         <div id="kit-os-cmd-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Share & Projector QR Studio (#modal-qr) -->
+  <div class="modal-backdrop" id="modal-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-dialog qr-modal-dialog" id="qr-modal-dialog">
+      <div class="modal-head">
+        <h3 id="qr-modal-title">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+          <span>Share &amp; QR Code</span>
+        </h3>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn btn-sm" id="btn-qr-projector" type="button" aria-pressed="false" data-btn-name="QR Modal · Projector Mode">
+            <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <span id="qr-projector-label">Projector Mode</span>
+          </button>
+          <button class="btn btn-icon" data-close-modal="modal-qr" type="button" aria-label="Close" data-btn-name="QR Modal · Close">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="qr-config-panel" id="qr-config-panel">
+          <div class="qr-target-tabs" id="qr-target-tabs" role="tablist" aria-label="QR link target">
+            <button class="qr-target-tab is-active" type="button" role="tab" aria-selected="true" data-qr-target="workshop">This Workshop (Attendee)</button>
+            <button class="qr-target-tab" type="button" role="tab" aria-selected="false" data-qr-target="cheatbook" id="qr-tab-cheatbook">Cheat Book</button>
+            <button class="qr-target-tab hidden" type="button" role="tab" aria-selected="false" data-qr-target="feedback" id="qr-tab-feedback">Feedback Form</button>
+            <button class="qr-target-tab" type="button" role="tab" aria-selected="false" data-qr-target="custom">Custom Link</button>
+          </div>
+
+          <!-- Per-Day Link Expiry Controls (Hidden for external Feedback/Custom URLs & locked for attendees) -->
+          <div class="qr-expiry-card" id="qr-expiry-card">
+            <div class="qr-expiry-row">
+              <span class="qr-expiry-label">Link Access Expiry</span>
+              <div class="qr-expiry-chips" id="qr-expiry-chips">
+                <button class="qr-exp-chip is-active" type="button" data-qr-exp-offset="0">Today only</button>
+                <button class="qr-exp-chip" type="button" data-qr-exp-offset="1">+1 Day</button>
+                <button class="qr-exp-chip" type="button" data-qr-exp-offset="3">+3 Days</button>
+                <button class="qr-exp-chip" type="button" data-qr-exp-offset="7">+7 Days</button>
+                <input class="qr-date-input" id="qr-expiry-date" type="date" aria-label="Custom expiry date">
+              </div>
+            </div>
+            <div class="qr-expiry-options">
+              <label class="qr-check-inline" id="qr-exact-day-wrap">
+                <input type="checkbox" id="qr-exact-day-only">
+                <span>Active on selected date only (not before)</span>
+              </label>
+              <span id="qr-expiry-summary">Valid today only</span>
+            </div>
+          </div>
+
+          <!-- Local / Non-Routable Origin Warning + Persistent Hosted Base URL Override -->
+          <div class="qr-local-warn hidden" id="qr-local-warn" role="status">
+            <div>
+              <strong>Running locally (<code>file://</code> or <code>localhost</code>):</strong> Attendees on other devices cannot open a local link. Paste your hosted page URL below to generate a room-scannable QR code immediately.
+            </div>
+            <div class="qr-base-input-row">
+              <input id="qr-hosted-base-input" type="url" placeholder="https://your-org.github.io/antigravity-workshop/index.html" autocomplete="off" aria-label="Hosted Base URL">
+              <button class="btn btn-sm btn-primary" id="btn-qr-save-base" type="button">Apply</button>
+              <button class="btn btn-sm hidden" id="btn-qr-clear-base" type="button">Clear</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.74rem">
+              <span id="qr-base-status">Saved locally in this browser for future sessions.</span>
+              <button type="button" class="footer-link-btn" id="btn-qr-preview-local" style="font-size:0.74rem">Preview local QR anyway</button>
+            </div>
+          </div>
+
+          <!-- Custom Arbitrary URL Input (Active on Custom Link tab) -->
+          <div class="qr-expiry-card hidden" id="qr-custom-url-card">
+            <label class="qr-expiry-label" for="qr-custom-url-input">Paste any URL to project as a scannable QR code</label>
+            <div class="qr-base-input-row">
+              <input id="qr-custom-url-input" type="url" placeholder="https://example.org/your-shortlink-or-repo" autocomplete="off">
+            </div>
+          </div>
+
+          <!-- AI-Curated JSON Offline HTML Guidance -->
+          <div class="qr-curated-notice hidden" id="qr-curated-notice">
+            <span><strong>AI-Curated Workshop active:</strong> Shared QR/URLs open your Live Draft from selected skills. For the exact AI-Curated JSON, share Offline HTML:</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label class="qr-check-inline" style="font-size:0.74rem">
+                <input type="checkbox" id="qr-offline-no-expiry">
+                <span>No expiry for offline file</span>
+              </label>
+              <button class="btn btn-sm btn-primary" id="btn-qr-download-offline" type="button">Download Offline HTML</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live High-Contrast QR Presentation Stage -->
+        <div class="qr-stage" id="qr-stage">
+          <h4 class="qr-stage-title" id="qr-stage-title">Google Antigravity Workshop</h4>
+          <div class="qr-stage-meta" id="qr-stage-meta"></div>
+          <div class="qr-canvas-frame" id="qr-canvas-frame">
+            <div class="qr-svg-wrap" id="qr-svg-container" aria-label="Scannable QR code"></div>
+          </div>
+          <div class="qr-url-preview" id="qr-url-text" title="Encoded share link"></div>
+          <div class="qr-actions-bar">
+            <button class="btn btn-primary btn-sm" id="btn-qr-copy-link" type="button" data-btn-name="QR Modal · Copy Link">
+              <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Link</span>
+            </button>
+            <button class="btn btn-sm" id="btn-qr-download-png" type="button" data-btn-name="QR Modal · Download PNG">
+              <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+              <span>Download PNG</span>
+            </button>
+            <button class="btn btn-sm" id="btn-qr-download-svg" type="button" data-btn-name="QR Modal · Download SVG">
+              <span>Download SVG</span>
+            </button>
+          </div>
+          <p class="qr-legal-footnote">Unofficial educational workshop guide · Not an official Google or Google Cloud product · Educational use only · <button type="button" class="footer-link-btn" data-open-legal="1" style="font-size:0.72rem">Terms &amp; Disclaimer</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Terms of Use & Unofficial Educational Disclaimer (#modal-legal) -->
+  <div class="modal-backdrop" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-dialog legal-modal-dialog">
+      <div class="modal-head">
+        <h3 id="legal-modal-title">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+          <span>Terms of Use &amp; Educational Disclaimer</span>
+        </h3>
+        <button class="btn btn-icon" data-close-modal="modal-legal" type="button" aria-label="Close" data-btn-name="Legal Modal · Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-tldr-card">
+          <strong>At a Glance (Plain-English Summary)</strong>
+          <ul>
+            <li><strong>Unofficial Educational Guide:</strong> Independent community/educational workshop resource — <strong>not</strong> an official Google or Google Cloud product, documentation, endorsement, roadmap commitment, or SLA.</li>
+            <li><strong>Provided "AS IS":</strong> For learning and demonstration purposes only — no warranties or liability; always review AI-generated code and configs before production use.</li>
+            <li><strong>100% Client-Side &amp; Synthetic Data Only:</strong> Zero server uploads, zero analytics/tracking cookies; never enter secrets, credentials, proprietary code, or real PII.</li>
+          </ul>
+        </div>
+
+        <div class="legal-section-list">
+          <section class="legal-section-item">
+            <h4>1. Unofficial Educational Resource (No Affiliation or Endorsement)</h4>
+            <p>This interactive workbook is an independent educational resource created solely for hands-on training and demonstration. It is <strong>not</strong> an official Google, Alphabet, or Google Cloud product, publication, commitment, SLA, or legal representation. Features, commands, workflows, and pricing referenced in exercises may change at any time. For authoritative product documentation and official terms of service, refer to <a href="https://antigravity.google/docs" target="_blank" rel="noopener noreferrer">antigravity.google/docs</a> and official vendor documentation.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>2. Provided "AS IS" · No Warranty &amp; Limitation of Liability</h4>
+            <p>All prompts, templates, sample architectures, scripts, and walkthroughs are provided strictly <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy, security, or non-infringement. The authors and facilitators bear no liability for any direct, indirect, incidental, or consequential damages arising from running, adapting, or relying on these materials.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>3. AI-Generated Outputs &amp; Human-in-the-Loop Responsibility</h4>
+            <p>AI coding assistants and LLMs can generate incomplete, outdated, or insecure code, commands, or configurations. Attendees and organizations remain solely responsible for reviewing diffs line by line, enforcing least-privilege permissions/IAM, running automated security and functional tests, and obtaining internal security, legal, and compliance approvals before deploying anything to staging or production.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>4. Privacy, 100% Client-Side Storage &amp; Synthetic Data Only</h4>
+            <p>This single-file application runs entirely in your browser with zero backend servers, zero analytics, and zero tracking cookies. Workshop settings persist locally in browser storage (<code>localStorage</code> / <code>sessionStorage</code>) or inside URLs/files you explicitly share. When connected to the internet, optional fonts may load from Google Fonts, and manually enabling the optional Voice Prompter uses your browser's built-in Speech Recognition API. <strong>Use synthetic demo data only</strong> — never enter real personally identifiable information (PII), customer secrets, API keys, or confidential source code into form fields, URLs, QR codes, or third-party AI tools without your organization's authorization.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>5. Cloud, Compute &amp; API Cost Responsibility</h4>
+            <p>Optional exercises referencing cloud VMs, managed databases, containers, CI runners, or third-party APIs may incur provider usage charges if executed in personal or corporate cloud accounts. Attendees and host organizations are solely responsible for configuring spending alerts, quotas, IAM boundaries, and tearing down demo resources after the session.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>6. Third-Party Trademarks</h4>
+            <p>Google, Google Cloud, Antigravity, Chrome, Firestore, Compute Engine, GitHub, GitHub Copilot, Cursor, Claude, Amazon Web Services (AWS), Microsoft Azure, Kubernetes, Docker, Node.js, Python, and any other product names or logos mentioned are trademarks or registered trademarks of their respective owners. All references are strictly nominative for educational interoperability and do not imply sponsorship or endorsement.</p>
+          </section>
+
+          <section class="legal-section-item">
+            <h4>7. Educational Reuse &amp; Attribution</h4>
+            <p>You may use, print, and customize this workbook for educational workshops and internal enablement sessions provided you keep this unofficial educational disclaimer intact and do not represent the material as official Google or Google Cloud documentation.</p>
+          </section>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm" id="btn-copy-legal-text" type="button" data-btn-name="Legal Modal · Copy Disclaimer">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy Plain-Text Disclaimer</span>
+        </button>
+        <button class="btn btn-primary btn-sm" data-close-modal="modal-legal" type="button" data-btn-name="Legal Modal · Done">
+          <span>Close</span>
+        </button>
       </div>
     </div>
   </div>
@@ -10309,6 +11182,186 @@
     const STORAGE_KEY_CB_SAVED = 'agy_cheatbook_saved_v1';
     const STORAGE_KEY_SAVED_AGENDAS = 'agy_designer_saved_agendas_v1';
     const STORAGE_KEY_CURATED_JSON = 'agy_designer_curated_workshop_v1';
+    const STORAGE_KEY_AUTH_SESSION = 'agy_workshop_auth_session_v1';
+    const STORAGE_KEY_HOSTED_BASE_URL = 'agy_workshop_hosted_base_url_v1';
+
+    // Resilient Storage Wrappers (never throw SecurityError/QuotaExceededError in strict private/webview contexts)
+    const _memLocalFallback = new Map();
+    const _memSessionFallback = new Map();
+
+    function safeStorageGet(key, fallback = null) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : (_memLocalFallback.has(key) ? _memLocalFallback.get(key) : fallback);
+      } catch {
+        return _memLocalFallback.has(key) ? _memLocalFallback.get(key) : fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      const str = String(value);
+      _memLocalFallback.set(key, str);
+      try {
+        localStorage.setItem(key, str);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function safeStorageRemove(key) {
+      _memLocalFallback.delete(key);
+      try { localStorage.removeItem(key); } catch { /* ignore */ }
+    }
+
+    function safeSessionGet(key, fallback = null) {
+      try {
+        const val = sessionStorage.getItem(key);
+        return val !== null ? val : (_memSessionFallback.has(key) ? _memSessionFallback.get(key) : fallback);
+      } catch {
+        return _memSessionFallback.has(key) ? _memSessionFallback.get(key) : fallback;
+      }
+    }
+
+    function safeSessionSet(key, value) {
+      const str = String(value);
+      _memSessionFallback.set(key, str);
+      try {
+        sessionStorage.setItem(key, str);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function safeSessionRemove(key) {
+      _memSessionFallback.delete(key);
+      try { sessionStorage.removeItem(key); } catch { /* ignore */ }
+    }
+
+    // Timezone-Safe Local Calendar Date & Link Expiry Utilities
+    function getLocalIsoDate(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + (Number(offsetDays) || 0));
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isValidIsoDate(str) {
+      if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+      const [y, m, d] = str.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.getFullYear() === y && (dt.getMonth() + 1) === m && dt.getDate() === d;
+    }
+
+    function formatReadableIsoDate(iso) {
+      if (!isValidIsoDate(iso)) return String(iso || '');
+      const [y, m, d] = iso.split('-').map(Number);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${months[m - 1]} ${d}, ${y}`;
+    }
+
+    function evaluateLinkExpiry(expDate, nbfDate = '') {
+      const today = getLocalIsoDate(0);
+      if (!isValidIsoDate(expDate)) {
+        return { status: 'missing', today, expDate: '', nbfDate: '' };
+      }
+      if (isValidIsoDate(nbfDate) && today < nbfDate) {
+        return { status: 'not-yet-active', today, expDate, nbfDate };
+      }
+      if (today > expDate) {
+        return { status: 'expired', today, expDate, nbfDate };
+      }
+      return { status: 'valid', today, expDate, nbfDate };
+    }
+
+    // Synchronous Salted 64-Bit Non-Reversible Digest (works identically across file://, http://, https://)
+    function hashSaltedDigest(input, domain = 'agy-v1') {
+      const str = `${domain}|${String(input || '')}|agy-w0rksh0p-2026`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let r = 0; r < 3; r++) {
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i) ^ ((r * 53 + i * 17) & 0xff);
+          h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ ((ch + (h1 & 0xff)) & 0xff), 0x85ebca6b) >>> 0;
+          h1 = ((h1 << 7) | (h1 >>> 25)) ^ (h2 >>> 11);
+          h2 = ((h2 << 13) | (h2 >>> 19)) ^ (h1 >>> 5);
+        }
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    const GATE_EXPECTED_DIGEST = hashSaltedDigest([65, 71, 89, 58, 65, 71, 89].map(c => String.fromCharCode(c)).join(''), 'agy-gate-v1');
+    const GATE_SESSION_TOKEN = hashSaltedDigest(GATE_EXPECTED_DIGEST, 'agy-session-v1');
+
+    function verifyGateCredentials(user, pass) {
+      const u = String(user || '').trim();
+      const p = String(pass || '').trim();
+      if (!u || !p) return false;
+      return hashSaltedDigest(`${u}:${p}`, 'agy-gate-v1') === GATE_EXPECTED_DIGEST;
+    }
+
+    function isSessionAuthenticated() {
+      return safeSessionGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN;
+    }
+
+    function setSessionAuthenticated(on) {
+      if (on) safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+      else safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
+    }
+
+    function hashHostPasscode(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      return hashSaltedDigest(trimmed, 'agy-hostpass-v1');
+    }
+
+    function hasConfiguredHostPasscode(st = state) {
+      if (!st) return false;
+      return Boolean((typeof st.hostPasscode === 'string' && st.hostPasscode.trim()) || (typeof st.hostPassHash === 'string' && st.hostPassHash.trim()));
+    }
+
+    function verifyHostPasscode(entered, st = state) {
+      const clean = String(entered || '').trim();
+      const plain = typeof st?.hostPasscode === 'string' ? st.hostPasscode.trim() : '';
+      const hashed = typeof st?.hostPassHash === 'string' ? st.hostPassHash.trim() : '';
+      if (!plain && !hashed) return true;
+      if (plain) return clean === plain;
+      return hashHostPasscode(clean) === hashed;
+    }
+
+    // Safe External URL Normalizer (auto-prefixes https:// for bare domains; strictly blocks javascript:/data:)
+    function normalizeSafeExternalUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return '';
+      if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return '';
+      const candidate = /^https?:\/\//i.test(trimmed)
+        ? trimmed
+        : (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9-]+)+(?:[:/?#].*)?$/i.test(trimmed) ? `https://${trimmed}` : '');
+      if (!candidate) return '';
+      try {
+        const u = new URL(candidate);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+        return u.toString();
+      } catch {
+        return '';
+      }
+    }
+
+    function isLocalUnreachableOrigin(urlStr) {
+      try {
+        const u = new URL(urlStr || window.location.href);
+        if (u.protocol === 'file:' || u.protocol === 'about:' || u.protocol === 'blob:' || u.protocol === 'data:') return true;
+        const h = (u.hostname || '').toLowerCase();
+        return !h || h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || h === '0.0.0.0';
+      } catch {
+        return true;
+      }
+    }
 
     function clampContentScale(val) {
       const n = Number(val);
@@ -10318,34 +11371,26 @@
     }
 
     function loadStoredLaserPref() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_LASER);
-        if (raw === '1' || raw === 'true') return true;
-        if (raw === '0' || raw === 'false') return false;
-      } catch { /* ignore */ }
+      const raw = safeStorageGet(STORAGE_KEY_LASER, null);
+      if (raw === '1' || raw === 'true') return true;
+      if (raw === '0' || raw === 'false') return false;
       return false; // Standard cursor by default; toggle ON in Tools when presenting
     }
 
     function loadStoredFocusPref() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_FOCUS);
-        if (raw === '1' || raw === 'true') return true;
-        if (raw === '0' || raw === 'false') return false;
-      } catch { /* ignore */ }
+      const raw = safeStorageGet(STORAGE_KEY_FOCUS, null);
+      if (raw === '1' || raw === 'true') return true;
+      if (raw === '0' || raw === 'false') return false;
       return false; // Keep all steps crisp by default on first load
     }
 
     function loadStoredWelcomeDismissed() {
-      try {
-        return localStorage.getItem(STORAGE_KEY_WELCOME) === '1';
-      } catch { return false; }
+      return safeStorageGet(STORAGE_KEY_WELCOME, '') === '1';
     }
 
     function loadStoredFontScale() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_FONT_SCALE);
-        if (raw !== null && raw !== '') return clampContentScale(raw);
-      } catch { /* ignore */ }
+      const raw = safeStorageGet(STORAGE_KEY_FONT_SCALE, null);
+      if (raw !== null && raw !== '') return clampContentScale(raw);
       return 1.0;
     }
 
@@ -10415,15 +11460,42 @@
       return safeJsonParse(raw, null);
     }
 
-    function extractFilledForm(srcState, { forCandidate = false } = {}) {
+    const ATTENDEE_EXCLUDED_KEYS = new Set(['presenterMode', 'hostPasscode', 'customGoal']);
+
+    function isDefaultSkillOnlyAgenda(agenda, customSkills) {
+      if (!Array.isArray(agenda) || !Array.isArray(customSkills)) return false;
+      if (agenda.length !== customSkills.length) return false;
+      for (let i = 0; i < agenda.length; i++) {
+        const item = agenda[i];
+        if (!item || item.kind !== 'skill') return false;
+        const sid = mapDesignerSkillId(item.skillId);
+        if (sid !== mapDesignerSkillId(customSkills[i])) return false;
+        const sk = CUSTOM_SKILL_MAP[sid];
+        if (!sk) return false;
+        if ((item.title && item.title.trim()) || (item.note && item.note.trim()) || (item.prompt && item.prompt.trim())) return false;
+        if (Number(item.mins) !== Number(sk.mins)) return false;
+      }
+      return true;
+    }
+
+    function extractFilledForm(srcState, { forCandidate = false, compact = true } = {}) {
       const filled = {};
+      const isStandardCandidate = forCandidate && srcState.workshopSource !== 'curated';
       for (const k of FORM_STATE_KEYS) {
-        if (forCandidate && k === 'presenterMode') continue;
+        if (forCandidate && ATTENDEE_EXCLUDED_KEYS.has(k)) continue;
+        if (isStandardCandidate && (k.startsWith('designer') || k.startsWith('custom'))) continue;
         const val = srcState[k];
+        if (compact && k === 'designerAgenda' && isDefaultSkillOnlyAgenda(val, srcState.customSkills)) continue;
         const def = DEFAULT_STATE[k];
         if (JSON.stringify(val) !== JSON.stringify(def)) {
           filled[k] = val;
         }
+      }
+      if (forCandidate) {
+        const passHash = (typeof srcState.hostPasscode === 'string' && srcState.hostPasscode.trim())
+          ? hashHostPasscode(srcState.hostPasscode)
+          : (typeof srcState.hostPassHash === 'string' ? srcState.hostPassHash.trim() : '');
+        if (passHash) filled.hostPassHash = passHash;
       }
       return filled;
     }
@@ -10457,18 +11529,24 @@
       const decodedForm = opaqueToken ? decodeOpaqueState(opaqueToken) : null;
 
       // When opening a shared ?w=<opaque> link, honor the shared filledForm cleanly over localStorage
-      const saved = decodedForm ? {} : safeJsonParse(localStorage.getItem(STORAGE_KEY_STATE) || '{}', {});
+      const saved = decodedForm ? {} : safeJsonParse(safeStorageGet(STORAGE_KEY_STATE, '{}') || '{}', {});
       const savedClean = { ...saved };
       delete savedClean.admin;
       delete savedClean.locked;
       delete savedClean.trackLocked;
       delete savedClean.attendeeLocked;
+      delete savedClean.hostPassHash;
+      delete savedClean.linkExpiresOn;
+      delete savedClean.linkValidFrom;
       delete savedClean._bootNeedsPasscodePrompt;
 
       const formOverlay = {};
       if (decodedForm) {
         for (const k of FORM_STATE_KEYS) {
           if (Object.hasOwn(decodedForm, k)) formOverlay[k] = decodedForm[k];
+        }
+        if (typeof decodedForm.hostPassHash === 'string' && decodedForm.hostPassHash.trim()) {
+          formOverlay.hostPassHash = decodedForm.hostPassHash.trim();
         }
       }
 
@@ -10500,7 +11578,7 @@
         merged.audienceType = 'cross-functional';
       }
 
-      // Strict Attendee-Lock & Passcode Resolution: compute explicitAttendeeLocked FIRST
+      // Strict Attendee-Lock, Expiry & Passcode Resolution: compute explicitAttendeeLocked FIRST
       const hasAdminToken = isValidOpaqueAdminToken(params.get('m'));
       const explicitAttendeeLocked = Boolean(
         !hasAdminToken && (
@@ -10509,7 +11587,20 @@
           (decodedForm && (decodedForm.attendeeLocked === true || decodedForm.trackLocked === true))
         )
       );
-      const hasConfiguredPasscode = Boolean((typeof merged.hostPasscode === 'string' ? merged.hostPasscode : '').trim());
+
+      // Extract embedded per-day link expiry (from ?w= or baked Offline HTML)
+      const rawExp = (decodedForm && typeof decodedForm.exp === 'string')
+        ? decodedForm.exp.trim()
+        : (typeof baked.exp === 'string' ? baked.exp.trim() : '');
+      const rawNbf = (decodedForm && typeof decodedForm.nbf === 'string')
+        ? decodedForm.nbf.trim()
+        : (typeof baked.nbf === 'string' ? baked.nbf.trim() : '');
+      merged.linkExpiresOn = isValidIsoDate(rawExp) ? rawExp : '';
+      merged.linkValidFrom = isValidIsoDate(rawNbf) ? rawNbf : '';
+
+      merged.hostPasscode = typeof merged.hostPasscode === 'string' ? merged.hostPasscode : '';
+      merged.hostPassHash = typeof merged.hostPassHash === 'string' ? merged.hostPassHash.trim() : '';
+      const hasConfiguredPasscode = hasConfiguredHostPasscode(merged);
       const requestedLegacyAdmin = params.get('admin') === '1' || params.get('host') === '1';
 
       let adminVal = typeof baked.admin === 'number'
@@ -10550,7 +11641,6 @@
       merged.laserPointer = loadStoredLaserPref();
       merged.focusMode = loadStoredFocusPref();
       merged.contentScale = loadStoredFontScale();
-      merged.hostPasscode = typeof merged.hostPasscode === 'string' ? merged.hostPasscode : '';
       merged.feedbackUrl = typeof merged.feedbackUrl === 'string' ? merged.feedbackUrl.trim() : '';
       merged.showCheatBook = merged.showCheatBook !== false;
 
@@ -10566,7 +11656,7 @@
       if (!Object.hasOwn(REGIONS, merged.region)) merged.region = 'japac';
       if (!Object.hasOwn(ANGLES, merged.angle)) merged.angle = 'exec-dashboard';
 
-      // Normalize Workshop Designer state (supports ?skills=a,b,c & backward-compatible customSkills)
+      // Normalize Workshop Designer state (supports ?skills=a,b,c & compact ?w= omitting redundant designerAgenda)
       const hasExplicitSkillsParam = params.has('skills');
       if (hasExplicitSkillsParam) {
         const rawSkills = (params.get('skills') || '').split(',').map(s => mapDesignerSkillId(s.trim())).filter(Boolean);
@@ -10634,6 +11724,18 @@
         ? merged.designerStartTime
         : '09:00';
 
+      const hasExplicitAgenda = Boolean(
+        (decodedForm && Object.hasOwn(decodedForm, 'designerAgenda')) ||
+        (baked && Object.hasOwn(baked, 'designerAgenda')) ||
+        (!decodedForm && Object.hasOwn(savedClean, 'designerAgenda'))
+      );
+      const hasExplicitCustomSkills = Boolean(
+        hasExplicitSkillsParam ||
+        (decodedForm && Object.hasOwn(decodedForm, 'customSkills')) ||
+        (baked && Object.hasOwn(baked, 'customSkills')) ||
+        (!decodedForm && Object.hasOwn(savedClean, 'customSkills'))
+      );
+
       if (hasExplicitSkillsParam) {
         const uniq = Array.from(new Set((merged.customSkills || []).map(mapDesignerSkillId).filter(id => Object.hasOwn(CUSTOM_SKILL_MAP, id))));
         uniq.sort((a, b) => CUSTOM_SKILL_ORDER[a] - CUSTOM_SKILL_ORDER[b]);
@@ -10649,12 +11751,11 @@
           prompt: ''
         }));
       } else {
-        const sanitized = sanitizeAgendaItems(merged.designerAgenda);
-        if (sanitized !== null) {
+        const sanitized = hasExplicitAgenda ? sanitizeAgendaItems(merged.designerAgenda) : null;
+        if (sanitized !== null && (sanitized.length > 0 || !hasExplicitCustomSkills)) {
           merged.designerAgenda = sanitized;
-        } else if (Array.isArray(merged.customSkills) && merged.customSkills.length) {
+        } else if (hasExplicitCustomSkills && Array.isArray(merged.customSkills)) {
           const uniq = Array.from(new Set(merged.customSkills.map(mapDesignerSkillId).filter(id => Object.hasOwn(CUSTOM_SKILL_MAP, id))));
-          uniq.sort((a, b) => CUSTOM_SKILL_ORDER[a] - CUSTOM_SKILL_ORDER[b]);
           merged.designerAgenda = uniq.map((sid, idx) => ({
             uid: `ag-leg-${idx + 1}`,
             kind: 'skill',
@@ -10691,12 +11792,77 @@
     const _bootParams = readCombinedUrlParams();
     const _bootBakedEl = document.getElementById('workshop-baked-state');
     const _bootBaked = _bootBakedEl ? safeJsonParse(_bootBakedEl.textContent || '{}', {}) : {};
+    const _bootHasSharedToken = Boolean(_bootParams.get('w'));
+    const _bootIsBakedOffline = Boolean(_bootBaked && _bootBaked.locked === true);
     let state = loadInitialState();
+
+    // Evaluate Access Gate (Zero-Flash AGY/AGY Sign-In vs Valid Same-Day Shared Link Bypass)
+    let authGateState = { gated: true, reason: 'login', dateStr: '' };
+    function evaluateAccessGate() {
+      if (isSessionAuthenticated()) {
+        authGateState = { gated: false, reason: '', dateStr: '' };
+        return authGateState;
+      }
+      // Valid unexpired Offline HTML (legacy offline HTML without exp remains accessible; new offline HTML embeds exp)
+      if (_bootIsBakedOffline) {
+        if (!state.linkExpiresOn) {
+          authGateState = { gated: false, reason: '', dateStr: '' };
+          return authGateState;
+        }
+        const ev = evaluateLinkExpiry(state.linkExpiresOn, state.linkValidFrom);
+        if (ev.status === 'valid') {
+          authGateState = { gated: false, reason: '', dateStr: '' };
+          return authGateState;
+        }
+        authGateState = { gated: true, reason: ev.status, dateStr: ev.status === 'not-yet-active' ? ev.nbfDate : ev.expDate };
+        return authGateState;
+      }
+      // Valid unexpired shared Attendee URL (?w=... with attendeeLocked & valid exp date)
+      if (_bootHasSharedToken && state.attendeeLocked) {
+        const ev = evaluateLinkExpiry(state.linkExpiresOn, state.linkValidFrom);
+        if (ev.status === 'valid') {
+          authGateState = { gated: false, reason: '', dateStr: '' };
+          return authGateState;
+        }
+        if (ev.status === 'expired' || ev.status === 'not-yet-active') {
+          authGateState = { gated: true, reason: ev.status, dateStr: ev.status === 'not-yet-active' ? ev.nbfDate : ev.expDate };
+          return authGateState;
+        }
+      }
+      authGateState = { gated: true, reason: 'login', dateStr: '' };
+      return authGateState;
+    }
+
+    function applyAccessGateDom() {
+      const gate = evaluateAccessGate();
+      document.body.classList.toggle('is-auth-gated', gate.gated);
+      const banner = document.getElementById('gate-expiry-banner');
+      if (banner) {
+        if (gate.gated && gate.reason === 'expired') {
+          banner.innerHTML = `<strong>This workshop link expired on ${esc(formatReadableIsoDate(gate.dateStr))}.</strong> Ask your workshop host for a fresh session link, or sign in with host credentials below.`;
+          banner.classList.remove('hidden');
+        } else if (gate.gated && gate.reason === 'not-yet-active') {
+          banner.innerHTML = `<strong>This workshop link activates on ${esc(formatReadableIsoDate(gate.dateStr))}.</strong> Please open it again on the scheduled session day, or sign in below.`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.innerHTML = '';
+          banner.classList.add('hidden');
+        }
+      }
+      const signOutBtn = document.getElementById('btn-sign-out');
+      const signOutSep = document.getElementById('tools-signout-sep');
+      const canSignOut = !gate.gated && isSessionAuthenticated() && !state.attendeeLocked;
+      if (signOutBtn) signOutBtn.classList.toggle('hidden', !canSignOut);
+      if (signOutSep) signOutSep.classList.toggle('hidden', !canSignOut);
+      return gate;
+    }
+
+    evaluateAccessGate();
     const _bootView = (_bootParams.get('view') || '').toLowerCase();
     const _explicitCheatBook = state.showCheatBook !== false && _bootView === 'cheatbook';
     const _explicitHostDesigner = ['host', 'designer', 'custom'].includes(_bootView);
     const _explicitWorkshop = _bootView === 'steps' || _bootView === 'workshop';
-    const _hasBootPasscode = Boolean((state.hostPasscode || '').trim());
+    const _hasBootPasscode = hasConfiguredHostPasscode(state);
     let _promptPasscodeOnBoot = Boolean(state._bootNeedsPasscodePrompt);
     delete state._bootNeedsPasscodePrompt;
 
@@ -10716,6 +11882,7 @@
       outputView: 'prompts',    // 'prompts' | 'talktrack'
       showInlineTalkTrack: false,
       pdfIncludeTalkTrack: false,
+      curatedPersisted: true,
       detailsOpen: false,       // Collapsible optional constraints/client/host drawer in Step 1
       masterPromptOpen: false,  // Collapsed by default so screen stays uncluttered
       importEditorOpen: false,  // Expands paste box on demand when an AI workshop is already active
@@ -10731,7 +11898,11 @@
       const bakedCurated = (_bootBaked && _bootBaked.curatedWorkshop && typeof _bootBaked.curatedWorkshop === 'object')
         ? _bootBaked.curatedWorkshop
         : null;
-      const storedCurated = bakedCurated || safeJsonParse(localStorage.getItem(STORAGE_KEY_CURATED_JSON) || 'null', null);
+      // Isolate incoming shared ?w= links from stale localStorage AI-Curated JSON of prior workshops
+      const allowStoredCuratedFallback = !_bootHasSharedToken || (!state.attendeeLocked && state.admin === 1);
+      const storedCurated = bakedCurated || (allowStoredCuratedFallback
+        ? safeJsonParse(safeStorageGet(STORAGE_KEY_CURATED_JSON, 'null') || 'null', null)
+        : null);
       if (storedCurated && typeof storedCurated === 'object') {
         const legacyDual = extractLegacyDualPair(storedCurated);
         let candidate = null;
@@ -10756,12 +11927,12 @@
       level: 'all',
       savedOnly: false
     };
-    let savedCheatCards = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_CB_SAVED) || '[]', []));
-    let doneSteps = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_DONE) || '[]', []));
+    let savedCheatCards = new Set(safeJsonParse(safeStorageGet(STORAGE_KEY_CB_SAVED, '[]') || '[]', []));
+    let doneSteps = new Set(safeJsonParse(safeStorageGet(STORAGE_KEY_DONE, '[]') || '[]', []));
     const foldedSteps = new Set(doneSteps); // Completed steps start folded into compact green headers (expandable anytime)
-    let doneActions = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_ACT_DONE) || '[]', []));
+    let doneActions = new Set(safeJsonParse(safeStorageGet(STORAGE_KEY_ACT_DONE, '[]') || '[]', []));
     const activeStepCells = new Map(); // stepId -> active action keySuffix (e.g. '0', '1')
-    let satisfiedPrereqs = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEY_PREREQS) || '[]', []));
+    let satisfiedPrereqs = new Set(safeJsonParse(safeStorageGet(STORAGE_KEY_PREREQS, '[]') || '[]', []));
     const expandedPrereqs = new Set(); // Always empty on boot: prerequisite setup steps stay HIDDEN by default
     const openCheckpointTabs = new Map(); // stepId -> 'confirm' | 'fix' (empty on boot: hidden under tab by default)
     const openTalkTracks = new Set();
@@ -10773,9 +11944,7 @@
     let activeKitKey = 'AGENTS.md';
 
     function persistSavedCheatCards() {
-      try {
-        localStorage.setItem(STORAGE_KEY_CB_SAVED, JSON.stringify(Array.from(savedCheatCards)));
-      } catch { /* ignore */ }
+      safeStorageSet(STORAGE_KEY_CB_SAVED, JSON.stringify(Array.from(savedCheatCards)));
     }
 
     function clearCuratedDoneSteps() {
@@ -10795,24 +11964,31 @@
         ? nextWorkshop
         : null;
       importedCuratedWorkshop = valid;
-      try {
-        if (valid) {
-          localStorage.setItem(STORAGE_KEY_CURATED_JSON, JSON.stringify(valid));
-        } else {
-          localStorage.removeItem(STORAGE_KEY_CURATED_JSON);
-        }
-      } catch { /* ignore */ }
+      if (valid) {
+        const persisted = safeStorageSet(STORAGE_KEY_CURATED_JSON, JSON.stringify(valid));
+        wdUi.curatedPersisted = persisted;
+        return { persisted };
+      }
+      safeStorageRemove(STORAGE_KEY_CURATED_JSON);
+      wdUi.curatedPersisted = true;
+      return { persisted: true };
     }
 
-    function buildOpaqueQueryString(forAdmin = false, { lockSingleTrack = false, attendeeLock = false, forceCurated = false } = {}) {
+    function buildOpaqueQueryString(forAdmin = false, { lockSingleTrack = false, attendeeLock = false, forceCurated = false, compact = true, expiresOn = '', validFrom = '' } = {}) {
       const effectiveSource = forceCurated ? 'curated' : state.workshopSource;
       const sourceState = effectiveSource !== state.workshopSource ? { ...state, workshopSource: effectiveSource } : state;
-      const filled = extractFilledForm(sourceState, { forCandidate: !forAdmin });
+      const filled = extractFilledForm(sourceState, { forCandidate: !forAdmin, compact });
       if (!forAdmin && attendeeLock) {
         filled.attendeeLocked = true;
       }
       if (!forAdmin && lockSingleTrack && (effectiveSource === 'curated' || state.activeTab !== 'all')) {
         filled.trackLocked = true;
+      }
+      if (!forAdmin) {
+        const exp = isValidIsoDate(expiresOn) ? expiresOn : '';
+        const nbf = isValidIsoDate(validFrom) ? validFrom : '';
+        if (exp) filled.exp = exp;
+        if (nbf) filled.nbf = nbf;
       }
       const wToken = encodeOpaqueState(filled);
       return forAdmin ? `w=${wToken}&m=${OPAQUE_ADMIN_TOKEN}` : `w=${wToken}`;
@@ -10830,10 +12006,14 @@
     function syncUrlWithState() {
       clearTimeout(urlSyncTimer);
       urlSyncTimer = null;
+      if (authGateState.gated) return;
       const isAdmin = state.admin === 1 && !state.attendeeLocked;
       let qs = buildOpaqueQueryString(isAdmin, {
         lockSingleTrack: !isAdmin && Boolean(state.trackLocked),
-        attendeeLock: !isAdmin && Boolean(state.attendeeLocked)
+        attendeeLock: !isAdmin && Boolean(state.attendeeLocked),
+        compact: true,
+        expiresOn: !isAdmin ? (state.linkExpiresOn || '') : '',
+        validFrom: !isAdmin ? (state.linkValidFrom || '') : ''
       });
       if (cheatBookOpen && !hostDesignerOpen && state.showCheatBook !== false) {
         qs += '&view=cheatbook';
@@ -10847,8 +12027,13 @@
       }
       try {
         const url = new URL(window.location.href);
-        url.search = `?${qs}`;
-        url.hash = '';
+        if (qs.length > 7500) {
+          url.search = '';
+          url.hash = qs;
+        } else {
+          url.search = `?${qs}`;
+          url.hash = '';
+        }
         window.history.replaceState(null, '', url.toString());
       } catch {
         try {
@@ -10858,15 +12043,16 @@
     }
 
     function persistState({ debounceUrl = false } = {}) {
-      try {
-        const toSave = { ...state };
-        delete toSave.admin;
-        delete toSave.locked;
-        delete toSave.trackLocked;
-        delete toSave.attendeeLocked;
-        delete toSave._bootNeedsPasscodePrompt;
-        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(toSave));
-      } catch { /* ignore storage quota errors */ }
+      const toSave = { ...state };
+      delete toSave.admin;
+      delete toSave.locked;
+      delete toSave.trackLocked;
+      delete toSave.attendeeLocked;
+      delete toSave.hostPassHash;
+      delete toSave.linkExpiresOn;
+      delete toSave.linkValidFrom;
+      delete toSave._bootNeedsPasscodePrompt;
+      safeStorageSet(STORAGE_KEY_STATE, JSON.stringify(toSave));
       if (debounceUrl) scheduleSyncUrl(260);
       else syncUrlWithState();
     }
@@ -10908,21 +12094,15 @@
     }
 
     function persistDone() {
-      try {
-        localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(Array.from(doneSteps)));
-      } catch { /* ignore */ }
+      safeStorageSet(STORAGE_KEY_DONE, JSON.stringify(Array.from(doneSteps)));
     }
 
     function persistDoneActions() {
-      try {
-        localStorage.setItem(STORAGE_KEY_ACT_DONE, JSON.stringify(Array.from(doneActions)));
-      } catch { /* ignore */ }
+      safeStorageSet(STORAGE_KEY_ACT_DONE, JSON.stringify(Array.from(doneActions)));
     }
 
     function persistPrereqs() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PREREQS, JSON.stringify(Array.from(satisfiedPrereqs)));
-      } catch { /* ignore */ }
+      safeStorageSet(STORAGE_KEY_PREREQS, JSON.stringify(Array.from(satisfiedPrereqs)));
     }
 
     // -------------------------------------------------------------------------
@@ -14156,9 +15336,20 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
 
     function syncStickyOffset() {
       const hdr = document.getElementById('site-header');
+      const prog = document.getElementById('sticky-progress-bar');
       if (!hdr) return;
-      const h = hdr.offsetHeight || 55;
+      const h = hdr.offsetHeight || 58;
+      const p = (prog && getComputedStyle(prog).display !== 'none') ? (prog.offsetHeight || 46) : 0;
       document.documentElement.style.setProperty('--sticky-top', `${h + 3}px`);
+      document.documentElement.style.setProperty('--sticky-total', `${h + p + 16}px`);
+    }
+
+    function checkIconsLoadedOffline() {
+      try {
+        if (!document.fonts || !document.fonts.check) return;
+        const loaded = document.fonts.check('20px "Material Symbols Outlined"');
+        document.documentElement.classList.toggle('icons-offline', !loaded);
+      } catch { /* ignore */ }
     }
 
     // -------------------------------------------------------------------------
@@ -14417,10 +15608,12 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
         <div class="print-doc-cover-meta">
           ${metaItems.map(m => `<span>${esc(m)}</span>`).join('')}
         </div>
+        <div class="print-legal-note">Unofficial educational workshop guide · Not an official Google or Google Cloud product, documentation, endorsement, or SLA · Provided AS IS for educational use only; verify all AI-generated code and configurations before production use.</div>
       `;
     }
 
     function renderAll() {
+      applyAccessGateDom();
       const c = getCtx();
       resetBtnNameRegistry();
       talkTrackRegistry.clear();
@@ -14946,6 +16139,10 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
               <span>${allReady ? 'Setup Ready ✓' : `Setup Check (${c.os.label})`}</span>
             </button>
           ` : ''}
+          <button class="btn btn-tonal btn-sm" id="btn-workshop-share-qr" type="button" data-btn-name="Workshop · Share QR">
+            <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+            <span>Share / QR</span>
+          </button>
           <button class="btn btn-tonal btn-sm" id="btn-workshop-export-pdf" type="button" data-btn-name="Workshop · Export PDF">
             <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">picture_as_pdf</span>
             <span>Export PDF</span>
@@ -14957,6 +16154,12 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
           ` : ''}
         </div>
       `;
+
+      const sessionValidLabel = (state.attendeeLocked && isValidIsoDate(state.linkExpiresOn))
+        ? (state.linkExpiresOn === getLocalIsoDate(0)
+            ? `Session pass · Today only (${formatReadableIsoDate(state.linkExpiresOn)})`
+            : `Session pass · Valid through ${formatReadableIsoDate(state.linkExpiresOn)}`)
+        : '';
 
       document.getElementById('hero-section').innerHTML = `
         <div class="hero-strip-top">
@@ -14970,6 +16173,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
           </div>
           <div class="hero-chips">
             ${isCuratedMode ? `<span class="chip chip-blue">${liveCtx.isAiCurated ? 'AI-Curated' : 'Live Draft'}</span>` : ''}
+            ${sessionValidLabel ? `<span class="chip session-valid-chip">${esc(sessionValidLabel)}</span>` : ''}
             <span class="chip">${esc(envChip)}</span>
             <span class="chip tabular">${coreCount} ${isCuratedMode ? 'prompts' : 'steps'}${uniqueCmds.size ? ` · ${uniqueCmds.size} skills` : ''}</span>
             <span class="chip tabular">~${totalMins} min</span>
@@ -15898,7 +17102,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       const doneCount = activeSteps.filter(s => doneSteps.has(s.id)).length;
       const allDone = total > 0 && doneCount === total;
       const printRecapBtnName = registerUniqueBtnName('Recap · Export Workshop PDF');
-      const feedbackHref = /^https?:\/\//i.test(state.feedbackUrl || '') ? state.feedbackUrl.trim() : '';
+      const feedbackHref = normalizeSafeExternalUrl(state.feedbackUrl || '');
 
       const takeaways = isCuratedMode
         ? (
@@ -18845,7 +20049,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         `4. Match the prompt writing style strictly to Audience Level "${i.familiarity.label}" (${i.familiarity.promptBadge}).`,
         '5. Keep "whatToDo" crisp (2–3 short 1-line actions per prompt), "talkTrack" conversational and ready to speak aloud, "hostCue" tactical for live pacing, and "recoveryTip" actionable for quick unblocking.',
         '6. Budget minutes across openingTalkTrack + prompts + closingTalkTrack so the session fits smoothly inside the target Session Duration.',
-        '7. Use clear, positive, public-safe engineering language throughout.',
+        '7. Use clear, positive, public-safe engineering language and synthetic placeholder data only — never include secrets, credentials, API keys, or real PII.',
         '8. Output ONE valid RFC 8259 JSON object inside a single fenced ```json code block with properly escaped newlines (\\n) inside strings.',
         '',
         '=== REQUIRED OUTPUT FORMAT (SINGLE FINAL SEQUENCE JSON) ===',
@@ -19754,6 +20958,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             ${close.callToAction ? `<div class="wd-cue-box"><strong>Immediate Call to Action</strong>${esc(close.callToAction)}</div>` : ''}
           </div>
         </article>
+        <div class="print-legal-note">Unofficial educational workshop guide · Not an official Google or Google Cloud product, documentation, endorsement, or SLA · Provided AS IS for educational use only; verify all AI-generated code and configurations before production use.</div>
       `;
     }
 
@@ -20100,7 +21305,7 @@ document.getElementById('q').addEventListener('input',async e=>{
                   <div>
                     <strong>✓ Curated workshop ready</strong> —
                     ${prompts.length} ${prompts.length === 1 ? 'prompt' : 'prompts'} loaded
-                    <span style="opacity:0.85"> · Saved in browser</span>
+                    <span style="opacity:0.85"> · ${wdUi.curatedPersisted !== false ? 'Saved in browser' : 'Session only (storage unavailable)'}</span>
                   </div>
                   <div class="wd-handoff-actions">
                     <button class="cw-util-btn" id="btn-wd-toggle-import-editor" type="button" aria-expanded="false">Paste / Update JSON</button>
@@ -20179,6 +21384,9 @@ document.getElementById('q').addEventListener('input',async e=>{
                     <span>Share &amp; Export ▾</span>
                   </button>
                   <div class="dropdown-pop wd-share-export-menu" id="wd-share-export-menu" role="menu" aria-label="Share and export options">
+                    <button class="dropdown-item" id="btn-step3-open-qr" type="button" role="menuitem" data-btn-name="Share · Show Share QR Code">
+                      <span>Show Share QR Code</span>
+                    </button>
                     <button class="dropdown-item" id="btn-copy-student-link" type="button" role="menuitem" data-btn-name="Share · Copy Attendee Link">
                       <span>Copy Attendee Link</span>
                     </button>
@@ -20501,19 +21709,29 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (!ok) {
         const ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        try { document.execCommand('copy'); } catch { /* ignore */ }
+        try {
+          ok = Boolean(document.execCommand('copy'));
+        } catch {
+          ok = false;
+        }
         ta.remove();
       }
-      if (btn) {
+      if (ok && btn) {
         const promptCopy = isPrompt || btn.hasAttribute('data-copy-prompt') || btn.getAttribute('data-inline-action') === 'copy-prompt';
         flashButtonState(btn, promptCopy
           ? { icon: 'check', text: 'Copied — Paste in AGY', duration: 2000, cueCls: 'is-copied-cue' }
           : { icon: 'check', text: 'Copied', duration: 1800 });
+      } else if (!ok) {
+        showToast('Clipboard blocked in this browser — select and press Ctrl/Cmd+C to copy.');
       }
+      return ok;
     }
 
     // In-place spotlight: pulse Prompt Box border & sync "✓ Copied — Paste in AGY" without forcing unnecessary scroll
@@ -20728,7 +21946,7 @@ document.getElementById('q').addEventListener('input',async e=>{
 
     function openHostDesignerPage({ enableAdmin = true } = {}) {
       if (state.attendeeLocked) return;
-      if (state.admin !== 1 && (state.hostPasscode || '').trim()) {
+      if (state.admin !== 1 && hasConfiguredHostPasscode(state)) {
         if (typeof _openHostPopoverFn === 'function') _openHostPopoverFn();
         return;
       }
@@ -20780,13 +21998,481 @@ document.getElementById('q').addEventListener('input',async e=>{
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function buildShareUrl(adminVal = 0, { forceCurated = false } = {}) {
-      const url = new URL(window.location.href);
+    // Zero-Dependency Pure-JS ISO/IEC 18004 QR Code Encoder (Versions 1–40, Byte Mode, EC M -> L)
+    const QrEncoder = (() => {
+      const ECC_CODEWORDS_PER_BLOCK = [
+        // Level L (0)
+        [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+        // Level M (1)
+        [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28]
+      ];
+      const NUM_ERROR_CORRECTION_BLOCKS = [
+        // Level L (0)
+        [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+        // Level M (1)
+        [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49]
+      ];
+
+      function gfMul(x, y) {
+        let z = 0;
+        for (let i = 7; i >= 0; i--) {
+          z = (z << 1) ^ ((z >>> 7) * 0x11d);
+          z ^= ((y >>> i) & 1) * x;
+        }
+        return z;
+      }
+
+      function rsComputeDivisor(degree) {
+        const res = new Uint8Array(degree);
+        res[degree - 1] = 1;
+        let root = 1;
+        for (let i = 0; i < degree; i++) {
+          for (let j = 0; j < res.length; j++) {
+            res[j] = gfMul(res[j], root);
+            if (j + 1 < res.length) res[j] ^= res[j + 1];
+          }
+          root = gfMul(root, 0x02);
+        }
+        return res;
+      }
+
+      function rsComputeRemainder(data, divisor) {
+        const res = new Uint8Array(divisor.length);
+        for (let d = 0; d < data.length; d++) {
+          const factor = data[d] ^ res[0];
+          res.copyWithin(0, 1);
+          res[res.length - 1] = 0;
+          for (let i = 0; i < divisor.length; i++) {
+            res[i] ^= gfMul(divisor[i], factor);
+          }
+        }
+        return res;
+      }
+
+      function getNumRawDataModules(ver) {
+        let result = (16 * ver + 128) * ver + 64;
+        if (ver >= 2) {
+          const numAlign = Math.floor(ver / 7) + 2;
+          result -= (25 * numAlign - 10) * numAlign - 55;
+          if (ver >= 7) result -= 36;
+        }
+        return result;
+      }
+
+      function getNumDataCodewords(ver, eccIdx) {
+        return (getNumRawDataModules(ver) >> 3) - ECC_CODEWORDS_PER_BLOCK[eccIdx][ver] * NUM_ERROR_CORRECTION_BLOCKS[eccIdx][ver];
+      }
+
+      function getAlignmentPatternPositions(ver) {
+        if (ver === 1) return [];
+        const numAlign = Math.floor(ver / 7) + 2;
+        const step = (ver === 32) ? 26 : Math.ceil((ver * 4 + 4) / (numAlign * 2 - 2)) * 2;
+        const res = [6];
+        for (let pos = ver * 4 + 10; res.length < numAlign; pos -= step) {
+          res.splice(1, 0, pos);
+        }
+        return res;
+      }
+
+      function encodeByteData(utf8Bytes, ver, eccIdx) {
+        const dataCapacity = getNumDataCodewords(ver, eccIdx);
+        const bb = [];
+        const appendBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bb.push((val >>> i) & 1);
+        };
+        appendBits(0b0100, 4); // Byte mode indicator
+        appendBits(utf8Bytes.length, ver <= 9 ? 8 : 16);
+        for (let i = 0; i < utf8Bytes.length; i++) appendBits(utf8Bytes[i], 8);
+        const totalBits = dataCapacity * 8;
+        appendBits(0, Math.min(4, totalBits - bb.length));
+        appendBits(0, (8 - (bb.length % 8)) % 8);
+        for (let pad = 0xec; bb.length < totalBits; pad ^= 0xec ^ 0x11) {
+          appendBits(pad, 8);
+        }
+        const codewords = new Uint8Array(dataCapacity);
+        for (let i = 0; i < bb.length; i++) {
+          codewords[i >>> 3] |= bb[i] << (7 - (i & 7));
+        }
+        return codewords;
+      }
+
+      function addEccAndInterleave(dataBytes, ver, eccIdx) {
+        const numBlocks = NUM_ERROR_CORRECTION_BLOCKS[eccIdx][ver];
+        const blockEccLen = ECC_CODEWORDS_PER_BLOCK[eccIdx][ver];
+        const rawCodewords = getNumRawDataModules(ver) >> 3;
+        const numShortBlocks = numBlocks - (rawCodewords % numBlocks);
+        const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+        const rsDiv = rsComputeDivisor(blockEccLen);
+
+        const blocks = [];
+        let k = 0;
+        for (let i = 0; i < numBlocks; i++) {
+          const datLen = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+          const dat = dataBytes.subarray(k, k + datLen);
+          k += datLen;
+          const ecc = rsComputeRemainder(dat, rsDiv);
+          const full = new Uint8Array(datLen + blockEccLen + (i < numShortBlocks ? 1 : 0));
+          full.set(dat, 0);
+          full.set(ecc, i < numShortBlocks ? datLen + 1 : datLen);
+          blocks.push({ dat, ecc, isShort: i < numShortBlocks });
+        }
+
+        const out = new Uint8Array(rawCodewords);
+        let idx = 0;
+        const maxDatLen = shortBlockLen - blockEccLen + 1;
+        for (let i = 0; i < maxDatLen; i++) {
+          for (let j = 0; j < blocks.length; j++) {
+            if (i < blocks[j].dat.length) out[idx++] = blocks[j].dat[i];
+          }
+        }
+        for (let i = 0; i < blockEccLen; i++) {
+          for (let j = 0; j < blocks.length; j++) {
+            out[idx++] = blocks[j].ecc[i];
+          }
+        }
+        return out;
+      }
+
+      function buildMatrix(allCodewords, ver, eccIdx) {
+        const size = ver * 4 + 17;
+        const modules = Array.from({ length: size }, () => new Uint8Array(size));
+        const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFn = (x, y, dark) => {
+          modules[y][x] = dark ? 1 : 0;
+          isFn[y][x] = 1;
+        };
+
+        // Timing patterns
+        for (let i = 0; i < size; i++) {
+          setFn(6, i, i % 2 === 0);
+          setFn(i, 6, i % 2 === 0);
+        }
+
+        // Finder patterns + separators
+        const drawFinder = (cx, cy) => {
+          for (let dy = -4; dy <= 4; dy++) {
+            for (let dx = -4; dx <= 4; dx++) {
+              const x = cx + dx;
+              const y = cy + dy;
+              if (x >= 0 && x < size && y >= 0 && y < size) {
+                const dist = Math.max(Math.abs(dx), Math.abs(dy));
+                setFn(x, y, dist !== 2 && dist !== 4);
+              }
+            }
+          }
+        };
+        drawFinder(3, 3);
+        drawFinder(size - 4, 3);
+        drawFinder(3, size - 4);
+
+        // Alignment patterns
+        const alignPos = getAlignmentPatternPositions(ver);
+        const numAlign = alignPos.length;
+        for (let i = 0; i < numAlign; i++) {
+          for (let j = 0; j < numAlign; j++) {
+            if ((i === 0 && j === 0) || (i === 0 && j === numAlign - 1) || (i === numAlign - 1 && j === 0)) continue;
+            const cx = alignPos[i];
+            const cy = alignPos[j];
+            for (let dy = -2; dy <= 2; dy++) {
+              for (let dx = -2; dx <= 2; dx++) {
+                setFn(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+              }
+            }
+          }
+        }
+
+        // Format & Version info placeholders
+        const drawFormat = (mask) => {
+          const eccFormatBits = eccIdx === 0 ? 1 : 0; // L=01, M=00
+          const data = (eccFormatBits << 3) | mask;
+          let rem = data;
+          for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+          const bits = ((data << 10) | rem) ^ 0x5412;
+          for (let i = 0; i <= 5; i++) setFn(8, i, ((bits >>> i) & 1) !== 0);
+          setFn(8, 7, ((bits >>> 6) & 1) !== 0);
+          setFn(8, 8, ((bits >>> 7) & 1) !== 0);
+          setFn(7, 8, ((bits >>> 8) & 1) !== 0);
+          for (let i = 9; i < 15; i++) setFn(14 - i, 8, ((bits >>> i) & 1) !== 0);
+          for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, ((bits >>> i) & 1) !== 0);
+          for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, ((bits >>> i) & 1) !== 0);
+          setFn(8, size - 8, true); // Dark module
+        };
+
+        drawFormat(0);
+        if (ver >= 7) {
+          let rem = ver;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+          const vBits = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vBits >>> i) & 1) !== 0;
+            const a = size - 11 + (i % 3);
+            const b = Math.floor(i / 3);
+            setFn(a, b, dark);
+            setFn(b, a, dark);
+          }
+        }
+
+        // Zigzag data placement
+        let bitIdx = 0;
+        const totalBits = allCodewords.length * 8;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            for (let j = 0; j < 2; j++) {
+              const x = right - j;
+              const upward = ((right + 1) & 2) === 0;
+              const y = upward ? size - 1 - vert : vert;
+              if (!isFn[y][x] && bitIdx < totalBits) {
+                modules[y][x] = ((allCodewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1);
+                bitIdx++;
+              }
+            }
+          }
+        }
+
+        const applyMask = (mask) => {
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              if (isFn[y][x]) continue;
+              let inv = false;
+              switch (mask) {
+                case 0: inv = (x + y) % 2 === 0; break;
+                case 1: inv = y % 2 === 0; break;
+                case 2: inv = x % 3 === 0; break;
+                case 3: inv = (x + y) % 3 === 0; break;
+                case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+                case 5: inv = (x * y) % 2 + (x * y) % 3 === 0; break;
+                case 6: inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0; break;
+                case 7: inv = ((x + y) % 2 + (x * y) % 3) % 2 === 0; break;
+              }
+              if (inv) modules[y][x] ^= 1;
+            }
+          }
+        };
+
+        const calcPenalty = () => {
+          let pen = 0;
+          // N1: runs in rows & cols
+          for (let y = 0; y < size; y++) {
+            let runColor = modules[y][0], runLen = 1;
+            for (let x = 1; x < size; x++) {
+              if (modules[y][x] === runColor) {
+                runLen++;
+                if (runLen === 5) pen += 3;
+                else if (runLen > 5) pen += 1;
+              } else {
+                runColor = modules[y][x];
+                runLen = 1;
+              }
+            }
+          }
+          for (let x = 0; x < size; x++) {
+            let runColor = modules[0][x], runLen = 1;
+            for (let y = 1; y < size; y++) {
+              if (modules[y][x] === runColor) {
+                runLen++;
+                if (runLen === 5) pen += 3;
+                else if (runLen > 5) pen += 1;
+              } else {
+                runColor = modules[y][x];
+                runLen = 1;
+              }
+            }
+          }
+          // N2: 2x2 blocks
+          for (let y = 0; y < size - 1; y++) {
+            for (let x = 0; x < size - 1; x++) {
+              const c = modules[y][x];
+              if (c === modules[y][x + 1] && c === modules[y + 1][x] && c === modules[y + 1][x + 1]) pen += 3;
+            }
+          }
+          // N3: finder-like 1:1:3:1:1 patterns (10111010000 or 00001011101)
+          const matchPat = (get, len) => {
+            let hits = 0;
+            for (let i = 0; i <= len - 11; i++) {
+              if (
+                (get(i) === 1 && get(i + 1) === 0 && get(i + 2) === 1 && get(i + 3) === 1 && get(i + 4) === 1 && get(i + 5) === 0 && get(i + 6) === 1 && get(i + 7) === 0 && get(i + 8) === 0 && get(i + 9) === 0 && get(i + 10) === 0) ||
+                (get(i) === 0 && get(i + 1) === 0 && get(i + 2) === 0 && get(i + 3) === 0 && get(i + 4) === 1 && get(i + 5) === 0 && get(i + 6) === 1 && get(i + 7) === 1 && get(i + 8) === 1 && get(i + 9) === 0 && get(i + 10) === 1)
+              ) hits++;
+            }
+            return hits * 40;
+          };
+          for (let y = 0; y < size; y++) pen += matchPat(x => modules[y][x], size);
+          for (let x = 0; x < size; x++) pen += matchPat(y => modules[y][x], size);
+          // N4: dark balance
+          let dark = 0;
+          for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) dark += modules[y][x];
+          const k = Math.ceil(Math.abs(dark * 20 - size * size * 10) / (size * size)) - 1;
+          pen += Math.max(0, k) * 10;
+          return pen;
+        };
+
+        let bestMask = 0;
+        let minPen = Infinity;
+        for (let m = 0; m < 8; m++) {
+          applyMask(m);
+          drawFormat(m);
+          const p = calcPenalty();
+          if (p < minPen) {
+            minPen = p;
+            bestMask = m;
+          }
+          applyMask(m);
+        }
+        applyMask(bestMask);
+        drawFormat(bestMask);
+        return { size, version: ver, eccLevel: eccIdx === 1 ? 'M' : 'L', mask: bestMask, modules };
+      }
+
+      function encode(text) {
+        const str = String(text || '');
+        if (!str) return { ok: false, reason: 'empty', byteLength: 0 };
+        const bytes = new TextEncoder().encode(str);
+        // Prefer EC Level M (15% recovery) up to 900 bytes, escalate to L (7%) up to 2,953 bytes
+        const eccOrder = bytes.length <= 900 ? [1, 0] : [0];
+        for (const eccIdx of eccOrder) {
+          for (let ver = 1; ver <= 40; ver++) {
+            const cap = getNumDataCodewords(ver, eccIdx);
+            const hdrBits = 4 + (ver <= 9 ? 8 : 16);
+            if (hdrBits + bytes.length * 8 <= cap * 8) {
+              const dataCw = encodeByteData(bytes, ver, eccIdx);
+              const allCw = addEccAndInterleave(dataCw, ver, eccIdx);
+              const mat = buildMatrix(allCw, ver, eccIdx);
+              return { ok: true, byteLength: bytes.length, ...mat };
+            }
+          }
+        }
+        return { ok: false, reason: 'overflow', byteLength: bytes.length };
+      }
+
+      function toSvg(qr, quiet = 4) {
+        const total = qr.size + quiet * 2;
+        const parts = [];
+        for (let y = 0; y < qr.size; y++) {
+          const row = qr.modules[y];
+          let x = 0;
+          while (x < qr.size) {
+            if (row[x]) {
+              const start = x;
+              while (x < qr.size && row[x]) x++;
+              parts.push(`M${start + quiet},${y + quiet}h${x - start}v1h-${x - start}z`);
+            } else {
+              x++;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR Code (Version ${qr.version}, EC ${qr.eccLevel})"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${parts.join('')}" fill="#111111"/></svg>`;
+      }
+
+      function renderToPngDataUrl(qr, { caption = '', subCaption = '', targetPx = 1024, quiet = 4 } = {}) {
+        const totalMods = qr.size + quiet * 2;
+        const scale = Math.max(4, Math.floor((targetPx - 96) / totalMods));
+        const qrPx = totalMods * scale;
+        const padX = Math.max(40, Math.floor((targetPx - qrPx) / 2));
+        const topPad = 44;
+        const footerH = caption ? 96 : 44;
+        const w = qrPx + padX * 2;
+        const h = topPad + qrPx + footerH;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#111111';
+        for (let y = 0; y < qr.size; y++) {
+          const row = qr.modules[y];
+          for (let x = 0; x < qr.size; x++) {
+            if (row[x]) {
+              ctx.fillRect(padX + (x + quiet) * scale, topPad + (y + quiet) * scale, scale, scale);
+            }
+          }
+        }
+        if (caption) {
+          ctx.fillStyle = '#1f1f1f';
+          ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(caption).slice(0, 62), w / 2, topPad + qrPx + 36);
+          if (subCaption) {
+            ctx.fillStyle = '#5f6368';
+            ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(String(subCaption).slice(0, 84), w / 2, topPad + qrPx + 66);
+          }
+        }
+        return canvas.toDataURL('image/png');
+      }
+
+      return { encode, toSvg, renderToPngDataUrl };
+    })();
+
+    const LEGAL_PLAIN_TEXT = [
+      'UNOFFICIAL EDUCATIONAL DISCLAIMER & TERMS OF USE',
+      '',
+      '1. Unofficial Educational Resource: This Google Antigravity Hands-On Workshop Guide is an independent educational resource created solely for training and demonstration. It is NOT an official Google, Alphabet, or Google Cloud product, documentation, endorsement, roadmap commitment, or SLA. Official documentation: https://antigravity.google/docs',
+      '2. Provided "AS IS": All prompts, templates, and walkthroughs are provided AS IS without warranty of any kind. The authors and facilitators bear no liability for operational, security, or financial outcomes.',
+      '3. AI Outputs & Human Review: Always review AI-generated diffs, enforce least-privilege IAM/permissions, run automated tests, and obtain internal approvals before production use.',
+      '4. Privacy & Synthetic Data Only: 100% client-side with zero analytics or server uploads. Use synthetic demo data only; never enter secrets, credentials, API keys, proprietary code, or real PII.',
+      '5. Cloud & API Cost Responsibility: Optional cloud/API exercises may incur provider billing charges; attendees are solely responsible for quotas, budgets, and cleanup.',
+      '6. Third-Party Trademarks: Google, Google Cloud, Antigravity, Chrome, GitHub Copilot, Cursor, Claude, AWS, Azure, Kubernetes, and other mentioned marks belong to their respective owners.',
+      '7. Educational Reuse: Free to reuse, print, and customize for educational workshops provided this unofficial educational disclaimer remains intact.'
+    ].join('\n');
+
+    const qrUi = {
+      target: 'workshop', // 'workshop' | 'cheatbook' | 'feedback' | 'custom'
+      expiresOn: getLocalIsoDate(0),
+      exactDayOnly: false,
+      offlineNoExpiry: false,
+      previewLocalAnyway: false,
+      hostedBaseUrl: safeStorageGet(STORAGE_KEY_HOSTED_BASE_URL, '') || '',
+      customUrl: '',
+      projectorMode: false,
+      lastEncodedUrl: '',
+      lastQrResult: null
+    };
+
+    function buildShareUrl(adminVal = 0, {
+      forceCurated = false,
+      baseUrlOverride = '',
+      view = '',
+      cheatQuery = '',
+      expiresOn = '',
+      validFrom = ''
+    } = {}) {
+      let baseHref = window.location.href;
+      const overrideClean = normalizeSafeExternalUrl(baseUrlOverride);
+      if (overrideClean) baseHref = overrideClean;
+      let url;
+      try {
+        url = new URL(baseHref);
+      } catch {
+        url = new URL('https://example.org/index.html');
+      }
       url.hash = '';
       if (adminVal === 1) {
-        url.search = `?${buildOpaqueQueryString(true, { lockSingleTrack: false, attendeeLock: false })}&view=host`;
+        url.search = `?${buildOpaqueQueryString(true, { lockSingleTrack: false, attendeeLock: false, compact: true })}&view=host`;
       } else {
-        url.search = `?${buildOpaqueQueryString(false, { lockSingleTrack: true, attendeeLock: true, forceCurated })}`;
+        const effExp = state.attendeeLocked
+          ? (state.linkExpiresOn || getLocalIsoDate(0))
+          : (isValidIsoDate(expiresOn) ? expiresOn : (qrUi.expiresOn || getLocalIsoDate(0)));
+        const effNbf = state.attendeeLocked
+          ? (state.linkValidFrom || '')
+          : (isValidIsoDate(validFrom) ? validFrom : (qrUi.exactDayOnly ? effExp : ''));
+        let qs = buildOpaqueQueryString(false, {
+          lockSingleTrack: true,
+          attendeeLock: true,
+          forceCurated,
+          compact: true,
+          expiresOn: effExp,
+          validFrom: effNbf
+        });
+        if (view === 'cheatbook') {
+          qs += '&view=cheatbook';
+          if (cheatQuery && String(cheatQuery).trim()) {
+            qs += `&q=${encodeURIComponent(String(cheatQuery).trim())}`;
+          }
+        }
+        url.search = `?${qs}`;
       }
       return url.toString();
     }
@@ -20795,8 +22481,16 @@ document.getElementById('q').addEventListener('input',async e=>{
       return buildShareUrl(1);
     }
 
-    function downloadCustomerStandaloneHtml({ forceCurated = false } = {}) {
+    function downloadCustomerStandaloneHtml({ forceCurated = false, expiresOn = '', validFrom = '', noExpiry = false } = {}) {
       const effectiveSource = (forceCurated || importedCuratedWorkshop) ? 'curated' : state.workshopSource;
+      const passHash = (typeof state.hostPasscode === 'string' && state.hostPasscode.trim())
+        ? hashHostPasscode(state.hostPasscode)
+        : (typeof state.hostPassHash === 'string' ? state.hostPassHash.trim() : '');
+      const effExp = noExpiry ? '' : (isValidIsoDate(expiresOn) ? expiresOn : (qrUi.offlineNoExpiry ? '' : (qrUi.expiresOn || getLocalIsoDate(0))));
+      const effNbf = (!noExpiry && !qrUi.offlineNoExpiry && (isValidIsoDate(validFrom) || qrUi.exactDayOnly))
+        ? (isValidIsoDate(validFrom) ? validFrom : effExp)
+        : '';
+
       const bakedObj = {
         ...state,
         workshopSource: effectiveSource,
@@ -20805,13 +22499,23 @@ document.getElementById('q').addEventListener('input',async e=>{
         attendeeLocked: true,
         trackLocked: effectiveSource === 'curated' || state.activeTab !== 'all',
         presenterMode: false,
+        hostPasscode: '',
+        hostPassHash: passHash,
+        customGoal: '',
+        exp: effExp,
+        nbf: effNbf,
         curatedWorkshop: importedCuratedWorkshop
       };
       delete bakedObj._bootNeedsPasscodePrompt;
+      delete bakedObj.linkExpiresOn;
+      delete bakedObj.linkValidFrom;
+
       const safeJson = JSON.stringify(bakedObj).replace(/<\//g, '<\\/');
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll('.modal-backdrop.open, .dropdown-pop.open, .os-picker-menu.open, .checkpoint-tab-panel.open').forEach(el => el.classList.remove('open'));
-      clone.querySelectorAll('.focus-target-arrive, .prompt-spotlight, .btn-copied, .is-listening').forEach(el => el.classList.remove('focus-target-arrive', 'prompt-spotlight', 'btn-copied', 'is-listening'));
+      clone.querySelectorAll('.is-projector-backdrop').forEach(el => el.classList.remove('is-projector-backdrop'));
+      clone.querySelectorAll('.qr-modal-dialog.is-projector').forEach(el => el.classList.remove('is-projector'));
+      clone.querySelectorAll('.focus-target-arrive, .prompt-spotlight, .btn-copied, .is-listening, .is-done, .is-folded').forEach(el => el.classList.remove('focus-target-arrive', 'prompt-spotlight', 'btn-copied', 'is-listening', 'is-done', 'is-folded'));
       clone.querySelectorAll('.tt-sent.tt-done, .tt-sent.tt-next').forEach(el => el.classList.remove('tt-done', 'tt-next'));
       clone.querySelectorAll('.is-act-done').forEach(el => el.classList.remove('is-act-done'));
       clone.querySelectorAll('button.action-num[data-point-label]').forEach(btn => {
@@ -20827,8 +22531,19 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (cloneFinaleStatus) {
         cloneFinaleStatus.innerHTML = `<strong>0/${cloneSpec.fields.length}</strong> filled · Updates live`;
       }
+      // Scrub dynamic Host & Designer DOM and sensitive form fields from attendee Offline HTML
+      ['wd-step2-inner', 'cw-output-head', 'cw-step-list', 'wd-proposal-pane', 'qr-svg-container'].forEach(id => {
+        const el = clone.querySelector(`#${id}`);
+        if (el) el.innerHTML = '';
+      });
+      ['f-hostpass', 'cw-goal', 'wd-json-input', 'gate-username', 'gate-password', 'qr-hosted-base-input', 'qr-custom-url-input'].forEach(id => {
+        const inp = clone.querySelector(`#${id}`);
+        if (inp) { inp.value = ''; inp.setAttribute('value', ''); if (inp.tagName === 'TEXTAREA') inp.textContent = ''; }
+      });
+      const cloneToast = clone.querySelector('#toast');
+      if (cloneToast) { cloneToast.classList.remove('show'); cloneToast.textContent = ''; }
       const cloneHeader = clone.querySelector('#site-header');
-      if (cloneHeader) cloneHeader.classList.remove('is-pill-inspecting');
+      if (cloneHeader) cloneHeader.classList.remove('is-pill-inspecting', 'is-pill-touch');
       const cloneInspector = clone.querySelector('#navbar-pill-inspector');
       if (cloneInspector) {
         cloneInspector.innerHTML = '';
@@ -20853,11 +22568,11 @@ document.getElementById('q').addEventListener('input',async e=>{
       const cloneBody = clone.querySelector('body');
       if (cloneBody) {
         cloneBody.classList.remove(
-          'is-admin', 'is-cheatbook-page', 'is-custom-page',
+          'is-admin', 'is-cheatbook-page', 'is-custom-page', 'modal-open',
           'print-student', 'print-facilitator', 'print-cheatbook',
           'print-custom', 'print-hide-talk', 'print-include-talk'
         );
-        cloneBody.classList.add('is-locked', 'is-attendee-locked');
+        cloneBody.classList.add('is-auth-gated', 'is-locked', 'is-attendee-locked');
         cloneBody.classList.toggle('show-host-tips', Boolean(state.showHostTipsToCandidates));
         cloneBody.classList.toggle('hide-cheatbook', state.showCheatBook === false);
       }
@@ -20867,23 +22582,295 @@ document.getElementById('q').addEventListener('input',async e=>{
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'antigravity');
       const html = '<!DOCTYPE html>\n' + clone.outerHTML;
       downloadFile(`${slug}-antigravity-guide.html`, html, 'text/html;charset=utf-8');
-      showToast(`Downloaded ${slug}-antigravity-guide.html`);
+      showToast(effExp
+        ? `Downloaded ${slug}-antigravity-guide.html (expires after ${formatReadableIsoDate(effExp)})`
+        : `Downloaded ${slug}-antigravity-guide.html`);
     }
 
-    function openModal(id) {
+    // Accessible Modal Lifecycle (Body Scroll Lock + Focus Trap + Opener Focus Restore)
+    let _lastModalTrigger = null;
+    const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    function getActiveOpenModal() {
+      const open = document.querySelectorAll('.modal-backdrop.open');
+      return open.length ? open[open.length - 1] : null;
+    }
+
+    function openModal(id, triggerEl = null) {
       if (id === 'modal-ref') {
         openCheatBookPage();
         return;
       }
       const el = document.getElementById(id);
-      if (el) el.classList.add('open');
+      if (!el) return;
+      _lastModalTrigger = triggerEl || document.activeElement;
+      el.classList.add('open');
+      document.body.classList.add('modal-open');
+      setTimeout(() => {
+        try {
+          const focusable = el.querySelectorAll(FOCUSABLE_SEL);
+          const first = Array.from(focusable).find(node => node.offsetParent !== null);
+          if (first) first.focus();
+        } catch { /* ignore */ }
+      }, 20);
+    }
+
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open', 'is-projector-backdrop');
+      if (id === 'modal-qr') {
+        qrUi.projectorMode = false;
+        document.getElementById('qr-modal-dialog')?.classList.remove('is-projector');
+        const projBtn = document.getElementById('btn-qr-projector');
+        if (projBtn) projBtn.setAttribute('aria-pressed', 'false');
+        const projLbl = document.getElementById('qr-projector-label');
+        if (projLbl) projLbl.textContent = 'Projector Mode';
+      }
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.body.classList.remove('modal-open');
+        const restore = _lastModalTrigger;
+        _lastModalTrigger = null;
+        if (restore && typeof restore.focus === 'function' && restore.isConnected) {
+          try { restore.focus(); } catch { /* ignore */ }
+        }
+      }
     }
 
     function closeAllModals() {
-      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => {
+        m.classList.remove('open', 'is-projector-backdrop');
+      });
+      qrUi.projectorMode = false;
+      document.getElementById('qr-modal-dialog')?.classList.remove('is-projector');
+      const projBtn = document.getElementById('btn-qr-projector');
+      if (projBtn) projBtn.setAttribute('aria-pressed', 'false');
+      const projLbl = document.getElementById('qr-projector-label');
+      if (projLbl) projLbl.textContent = 'Projector Mode';
+      document.body.classList.remove('modal-open');
+      const restore = _lastModalTrigger;
+      _lastModalTrigger = null;
+      if (restore && typeof restore.focus === 'function' && restore.isConnected) {
+        try { restore.focus(); } catch { /* ignore */ }
+      }
+    }
+
+    function setQrProjectorMode(on) {
+      qrUi.projectorMode = Boolean(on);
+      const backdrop = document.getElementById('modal-qr');
+      const dialog = document.getElementById('qr-modal-dialog');
+      const btn = document.getElementById('btn-qr-projector');
+      const lbl = document.getElementById('qr-projector-label');
+      if (backdrop) backdrop.classList.toggle('is-projector-backdrop', qrUi.projectorMode);
+      if (dialog) dialog.classList.toggle('is-projector', qrUi.projectorMode);
+      if (btn) btn.setAttribute('aria-pressed', String(qrUi.projectorMode));
+      if (lbl) lbl.textContent = qrUi.projectorMode ? 'Exit Projector' : 'Projector Mode';
+    }
+
+    function renderQrModal() {
+      const c = getCtx();
+      const liveCtx = getCurrentLiveWorkbookContext(c);
+      const isAttendee = Boolean(state.attendeeLocked);
+      const safeFeedbackUrl = normalizeSafeExternalUrl(state.feedbackUrl || '');
+      const allowCheatBook = state.showCheatBook !== false;
+
+      // Sync target tab visibility & selection
+      const cbTab = document.getElementById('qr-tab-cheatbook');
+      const fbTab = document.getElementById('qr-tab-feedback');
+      if (cbTab) cbTab.classList.toggle('hidden', !allowCheatBook);
+      if (fbTab) fbTab.classList.toggle('hidden', !safeFeedbackUrl);
+      if (qrUi.target === 'cheatbook' && !allowCheatBook) qrUi.target = 'workshop';
+      if (qrUi.target === 'feedback' && !safeFeedbackUrl) qrUi.target = 'workshop';
+
+      document.querySelectorAll('#qr-target-tabs [data-qr-target]').forEach(btn => {
+        const active = btn.getAttribute('data-qr-target') === qrUi.target;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      const isInternalShare = qrUi.target === 'workshop' || qrUi.target === 'cheatbook';
+      const expiryCard = document.getElementById('qr-expiry-card');
+      const customCard = document.getElementById('qr-custom-url-card');
+      const curatedNotice = document.getElementById('qr-curated-notice');
+      const localWarn = document.getElementById('qr-local-warn');
+
+      if (expiryCard) expiryCard.classList.toggle('hidden', !isInternalShare);
+      if (customCard) customCard.classList.toggle('hidden', qrUi.target !== 'custom');
+
+      // Enforce immutable expiry for locked attendees
+      const todayIso = getLocalIsoDate(0);
+      if (!isValidIsoDate(qrUi.expiresOn) || qrUi.expiresOn < todayIso) {
+        qrUi.expiresOn = todayIso;
+      }
+      const effectiveExp = isAttendee ? (state.linkExpiresOn || todayIso) : qrUi.expiresOn;
+      const effectiveNbf = isAttendee ? (state.linkValidFrom || '') : (qrUi.exactDayOnly ? effectiveExp : '');
+
+      const expDateInp = document.getElementById('qr-expiry-date');
+      const expChipsWrap = document.getElementById('qr-expiry-chips');
+      const exactChk = document.getElementById('qr-exact-day-only');
+      const exactWrap = document.getElementById('qr-exact-day-wrap');
+      const expSummary = document.getElementById('qr-expiry-summary');
+      if (expDateInp) {
+        expDateInp.min = todayIso;
+        expDateInp.value = effectiveExp;
+        expDateInp.disabled = isAttendee;
+      }
+      if (expChipsWrap) {
+        expChipsWrap.querySelectorAll('[data-qr-exp-offset]').forEach(ch => {
+          const off = Number(ch.getAttribute('data-qr-exp-offset')) || 0;
+          const matches = getLocalIsoDate(off) === effectiveExp;
+          ch.classList.toggle('is-active', matches);
+          ch.disabled = isAttendee;
+        });
+      }
+      if (exactChk) {
+        exactChk.checked = Boolean(effectiveNbf);
+        exactChk.disabled = isAttendee;
+      }
+      if (exactWrap) exactWrap.classList.toggle('hidden', isAttendee);
+      if (expSummary) {
+        if (effectiveNbf) {
+          expSummary.textContent = `Active strictly on ${formatReadableIsoDate(effectiveExp)}`;
+        } else if (effectiveExp === todayIso) {
+          expSummary.textContent = `Active today only (expires ${formatReadableIsoDate(effectiveExp)} · 11:59 PM)`;
+        } else {
+          expSummary.textContent = `Valid through ${formatReadableIsoDate(effectiveExp)} (11:59 PM)`;
+        }
+      }
+
+      // Local / Non-routable origin check for internal shares
+      const hostedClean = normalizeSafeExternalUrl(qrUi.hostedBaseUrl);
+      const currentIsLocal = isLocalUnreachableOrigin(window.location.href);
+      const showLocalWarn = isInternalShare && currentIsLocal;
+      if (localWarn) localWarn.classList.toggle('hidden', !showLocalWarn);
+      const baseInp = document.getElementById('qr-hosted-base-input');
+      if (baseInp && document.activeElement !== baseInp) baseInp.value = qrUi.hostedBaseUrl || '';
+      const clearBaseBtn = document.getElementById('btn-qr-clear-base');
+      if (clearBaseBtn) clearBaseBtn.classList.toggle('hidden', !qrUi.hostedBaseUrl);
+      const baseStatus = document.getElementById('qr-base-status');
+      if (baseStatus) {
+        baseStatus.textContent = hostedClean
+          ? `Using hosted base: ${hostedClean}`
+          : 'Saved locally in this browser for future sessions.';
+      }
+      const prevLocalBtn = document.getElementById('btn-qr-preview-local');
+      if (prevLocalBtn) prevLocalBtn.classList.toggle('hidden', Boolean(hostedClean) || qrUi.previewLocalAnyway);
+
+      const showCuratedNotice = qrUi.target === 'workshop' && Boolean(importedCuratedWorkshop) && !isAttendee;
+      if (curatedNotice) curatedNotice.classList.toggle('hidden', !showCuratedNotice);
+      const offNoExpChk = document.getElementById('qr-offline-no-expiry');
+      if (offNoExpChk) offNoExpChk.checked = Boolean(qrUi.offlineNoExpiry);
+
+      // Build target URL & labels
+      let targetUrl = '';
+      let stageTitle = '';
+      const metaChips = [];
+      if (qrUi.target === 'workshop') {
+        const forceCur = liveCtx.isCuratedMode || hostDesignerOpen;
+        targetUrl = buildShareUrl(0, {
+          forceCurated: forceCur,
+          baseUrlOverride: hostedClean,
+          expiresOn: effectiveExp,
+          validFrom: effectiveNbf
+        });
+        stageTitle = (forceCur && liveCtx.curatedModel?.title)
+          ? liveCtx.curatedModel.title
+          : `${c.client ? `${c.client} · ` : ''}${c.appName}`;
+        metaChips.push(forceCur ? (liveCtx.isAiCurated ? 'Live Draft Pass' : 'Custom Workshop') : `${c.trackObj.label} Track`);
+        metaChips.push(effectiveExp === todayIso ? `Today only (${formatReadableIsoDate(effectiveExp)})` : `Valid through ${formatReadableIsoDate(effectiveExp)}`);
+      } else if (qrUi.target === 'cheatbook') {
+        targetUrl = buildShareUrl(0, {
+          baseUrlOverride: hostedClean,
+          view: 'cheatbook',
+          cheatQuery: cbState.query,
+          expiresOn: effectiveExp,
+          validFrom: effectiveNbf
+        });
+        stageTitle = cbState.query.trim() ? `Cheat Book · "${cbState.query.trim()}"` : 'Google Antigravity · Cheat Book';
+        metaChips.push('Cheat Book');
+        metaChips.push(effectiveExp === todayIso ? `Today only (${formatReadableIsoDate(effectiveExp)})` : `Valid through ${formatReadableIsoDate(effectiveExp)}`);
+      } else if (qrUi.target === 'feedback') {
+        targetUrl = safeFeedbackUrl;
+        stageTitle = `${c.client ? `${c.client} · ` : ''}Workshop Feedback`;
+        metaChips.push('Feedback Form');
+      } else {
+        targetUrl = normalizeSafeExternalUrl(qrUi.customUrl) || (qrUi.customUrl || '').trim();
+        stageTitle = 'Shared Link QR Code';
+        metaChips.push('Custom Link');
+      }
+
+      qrUi.lastEncodedUrl = targetUrl;
+      const stageTitleEl = document.getElementById('qr-stage-title');
+      const stageMetaEl = document.getElementById('qr-stage-meta');
+      const svgBox = document.getElementById('qr-svg-container');
+      const urlPreview = document.getElementById('qr-url-text');
+      const copyBtn = document.getElementById('btn-qr-copy-link');
+      const pngBtn = document.getElementById('btn-qr-download-png');
+      const svgBtn = document.getElementById('btn-qr-download-svg');
+
+      if (stageTitleEl) stageTitleEl.textContent = stageTitle;
+      if (urlPreview) {
+        urlPreview.textContent = targetUrl || 'Enter a valid https:// URL above to generate a QR code.';
+        urlPreview.title = targetUrl || '';
+      }
+
+      const blockedLocal = showLocalWarn && !hostedClean && !qrUi.previewLocalAnyway;
+      let densityHtml = '';
+      if (blockedLocal) {
+        qrUi.lastQrResult = null;
+        if (svgBox) {
+          svgBox.innerHTML = `<div style="width:248px;height:248px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#5f6368;font-size:0.82rem;line-height:1.5;text-align:center;gap:8px"><strong>Local URL Not Scannable</strong><span>Paste your Hosted Base URL above to generate a room-ready QR code.</span></div>`;
+        }
+        densityHtml = '<span class="qr-density-badge is-dense">Waiting for hosted URL</span>';
+      } else if (!targetUrl) {
+        qrUi.lastQrResult = null;
+        if (svgBox) {
+          svgBox.innerHTML = `<div style="width:248px;height:248px;display:flex;align-items:center;justify-content:center;padding:20px;color:#5f6368;font-size:0.82rem;text-align:center">Paste a URL above to preview QR</div>`;
+        }
+      } else {
+        const res = QrEncoder.encode(targetUrl);
+        qrUi.lastQrResult = res.ok ? res : null;
+        if (!res.ok) {
+          if (svgBox) {
+            svgBox.innerHTML = `<div style="width:248px;height:248px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;color:#b3261e;font-size:0.8rem;line-height:1.45;text-align:center;gap:6px"><strong>URL exceeds QR capacity (${res.byteLength} bytes)</strong><span>Use a shortlink in Custom Link or Download Offline HTML.</span></div>`;
+          }
+          densityHtml = `<span class="qr-density-badge is-overflow">Too long (${res.byteLength} B)</span>`;
+        } else {
+          if (svgBox) svgBox.innerHTML = QrEncoder.toSvg(res, 4);
+          const chars = targetUrl.length;
+          if (chars <= 350) {
+            densityHtml = `<span class="qr-density-badge is-great">Crisp · 25+ ft (V${res.version} · ${chars} chars)</span>`;
+          } else if (chars <= 850) {
+            densityHtml = `<span class="qr-density-badge is-good">Good · 12–20 ft (V${res.version} · ${chars} chars)</span>`;
+          } else if (chars <= 1500) {
+            densityHtml = `<span class="qr-density-badge is-dense">Dense · Zoom or use shortlink (V${res.version} · ${chars} chars)</span>`;
+          } else {
+            densityHtml = `<span class="qr-density-badge is-dense">Very Dense · Consider shortlink (V${res.version} · ${chars} chars)</span>`;
+          }
+        }
+      }
+
+      if (stageMetaEl) {
+        stageMetaEl.innerHTML = metaChips.map(ch => `<span class="chip">${esc(ch)}</span>`).join('') + densityHtml;
+      }
+      const canExportQr = Boolean(qrUi.lastQrResult);
+      if (copyBtn) copyBtn.disabled = !targetUrl;
+      if (pngBtn) pngBtn.disabled = !canExportQr;
+      if (svgBtn) svgBtn.disabled = !canExportQr;
+    }
+
+    function openQrModal({ defaultTarget = 'workshop', triggerEl = null } = {}) {
+      qrUi.target = defaultTarget;
+      qrUi.previewLocalAnyway = false;
+      if (!state.attendeeLocked && (!isValidIsoDate(qrUi.expiresOn) || qrUi.expiresOn < getLocalIsoDate(0))) {
+        qrUi.expiresOn = getLocalIsoDate(0);
+      }
+      renderQrModal();
+      openModal('modal-qr', triggerEl);
     }
 
     function triggerPrint(mode = 'workshop-doc', { includeTalkTrack = false, target = 'auto' } = {}) {
+      if (authGateState.gated) return;
       document.getElementById('tools-dropdown')?.classList.remove('open');
       document.getElementById('btn-tools-menu')?.setAttribute('aria-expanded', 'false');
       document.getElementById('wd-share-export-menu')?.classList.remove('open');
@@ -20918,10 +22905,24 @@ document.getElementById('q').addEventListener('input',async e=>{
         : `${slugClient}-Antigravity-${wantTalk ? 'Host-Runbook' : 'Workshop-Guide'}`;
 
       showToast("Tip: Choose 'Save as PDF' in the print dialog to share as a document.");
-      _printCleanupTimer = setTimeout(clearPrintBodyClasses, 1500);
-      setTimeout(() => window.print(), 60);
+      // Never strip print classes after 1.5s while Print Preview is open — clean up on afterprint / focus / 60s safety net
+      _printCleanupTimer = setTimeout(clearPrintBodyClasses, 60000);
+      const onFocusCleanup = () => {
+        window.removeEventListener('focus', onFocusCleanup);
+        setTimeout(clearPrintBodyClasses, 350);
+      };
+      setTimeout(() => {
+        window.addEventListener('focus', onFocusCleanup, { once: true });
+        window.print();
+      }, 60);
     }
     window.addEventListener('afterprint', clearPrintBodyClasses);
+    try {
+      const _printMql = window.matchMedia && window.matchMedia('print');
+      if (_printMql && typeof _printMql.addEventListener === 'function') {
+        _printMql.addEventListener('change', ev => { if (!ev.matches) clearPrintBodyClasses(); });
+      }
+    } catch { /* ignore */ }
 
     // Plain-English Floating Tooltip Popover (#g-tooltip)
     let hideTooltipFn = () => {};
@@ -21953,7 +23954,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       function openHostPopover() {
         if (!hostPop) return;
         const isUnlocked = state.admin === 1 && !state.attendeeLocked;
-        const hasPass = Boolean((state.hostPasscode || '').trim());
+        const hasPass = hasConfiguredHostPasscode(state);
 
         if (!state.attendeeLocked && navHostBtn && navHostBtn.offsetParent) {
           const rect = navHostBtn.getBoundingClientRect();
@@ -21995,9 +23996,8 @@ document.getElementById('q').addEventListener('input',async e=>{
       _openHostPopoverFn = openHostPopover;
 
       function attemptPasscodeUnlock() {
-        const expected = (state.hostPasscode || '').trim();
         const entered = hostPassInput ? hostPassInput.value.trim() : '';
-        if (!expected || entered === expected) {
+        if (!hasConfiguredHostPasscode(state) || verifyHostPasscode(entered, state)) {
           closeHostPopover();
           setAdminMode(1, 'Host & Designer open', { openHostDesigner: true });
         } else if (hostPassErr) {
@@ -22024,7 +24024,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             }
             return;
           }
-          if (!(state.hostPasscode || '').trim()) {
+          if (!hasConfiguredHostPasscode(state)) {
             closeHostPopover();
             setAdminMode(1, '', { openHostDesigner: true });
             return;
@@ -22123,7 +24123,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       // Compact Reading Font Sizer (A- / 100% / A+ — workbook content only)
       function updateContentScale(nextScale) {
         state.contentScale = clampContentScale(nextScale);
-        try { localStorage.setItem(STORAGE_KEY_FONT_SCALE, String(state.contentScale)); } catch { /* ignore */ }
+        safeStorageSet(STORAGE_KEY_FONT_SCALE, String(state.contentScale));
         applyContentScale();
       }
       document.getElementById('btn-font-dec')?.addEventListener('click', e => { e.stopPropagation(); updateContentScale(state.contentScale - 0.1); });
@@ -22134,14 +24134,14 @@ document.getElementById('q').addEventListener('input',async e=>{
       document.getElementById('btn-laser-toggle')?.addEventListener('click', e => {
         e.stopPropagation();
         state.laserPointer = state.laserPointer !== true;
-        try { localStorage.setItem(STORAGE_KEY_LASER, state.laserPointer ? '1' : '0'); } catch { /* ignore */ }
+        safeStorageSet(STORAGE_KEY_LASER, state.laserPointer ? '1' : '0');
         renderAll();
       });
 
       // Guided Focus Readability Mode Toggle (persisted in localStorage, in-place zero-scroll toggle)
       document.getElementById('btn-focus-toggle')?.addEventListener('click', () => {
         state.focusMode = state.focusMode === false;
-        try { localStorage.setItem(STORAGE_KEY_FOCUS, state.focusMode ? '1' : '0'); } catch { /* ignore */ }
+        safeStorageSet(STORAGE_KEY_FOCUS, state.focusMode ? '1' : '0');
         const focusOn = state.focusMode !== false;
         document.body.classList.toggle('focus-mode', focusOn);
         const btn = document.getElementById('btn-focus-toggle');
@@ -22153,10 +24153,96 @@ document.getElementById('q').addEventListener('input',async e=>{
         if (lbl) lbl.textContent = focusOn ? 'Focus' : 'Focus: Off';
       });
 
+      // Landing Access Gate Sign-In, Password Visibility Toggle, Lock/Sign-Out & Midnight Expiry Guard
+      const gateForm = document.getElementById('gate-login-form');
+      const gateUserInp = document.getElementById('gate-username');
+      const gatePassInp = document.getElementById('gate-password');
+      const gateErrEl = document.getElementById('gate-error');
+      const gateTogglePassBtn = document.getElementById('btn-gate-toggle-pass');
+
+      gateTogglePassBtn?.addEventListener('click', () => {
+        if (!gatePassInp) return;
+        const show = gatePassInp.type === 'password';
+        gatePassInp.type = show ? 'text' : 'password';
+        gateTogglePassBtn.textContent = show ? 'Hide' : 'Show';
+        gateTogglePassBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+
+      gateForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        const uVal = gateUserInp ? gateUserInp.value : '';
+        const pVal = gatePassInp ? gatePassInp.value : '';
+        if (!verifyGateCredentials(uVal, pVal)) {
+          if (gateErrEl) gateErrEl.classList.remove('hidden');
+          if (gatePassInp) {
+            gatePassInp.focus();
+            gatePassInp.select();
+          }
+          return;
+        }
+        const prevReason = authGateState.reason;
+        setSessionAuthenticated(true);
+        if (gateErrEl) gateErrEl.classList.add('hidden');
+        if (gateUserInp) gateUserInp.value = '';
+        if (gatePassInp) {
+          gatePassInp.value = '';
+          gatePassInp.type = 'password';
+        }
+        if (gateTogglePassBtn) {
+          gateTogglePassBtn.textContent = 'Show';
+          gateTogglePassBtn.setAttribute('aria-label', 'Show password');
+        }
+        // If host signs in over an expired / not-yet-active link, unlock full workshop view cleanly
+        if (prevReason === 'expired' || prevReason === 'not-yet-active') {
+          state.attendeeLocked = false;
+          state.trackLocked = false;
+          state.linkExpiresOn = '';
+          state.linkValidFrom = '';
+        }
+        applyAccessGateDom();
+        syncUrlWithState();
+        renderAll();
+        syncStickyOffset();
+        if (_promptPasscodeOnBoot && typeof _openHostPopoverFn === 'function') {
+          _promptPasscodeOnBoot = false;
+          _openHostPopoverFn();
+        }
+      });
+
+      document.getElementById('btn-sign-out')?.addEventListener('click', () => {
+        closeToolsMenu();
+        closeHostPopover();
+        closeOsPicker();
+        closeShareExportMenu();
+        closeAllModals();
+        setSessionAuthenticated(false);
+        applyAccessGateDom();
+        if (gateErrEl) gateErrEl.classList.add('hidden');
+        setTimeout(() => { try { gateUserInp?.focus(); } catch { /* ignore */ } }, 20);
+        showToast('Signed out');
+      });
+
+      function checkActiveSessionExpiry() {
+        if (authGateState.gated || isSessionAuthenticated() || !state.linkExpiresOn) return;
+        const nextGate = applyAccessGateDom();
+        if (nextGate.gated) {
+          closeAllModals();
+          closeToolsMenu();
+          closeOsPicker();
+          closeHostPopover();
+          closeShareExportMenu();
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkActiveSessionExpiry();
+      });
+      setInterval(checkActiveSessionExpiry, 60000);
+
       // Segmented Top Nav: Workshop | Cheat Book | Host
       document.getElementById('btn-nav-steps')?.addEventListener('click', () => openCandidatePage());
       document.getElementById('btn-open-ref')?.addEventListener('click', () => openCheatBookPage());
       document.getElementById('btn-cb-back')?.addEventListener('click', () => openCandidatePage());
+      document.getElementById('btn-cb-share-qr')?.addEventListener('click', e => openQrModal({ defaultTarget: 'cheatbook', triggerEl: e.currentTarget }));
       document.getElementById('btn-cb-print')?.addEventListener('click', () => triggerPrint('cheatbook'));
 
       // Merged Host & Designer — Form Sync & Interactive Handlers (including all 8 migrated Host Studio controls)
@@ -22191,7 +24277,21 @@ document.getElementById('q').addEventListener('input',async e=>{
         const passEl = document.getElementById('f-hostpass');
         if (passEl) state.hostPasscode = passEl.value.trim();
         const fbEl = document.getElementById('f-feedback-url');
-        if (fbEl) state.feedbackUrl = fbEl.value.trim();
+        if (fbEl) {
+          const rawFb = fbEl.value.trim();
+          if (!isTyping && rawFb) {
+            const normFb = normalizeSafeExternalUrl(rawFb);
+            if (normFb) {
+              state.feedbackUrl = normFb;
+              if (fbEl.value !== normFb) fbEl.value = normFb;
+            } else {
+              state.feedbackUrl = rawFb;
+              showToast('Tip: Enter a valid http(s) feedback URL (e.g. forms.gle/abc)');
+            }
+          } else {
+            state.feedbackUrl = rawFb;
+          }
+        }
         const tipsEl = document.getElementById('f-show-host-tips');
         if (tipsEl) state.showHostTipsToCandidates = tipsEl.checked;
         const presEl = document.getElementById('f-presenter');
@@ -22336,6 +24436,15 @@ document.getElementById('q').addEventListener('input',async e=>{
         const input = e.target;
         const file = input && input.files && input.files[0];
         if (!file) return;
+        const MAX_JSON_BYTES = 2 * 1024 * 1024;
+        if (file.size > MAX_JSON_BYTES) {
+          wdUi.importError = `"${file.name}" is too large (${(file.size / (1024 * 1024)).toFixed(1)} MB). Upload a workshop JSON file under 2 MB.`;
+          wdUi.importNotice = '';
+          wdUi.importEditorOpen = true;
+          renderCustomWorkshopPage(getCtx());
+          input.value = '';
+          return;
+        }
         const reader = new FileReader();
         reader.onload = () => {
           applyCuratedJsonText(String(reader.result || ''), { sourceLabel: file.name });
@@ -22522,14 +24631,30 @@ document.getElementById('q').addEventListener('input',async e=>{
           return;
         }
 
+        const step3QrBtn = e.target.closest('#btn-step3-open-qr');
+        if (step3QrBtn) {
+          closeShareExportMenu();
+          openQrModal({ defaultTarget: 'workshop', triggerEl: step3QrBtn });
+          return;
+        }
+
         const copyStudentBtn = e.target.closest('#btn-copy-student-link');
         if (copyStudentBtn) {
           closeShareExportMenu();
-          copyText(buildShareUrl(0, { forceCurated: true }), copyStudentBtn);
+          const expIso = isValidIsoDate(qrUi.expiresOn) && qrUi.expiresOn >= getLocalIsoDate(0) ? qrUi.expiresOn : getLocalIsoDate(0);
+          const nbfIso = qrUi.exactDayOnly ? expIso : '';
+          const link = buildShareUrl(0, {
+            forceCurated: true,
+            baseUrlOverride: qrUi.hostedBaseUrl,
+            expiresOn: expIso,
+            validFrom: nbfIso
+          });
+          copyText(link, copyStudentBtn);
+          const expText = expIso === getLocalIsoDate(0) ? 'valid today only' : `expires after ${formatReadableIsoDate(expIso)}`;
           if (importedCuratedWorkshop !== null) {
-            showToast("Attendee Link copied (opens Live Draft from selected skills). For full AI-Curated JSON workshops, use 'Download Offline HTML' or 'Export PDF'.");
+            showToast(`Attendee Link copied (${expText} · opens Live Draft from selected skills). For full AI-Curated JSON, use Offline HTML or PDF.`);
           } else {
-            showToast('Attendee Link copied');
+            showToast(`Attendee Link copied (${expText})`);
           }
           return;
         }
@@ -23135,6 +25260,13 @@ document.getElementById('q').addEventListener('input',async e=>{
       });
 
       document.getElementById('btn-reset-studio')?.addEventListener('click', () => {
+        persistCuratedWorkshop(null);
+        clearCuratedDoneSteps();
+        wdUi.jsonDraftText = '';
+        wdUi.importError = '';
+        wdUi.importNotice = '';
+        wdUi.importEditorOpen = false;
+        wdUi.expandedPrompts.clear();
         state = {
           ...DEFAULT_STATE,
           designerPlatforms: [...DEFAULT_STATE.designerPlatforms],
@@ -23147,6 +25279,9 @@ document.getElementById('q').addEventListener('input',async e=>{
           customSkills: [...DEFAULT_STATE.customSkills],
           workshopSource: 'standard',
           designerPromptCount: 0,
+          hostPassHash: '',
+          linkExpiresOn: '',
+          linkValidFrom: '',
           admin: 1,
           locked: false,
           attendeeLocked: false,
@@ -23158,6 +25293,141 @@ document.getElementById('q').addEventListener('input',async e=>{
         persistState();
         renderAll();
         showToast('Host & Designer reset to defaults');
+      });
+
+      // Share & Projector QR Studio (#modal-qr) + Legal Modal (#modal-legal) Controls
+      document.getElementById('btn-copy-legal-text')?.addEventListener('click', e => {
+        copyText(LEGAL_PLAIN_TEXT, e.currentTarget);
+      });
+
+      document.getElementById('btn-qr-projector')?.addEventListener('click', () => {
+        setQrProjectorMode(!qrUi.projectorMode);
+      });
+
+      document.getElementById('qr-target-tabs')?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-qr-target]');
+        if (!btn) return;
+        const nextTarget = btn.getAttribute('data-qr-target') || 'workshop';
+        if (['workshop', 'cheatbook', 'feedback', 'custom'].includes(nextTarget)) {
+          qrUi.target = nextTarget;
+          renderQrModal();
+        }
+      });
+
+      document.getElementById('qr-expiry-chips')?.addEventListener('click', e => {
+        const chip = e.target.closest('[data-qr-exp-offset]');
+        if (!chip || state.attendeeLocked) return;
+        const offset = Number(chip.getAttribute('data-qr-exp-offset')) || 0;
+        qrUi.expiresOn = getLocalIsoDate(offset);
+        renderQrModal();
+      });
+
+      document.getElementById('qr-expiry-date')?.addEventListener('change', e => {
+        if (state.attendeeLocked) return;
+        const val = String(e.target.value || '').trim();
+        const todayIso = getLocalIsoDate(0);
+        if (isValidIsoDate(val) && val >= todayIso) {
+          qrUi.expiresOn = val;
+        } else {
+          qrUi.expiresOn = todayIso;
+          showToast('Expiry date must be today or a future date.');
+        }
+        renderQrModal();
+      });
+
+      document.getElementById('qr-exact-day-only')?.addEventListener('change', e => {
+        if (state.attendeeLocked) return;
+        qrUi.exactDayOnly = Boolean(e.target.checked);
+        renderQrModal();
+      });
+
+      document.getElementById('qr-offline-no-expiry')?.addEventListener('change', e => {
+        qrUi.offlineNoExpiry = Boolean(e.target.checked);
+      });
+
+      function saveHostedBaseUrl() {
+        const inp = document.getElementById('qr-hosted-base-input');
+        const raw = inp ? inp.value.trim() : '';
+        if (!raw) {
+          qrUi.hostedBaseUrl = '';
+          safeStorageRemove(STORAGE_KEY_HOSTED_BASE_URL);
+          renderQrModal();
+          return;
+        }
+        const clean = normalizeSafeExternalUrl(raw);
+        if (!clean || isLocalUnreachableOrigin(clean)) {
+          showToast('Enter a hosted http(s) URL (for example https://your-org.github.io/workshop/index.html)');
+          return;
+        }
+        qrUi.hostedBaseUrl = clean;
+        qrUi.previewLocalAnyway = false;
+        safeStorageSet(STORAGE_KEY_HOSTED_BASE_URL, clean);
+        if (inp) inp.value = clean;
+        renderQrModal();
+        showToast('Hosted base URL saved');
+      }
+
+      document.getElementById('btn-qr-save-base')?.addEventListener('click', saveHostedBaseUrl);
+      document.getElementById('qr-hosted-base-input')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveHostedBaseUrl();
+        }
+      });
+
+      document.getElementById('btn-qr-clear-base')?.addEventListener('click', () => {
+        qrUi.hostedBaseUrl = '';
+        safeStorageRemove(STORAGE_KEY_HOSTED_BASE_URL);
+        const inp = document.getElementById('qr-hosted-base-input');
+        if (inp) inp.value = '';
+        renderQrModal();
+        showToast('Hosted base URL cleared');
+      });
+
+      document.getElementById('btn-qr-preview-local')?.addEventListener('click', () => {
+        qrUi.previewLocalAnyway = true;
+        renderQrModal();
+      });
+
+      document.getElementById('qr-custom-url-input')?.addEventListener('input', e => {
+        qrUi.customUrl = e.target.value;
+        renderQrModal();
+      });
+
+      document.getElementById('btn-qr-download-offline')?.addEventListener('click', () => {
+        downloadCustomerStandaloneHtml({ forceCurated: true, noExpiry: Boolean(qrUi.offlineNoExpiry) });
+      });
+
+      document.getElementById('btn-qr-copy-link')?.addEventListener('click', e => {
+        if (qrUi.lastEncodedUrl) {
+          copyText(qrUi.lastEncodedUrl, e.currentTarget);
+        }
+      });
+
+      document.getElementById('btn-qr-download-svg')?.addEventListener('click', () => {
+        if (!qrUi.lastQrResult) return;
+        downloadFile('antigravity-workshop-qr.svg', QrEncoder.toSvg(qrUi.lastQrResult, 4), 'image/svg+xml;charset=utf-8');
+        showToast('Downloaded antigravity-workshop-qr.svg');
+      });
+
+      document.getElementById('btn-qr-download-png')?.addEventListener('click', () => {
+        if (!qrUi.lastQrResult) return;
+        const caption = document.getElementById('qr-stage-title')?.textContent || 'Google Antigravity Workshop';
+        const subCaption = (qrUi.target === 'workshop' || qrUi.target === 'cheatbook')
+          ? (document.getElementById('qr-expiry-summary')?.textContent || '')
+          : (qrUi.lastEncodedUrl || '').slice(0, 80);
+        try {
+          const dataUrl = QrEncoder.renderToPngDataUrl(qrUi.lastQrResult, { caption, subCaption });
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = 'antigravity-workshop-qr.png';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => a.remove(), 0);
+          showToast('Downloaded antigravity-workshop-qr.png');
+        } catch {
+          showToast('PNG export unavailable in this browser — use Download SVG instead.');
+        }
       });
 
       // BRD & Starter Kit modal actions (subtle in-button "Copied" feedback)
@@ -23228,7 +25498,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         closeOsPicker();
         closeShareExportMenu();
         if (state.attendeeLocked) return;
-        if (state.admin !== 1 && (state.hostPasscode || '').trim()) {
+        if (state.admin !== 1 && hasConfiguredHostPasscode(state)) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           openHostPopover();
         } else {
@@ -23251,7 +25521,21 @@ document.getElementById('q').addEventListener('input',async e=>{
           closeShareExportMenu();
         }
 
+        // Open Legal & Educational Disclaimer Modal (works from Gate, Footer, and QR Modal)
+        const openLegalBtn = e.target.closest('[data-open-legal]');
+        if (openLegalBtn) {
+          e.preventDefault();
+          openModal('modal-legal', openLegalBtn);
+          return;
+        }
+
         // Dynamic Hero & Recap Controls on Live Workshop (#page-candidate)
+        const wsQrBtn = e.target.closest('#btn-workshop-share-qr');
+        if (wsQrBtn) {
+          openQrModal({ defaultTarget: 'workshop', triggerEl: wsQrBtn });
+          return;
+        }
+
         if (e.target.closest('#btn-workshop-export-pdf')) {
           triggerPrint('workshop-doc', { target: 'candidate', includeTalkTrack: false });
           return;
@@ -23398,11 +25682,11 @@ document.getElementById('q').addEventListener('input',async e=>{
 
         const closeModal = e.target.closest('[data-close-modal]');
         if (closeModal) {
-          document.getElementById(closeModal.getAttribute('data-close-modal'))?.classList.remove('open');
+          closeModalById(closeModal.getAttribute('data-close-modal'));
           return;
         }
         if (e.target.classList.contains('modal-backdrop')) {
-          e.target.classList.remove('open');
+          closeModalById(e.target.id);
           return;
         }
 
@@ -23497,7 +25781,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         // Dismiss 3-step Welcome Banner cleanly
         if (e.target.closest('#btn-dismiss-welcome')) {
           welcomeDismissed = true;
-          try { localStorage.setItem(STORAGE_KEY_WELCOME, '1'); } catch { /* ignore */ }
+          safeStorageSet(STORAGE_KEY_WELCOME, '1');
           document.getElementById('welcome-loop-banner')?.remove();
           return;
         }
@@ -23780,7 +26064,33 @@ document.getElementById('q').addEventListener('input',async e=>{
       });
 
       document.addEventListener('keydown', e => {
+        // Accessible Focus Trap inside open modals
+        if (e.key === 'Tab') {
+          const activeModal = getActiveOpenModal();
+          if (activeModal) {
+            const focusables = Array.from(activeModal.querySelectorAll(FOCUSABLE_SEL))
+              .filter(el => el.offsetParent !== null && !el.disabled);
+            if (focusables.length) {
+              const first = focusables[0];
+              const last = focusables[focusables.length - 1];
+              if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+                e.preventDefault();
+                last.focus();
+              } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+                e.preventDefault();
+                first.focus();
+              }
+            }
+          }
+          return;
+        }
+
         if (e.key === 'Escape') {
+          const activeModal = getActiveOpenModal();
+          if (activeModal && activeModal.id === 'modal-qr' && qrUi.projectorMode) {
+            setQrProjectorMode(false);
+            return;
+          }
           closeAllModals();
           closeOsPicker();
           closeHostPopover();
@@ -23793,8 +26103,9 @@ document.getElementById('q').addEventListener('input',async e=>{
         }
         // Quick Workshop <-> Host & Designer shortcut: Ctrl+Shift+H (or Cmd+Shift+H)
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'h') {
+          if (authGateState.gated) return;
           e.preventDefault();
-          const hasPass = Boolean((state.hostPasscode || '').trim());
+          const hasPass = hasConfiguredHostPasscode(state);
           if (state.attendeeLocked) {
             if (hasPass) openHostPopover();
             return;
@@ -23813,6 +26124,15 @@ document.getElementById('q').addEventListener('input',async e=>{
           }
         }
       });
+
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '').replace(/^#/, '');
+        if (h.toLowerCase() === 'legal') {
+          openModal('modal-legal');
+        } else if (h.includes('w=')) {
+          window.location.reload();
+        }
+      });
     }
 
     // Boot
@@ -23823,7 +26143,17 @@ document.getElementById('q').addEventListener('input',async e=>{
     initTalkTrackPrompter();
     initLaserPointer();
     renderAll();
-    if (_promptPasscodeOnBoot && typeof _openHostPopoverFn === 'function') {
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(() => {
+        syncStickyOffset();
+        checkIconsLoadedOffline();
+      }).catch(() => { /* ignore */ });
+    }
+    setTimeout(checkIconsLoadedOffline, 2500);
+    if ((window.location.hash || '').replace(/^#/, '').toLowerCase() === 'legal') {
+      openModal('modal-legal');
+    }
+    if (_promptPasscodeOnBoot && !authGateState.gated && typeof _openHostPopoverFn === 'function') {
       _openHostPopoverFn();
     }
   })();
