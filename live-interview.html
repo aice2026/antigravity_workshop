@@ -2140,6 +2140,119 @@
       border-color: var(--accent-blue);
     }
 
+    /* 2-Stage Dynamic Interview Builder Pill Zones */
+    .disc-summary-bar {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tonal);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .disc-zone {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .disc-zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .disc-zone-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .disc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .disc-pill:hover { transform: translateY(-1px); }
+    .disc-pill.is-selected {
+      background: var(--accent-blue-soft);
+      border: 1.5px solid var(--accent-blue);
+      color: var(--accent-blue-text);
+    }
+    .disc-pill.is-claim.is-selected {
+      background: var(--beat-amber-bg);
+      border: 1.5px solid var(--beat-amber-accent);
+      color: var(--beat-amber-ink);
+    }
+    .disc-pill.is-unselected {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-secondary);
+      opacity: 0.86;
+    }
+    .disc-pill.is-unselected:hover {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent-blue);
+    }
+    .disc-add-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .disc-add-input {
+      flex: 1 1 200px;
+      max-width: 340px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.79rem;
+    }
+    .disc-add-input:focus { outline: none; border-color: var(--accent-blue); }
+    .stability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--sig-strong-bg);
+      border: 1px solid var(--sig-strong-border);
+      color: var(--sig-strong-ink);
+    }
+    .compact-textarea {
+      height: 58px !important;
+      min-height: 54px !important;
+      max-height: 70px !important;
+      resize: none !important;
+      overflow-y: auto;
+      font-size: 0.79rem;
+      line-height: 1.4;
+      padding: 6px 9px;
+    }
+
     /* Speak-Then-Pause Human-Cadence Color Beats */
     .beat-toolbar-controls {
       display: inline-flex;
@@ -2927,10 +3040,41 @@
     </div>
   </div>
 
+  <!-- MODAL 5: Start New Interview Confirmation (#modal-new-interview) -->
+  <div class="modal-backdrop" id="modal-new-interview" role="dialog" aria-modal="true" aria-labelledby="new-iv-modal-title">
+    <div class="modal-dialog" style="max-width:500px">
+      <div class="modal-head">
+        <h3 id="new-iv-modal-title" style="color:var(--accent-red-text)">Start New Interview</h3>
+        <button class="btn btn-icon" data-close-modal="modal-new-interview" type="button" aria-label="Close">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="font-size:0.86rem">
+        <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--sig-concern-bg);border:1px solid var(--sig-concern-border);color:var(--sig-concern-ink)">
+          <strong>Will be cleared to start fresh:</strong>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            <li>Candidate Profile / Resume, alias &amp; claims checklist</li>
+            <li>Stage 1 Discovery JSON &amp; all dynamic Selected/Unselected pills</li>
+            <li>Interviewer Discovery Notes</li>
+            <li>Final AI-Curated Interview Plan &amp; Live Interview progress (timer, asked marks, overview notes &amp; scores)</li>
+          </ul>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--bg-tonal);border:1px solid var(--border-subtle);font-size:0.82rem;color:var(--ink-primary);cursor:pointer">
+          <input type="checkbox" id="chk-new-iv-keep-jd" checked>
+          <span><strong>Keep current Job Description (JD)</strong> — recommended when interviewing the next candidate for the same role</span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm" data-close-modal="modal-new-interview" type="button">Cancel</button>
+        <button class="btn btn-sm" id="btn-confirm-new-interview" type="button" style="background:var(--accent-red);border-color:var(--accent-red);color:#fff">Start New Interview</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden File Upload Inputs (Local Only) -->
   <input id="plan-json-file-input" type="file" accept=".json,application/json" style="display:none" aria-label="Upload Interview Plan JSON">
-  <input id="jd-file-input" type="file" accept=".txt,.md,text/plain,text/markdown" style="display:none" aria-label="Upload Job Description text file">
-  <input id="resume-file-input" type="file" accept=".txt,.md,text/plain,text/markdown" style="display:none" aria-label="Upload Candidate Resume text file">
+  <input id="jd-file-input" type="file" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" style="display:none" aria-label="Upload Job Description file">
+  <input id="resume-file-input" type="file" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" style="display:none" aria-label="Upload Candidate Resume file">
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3354,6 +3498,7 @@
     const STORAGE_KEY_PRIVATE_CTX = 'iv_planner_v1_private_context';
     const STORAGE_KEY_JD = 'iv_planner_v1_jd';
     const STORAGE_KEY_PANEL_NOTES = 'iv_planner_v1_panel_notes';
+    const STORAGE_KEY_DISCOVERY = 'iv_planner_v1_discovery';
     const STORAGE_KEY_UI_PREFS = 'iv_planner_v1_ui_prefs';
     const STORAGE_KEY_HOSTED_BASE = 'iv_planner_v1_hosted_base_url';
     const STORAGE_KEY_AUTH_SESSION = 'iv_planner_v1_auth_session';
@@ -3373,6 +3518,7 @@
       'candidate', 'candidateName', 'candidateAlias', 'candidateEmail', 'email',
       'resumeHighlights', 'resumeRaw', 'resumeText', 'candidateResume',
       'jdText', 'jobDescription', 'panelNotes', 'panelistNotes', 'curationNotes',
+      'discoveryState', 'discoveryNotes', 'discoveryJson', 'jdCategories', 'resumeClaims',
       'claimsToProbe', 'suggestedClaimsToProbe', 'privateContext',
       'notes', 'signals', 'competencyScores', 'scores',
       'decision', 'recommendation', 'strengths', 'concerns', 'rationale',
@@ -3620,7 +3766,7 @@
             title: 'Unverified Claim: What Shortcut Would You Rebuild',
             competencies: ['rollout-cicd-safety', 'code-clarity-modularity'],
             candidatePrompt: 'Looking back at your main resume project today, what is one design shortcut you would rebuild from scratch?',
-            generalizedPrompt: 'All good — when you inherit a messy codebase with few tests, how do you decide what to refactor first without halting features?',
+            generalizedPrompt: 'All good — when you take over a messy codebase with few tests, how do you pick what to clean up first without stopping new features?',
             candidateConstraints: ['Probe self-awareness and technical judgment over defensiveness.'],
             probes: [
               { depth: 'Follow-Up', question: 'Right, so how would you roll out a major architecture refactor to live users without causing downtime or breaking API clients?' }
@@ -3687,36 +3833,36 @@
             rubricAnchors: { strong: ['Uses tracemalloc/memray/py-spy snapshots, separates Python heap vs allocator fragmentation/C extensions.'], mixed: ['Checks obvious caches/lists but lacks systematic profiling workflow.'], concern: ['Only suggests increasing pod RAM or restarting workers on cron.'] }
           },
 
-          // ── SQL (5 Conversational Spoken Questions) ──
+          // ── SQL (5 Simple-English Questions: Q1–Q2 Theory -> Q3–Q5 Scenarios) ──
           {
             id: 6, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
             resumeClaimTag: 'Resume Ref · SQL Tuning',
-            title: 'SQL Indexes & Reading EXPLAIN ANALYZE',
+            title: 'SQL Indexes & How EXPLAIN Works (Theory)',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'Switching over to SQL — you mentioned query tuning on your resume, so if a 120-million-row events table takes 4 seconds to load 50 pending rows for one customer, how would you index it?',
-            generalizedPrompt: 'No worries — in general, if a huge Postgres table is slow filtering by tenant and status sorted by date, how do you pick the right index?',
-            candidateConstraints: ['Keep write overhead low on a busy table.'],
+            candidatePrompt: 'Switching over to SQL — you mentioned query tuning on your resume, so can you explain how a B-tree index works and when a multi-column index stops getting used?',
+            generalizedPrompt: 'No worries — in simple terms, how does a SQL index speed up reads, and why does column order matter in a multi-column index?',
+            candidateConstraints: ['Start with fundamentals before diving into heavy table scale.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And why does SQL pagination with OFFSET 50000 still get slow on a 120-million-row table even with a B-tree index?' }
+              { depth: 'Follow-Up', question: 'And why does SQL pagination with OFFSET 50000 still get slow on a huge table even when there is a B-tree index?' }
             ],
-            rubricAnchors: { strong: ['Picks partial/composite index order cleanly, reads buffers & filter drops, explains keyset pagination.'], mixed: ['Rough composite index right, misses partial index or write impact.'], concern: ['Adds single-column indexes on every column.'] }
+            rubricAnchors: { strong: ['Explains B-tree lookup & leftmost prefix rule cleanly, explains keyset pagination vs OFFSET.'], mixed: ['Knows indexes speed up reads but fuzzy on column order or write cost.'], concern: ['Suggests indexing every column blindly.'] }
           },
           {
-            id: 7, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'Zero-Downtime Database Migrations',
-            competencies: ['rollout-cicd-safety', 'consistency-resilience'],
-            candidatePrompt: 'Suppose we need to add a NOT NULL column and rename an old column on a busy 80-million-row table — how do you run that migration with zero downtime?',
-            candidateConstraints: ['Old and new app versions run at the same time during deploy.'],
+            id: 7, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 7,
+            title: 'SQL Window Functions vs GROUP BY (Theory)',
+            competencies: ['data-modeling-storage', 'performance-profiling'],
+            candidatePrompt: 'In SQL, what is the difference between a window function and GROUP BY, and when would you use ROW_NUMBER versus RANK or DENSE_RANK?',
+            candidateConstraints: ['Keep explanation clear with a quick top-3 customers example.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — what happens if you backfill all 80 million rows in one big UPDATE while users are live on the site?' }
+              { depth: 'Follow-Up', question: 'Makes sense — how would you pull the top 3 customers per region from an orders table without using slow nested subqueries?' }
             ],
-            rubricAnchors: { strong: ['Details expand/dual-write/batched backfill/NOT VALID+VALIDATE/cutover, sets lock_timeout.'], mixed: ['Knows expand-contract conceptually but misses lock_timeout or NOT VALID.'], concern: ['Runs single blocking ALTER TABLE RENAME / NOT NULL rewrite.'] }
+            rubricAnchors: { strong: ['Clearly contrasts row-preserving window functions vs collapsing GROUP BY and explains tie handling cleanly.'], mixed: ['Uses window functions but mixes up tie behavior.'], concern: ['Confuses GROUP BY with window functions.'] }
           },
           {
             id: 8, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'SQL Transactions, Race Conditions & Deadlocks',
+            title: 'SQL Transactions, Race Conditions & Deadlocks (Scenario)',
             competencies: ['consistency-resilience', 'concurrency-async'],
-            candidatePrompt: 'Now think about concurrency in SQL — what happens when two requests try to debit the same wallet balance at the exact same time, and how do locks or isolation stop overdrafts?',
+            candidatePrompt: 'Now for a live scenario — what happens when two requests try to spend the same wallet balance at the exact same time, and how do SQL locks stop overdrafts?',
             candidateConstraints: ['Cannot lock the entire table for every transfer.'],
             probes: [
               { depth: 'Follow-Up', question: 'Right, and what if Person A sends money to B at the exact same moment B sends money to A — how do you stop a deadlock?' }
@@ -3724,21 +3870,21 @@
             rubricAnchors: { strong: ['Explains Read Committed vs Repeatable Read/Serializable, canonical account-ID lock ordering, optimistic vs pessimistic trade-offs.'], mixed: ['Uses SELECT FOR UPDATE but misses AB/BA deadlock ordering.'], concern: ['Relies on app-level check-then-update without DB protection.'] }
           },
           {
-            id: 9, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 7,
-            title: 'SQL Window Functions & Top-N Queries',
-            competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'Can you explain what SQL window functions do, and how you’d pull the top 3 customers per region without slow nested subqueries?',
-            candidateConstraints: ['Handle ties cleanly on a large orders table.'],
+            id: 9, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
+            title: 'Zero-Downtime Database Migrations (Scenario)',
+            competencies: ['rollout-cicd-safety', 'consistency-resilience'],
+            candidatePrompt: 'Suppose we need to add a required column and rename an old column on a busy 80-million-row table — how do you change it with zero downtime?',
+            candidateConstraints: ['Old and new app versions run at the same time during deploy.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Makes sense — what changes if we switch between ROW_NUMBER, RANK, and DENSE_RANK when two customers have the exact same total?' }
+              { depth: 'Follow-Up', question: 'Got it — what happens if you update all 80 million rows in one big query while users are live on the site?' }
             ],
-            rubricAnchors: { strong: ['Clean CTE + window functions + crisp tie semantics + awareness of sort/partition indexes.'], mixed: ['Uses window functions but mixes up tie behavior or frames.'], concern: ['Writes nested correlated subqueries or pulls everything into Python.'] }
+            rubricAnchors: { strong: ['Details expand/dual-write/batched backfill/NOT VALID+VALIDATE/cutover, sets lock_timeout.'], mixed: ['Knows expand-contract conceptually but misses lock_timeout or NOT VALID.'], concern: ['Runs single blocking ALTER TABLE RENAME / NOT NULL rewrite.'] }
           },
           {
             id: 10, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'Scaling Postgres: Partitioning, Pooling & Replicas',
+            title: 'Scaling Postgres: Partitioning, Pooling & Replicas (Scenario)',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'Okay, imagine your main Postgres database is hitting 90% CPU and running out of connections, while 95% of queries only touch the last 14 days — how would you scale it?',
+            candidatePrompt: 'Imagine your main Postgres database hits 90% CPU and runs out of connections, while 95% of reads only need the last 14 days — how would you scale it?',
             candidateConstraints: ['Keep users seeing their own writes right away.'],
             probes: [
               { depth: 'Follow-Up', question: 'Now if we send reads to a read replica, what happens right after a user updates their profile and refreshes the page?' }
@@ -3764,7 +3910,7 @@
             id: 12, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
             title: 'Smart Chunking for PDFs & Tables',
             competencies: ['rag-grounding-retrieval', 'data-modeling-storage'],
-            candidatePrompt: 'When ingesting messy 100-page PDFs with pricing tables and headings, how do you chunk them so RAG doesn’t cut a table in half and give wrong answers?',
+            candidatePrompt: 'When loading messy 100-page PDFs with pricing tables and headings, how do you chunk them so RAG doesn’t cut a table in half and give wrong answers?',
             candidateConstraints: ['Files change every hour, so re-indexing shouldn’t redo everything.'],
             probes: [
               { depth: 'Follow-Up', question: 'Got it — if a PDF gets edited slightly an hour later, how do you re-index only the changed chunks?' }
@@ -3805,12 +3951,12 @@
             rubricAnchors: { strong: ['Treats retrieved text as untrusted data, strips/restricts tool privileges, scopes cache keys by tenant/ACL, uses tiered routing & prompt caching.'], mixed: ['Addresses cost or prompt injection partially, misses tenant-scoped cache isolation.'], concern: ['Assumes system-prompt wording alone blocks indirect injection.'] }
           },
 
-          // ── DJANGO (5 Conversational Spoken Questions) ──
+          // ── DJANGO (5 Simple-English Questions: Q1–Q2 Theory -> Q3–Q5 Scenarios) ──
           {
             id: 16, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
-            title: 'Django ORM N+1 Queries & Prefetching',
+            title: 'Django ORM N+1 Queries & Prefetching (Theory)',
             competencies: ['performance-profiling', 'data-modeling-storage'],
-            candidatePrompt: 'Let’s move into Django — can you explain what an N+1 query problem is, and when you use select_related versus prefetch_related to fix it?',
+            candidatePrompt: 'Let’s move into Django — what is an N+1 query problem, and when do you use select_related versus prefetch_related to fix it?',
             candidateConstraints: ['Invoice has 1 customer FK and up to 40 line items.'],
             probes: [
               { depth: 'Follow-Up', question: 'Wait, what happens if someone calls .filter() inside a Python loop on a relation you already prefetched?' }
@@ -3818,32 +3964,10 @@
             rubricAnchors: { strong: ['Accurately contrasts select_related vs prefetch_related, knows Prefetch(to_attr=...) traps, adds assertNumQueries CI guardrails.'], mixed: ['Knows basic ORM prefetching but misses filtered-prefetch invalidation.'], concern: ['Cannot distinguish FK vs reverse-FK fetching.'] }
           },
           {
-            id: 17, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
-            title: 'Django Atomic Transactions & Celery Race Conditions',
-            competencies: ['consistency-resilience', 'concurrency-async'],
-            candidatePrompt: 'Suppose a Django view creates an Order inside transaction.atomic() and fires a Celery task right away, and the worker says Order does not exist — why does that happen?',
-            candidateConstraints: ['Make sure tasks aren’t lost if Redis blips right after commit.'],
-            probes: [
-              { depth: 'Follow-Up', question: 'Got it — if we switch to transaction.on_commit(), what still goes wrong if Redis drops for 2 seconds right after Postgres commits?' }
-            ],
-            rubricAnchors: { strong: ['Spots uncommitted read race, uses on_commit + transactional outbox + idempotent workers.'], mixed: ['Uses on_commit but misses broker blip durability or idempotency.'], concern: ['Suggests time.sleep() inside Celery worker.'] }
-          },
-          {
-            id: 18, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'DRF Multi-Tenant Security & Permissions',
-            competencies: ['consistency-resilience', 'code-clarity-modularity'],
-            candidatePrompt: 'In a Django REST API shared by many companies, how do you set up permissions so a new endpoint can’t accidentally leak another tenant’s data?',
-            candidateConstraints: ['Needs to stay safe by default across 40+ endpoints.'],
-            probes: [
-              { depth: 'Follow-Up', question: 'Right — does DRF’s has_object_permission actually run on a list endpoint, and how can that cause a data leak?' }
-            ],
-            rubricAnchors: { strong: ['Enforces tenant filter in get_queryset/manager, distinguishes list vs detail permissions, builds reusable safe base ViewSet + throttling.'], mixed: ['Writes permission classes per view but lacks fail-closed default scoping.'], concern: ['Checks tenant_id manually only inside serializers.'] }
-          },
-          {
-            id: 19, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'Django Signals vs Service Layer & Caching',
+            id: 17, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
+            title: 'Django Signals vs Explicit Service Functions (Theory)',
             competencies: ['code-clarity-modularity', 'performance-profiling'],
-            candidatePrompt: 'Alright, can you explain what Django signals like post_save are, and why heavy signal usage often causes hidden bugs in bigger apps?',
+            candidatePrompt: 'Sticking with Django basics, what are signals like post_save, and why do heavy signals often cause hidden bugs in bigger apps?',
             candidateConstraints: ['Keep refactoring safe while the team still ships weekly.'],
             probes: [
               { depth: 'Follow-Up', question: 'Makes sense — what happens if someone switches a loop to bulk_update or queryset.update() when cache clearing lives in a post_save signal?' }
@@ -3851,10 +3975,32 @@
             rubricAnchors: { strong: ['Prefers explicit service functions over implicit signals, knows bulk_create/update bypasses save(), designs versioned keys & stampede protection.'], mixed: ['Recognizes signal downsides but vague on cache invalidation patterns.'], concern: ['Recommends adding more signals to invalidate caches.'] }
           },
           {
+            id: 18, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
+            title: 'Django Atomic Transactions & Celery Race Conditions (Scenario)',
+            competencies: ['consistency-resilience', 'concurrency-async'],
+            candidatePrompt: 'Now for a Django scenario — suppose a view saves an Order inside transaction.atomic() and starts a Celery task right away, and the worker says Order does not exist. Why does that happen?',
+            candidateConstraints: ['Make sure tasks aren’t lost if Redis blips right after commit.'],
+            probes: [
+              { depth: 'Follow-Up', question: 'Got it — if we switch to transaction.on_commit(), what still goes wrong if Redis drops for 2 seconds right after Postgres commits?' }
+            ],
+            rubricAnchors: { strong: ['Spots uncommitted read race, uses on_commit + transactional outbox + idempotent workers.'], mixed: ['Uses on_commit but misses broker blip durability or idempotency.'], concern: ['Suggests time.sleep() inside Celery worker.'] }
+          },
+          {
+            id: 19, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
+            title: 'DRF Multi-Tenant Security & Permissions (Scenario)',
+            competencies: ['consistency-resilience', 'code-clarity-modularity'],
+            candidatePrompt: 'Suppose your Django REST API serves many companies — how do you set up permissions so a new endpoint can’t accidentally leak another company’s data?',
+            candidateConstraints: ['Needs to stay safe by default across 40+ endpoints.'],
+            probes: [
+              { depth: 'Follow-Up', question: 'Right — does DRF’s has_object_permission actually run on a list endpoint, and how can that cause a data leak?' }
+            ],
+            rubricAnchors: { strong: ['Enforces tenant filter in get_queryset/manager, distinguishes list vs detail permissions, builds reusable safe base ViewSet + throttling.'], mixed: ['Writes permission classes per view but lacks fail-closed default scoping.'], concern: ['Checks tenant_id manually only inside serializers.'] }
+          },
+          {
             id: 20, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'Fast Django Tests & Safe CI Guardrails',
+            title: 'Fast Django Tests & Safe CI Guardrails (Scenario)',
             competencies: ['rollout-cicd-safety', 'performance-profiling'],
-            candidatePrompt: 'Finally on Django — if a test suite takes 35 minutes, flakes randomly, and still lets slow queries hit prod, how would you speed it up and catch N+1 bugs automatically?',
+            candidatePrompt: 'Finally on Django — if a test suite takes 35 minutes, fails randomly, and still lets slow queries hit prod, how would you speed it up and catch N+1 bugs early?',
             candidateConstraints: ['Aim for fast, parallel, flake-free CI feedback.'],
             probes: [
               { depth: 'Follow-Up', question: 'And why can Django’s normal TestCase rollback hide a broken transaction.on_commit() hook, and how do you test it properly?' }
@@ -4673,6 +4819,10 @@
     let privateContextText = safeStorageGet(STORAGE_KEY_PRIVATE_CTX, '') || '';
     let jdText = safeStorageGet(STORAGE_KEY_JD, '') || '';
     let panelNotesText = safeStorageGet(STORAGE_KEY_PANEL_NOTES, '') || '';
+    let discoveryState = safeJsonParse(safeStorageGet(STORAGE_KEY_DISCOVERY, 'null') || 'null', null);
+    if (discoveryState && (!Array.isArray(discoveryState.jdCategories) || !Array.isArray(discoveryState.resumeClaims))) {
+      discoveryState = null;
+    }
     if (!jdText && privateContextText) {
       jdText = privateContextText;
       safeStorageSet(STORAGE_KEY_JD, jdText);
@@ -4693,6 +4843,15 @@
       contextDrawerOpen: false,
       plannerDrawerOpen: false,
       manualJsonOpen: false,
+      manualDiscoveryOpen: false,
+      discoveryPromptPreview: false,
+      discoveryImportDraft: '',
+      discoveryImportError: '',
+      discoveryImportNotice: '',
+      includeFullContextInFinalPrompt: false,
+      clipboardMode: savedUiPrefs.clipboardMode || 'auto', // 'auto' | 'api' | 'native-paste'
+      customJdPillDraft: '',
+      customClaimPillDraft: '',
       catalogPhase: 'all',
       catalogSearch: '',
       masterPromptPreview: false,
@@ -4783,7 +4942,8 @@
         pieMode: uiState.pieMode,
         cornerPieMinimized: uiState.cornerPieMinimized,
         cornerTimerMinimized: uiState.cornerTimerMinimized,
-        cornerTimerSide: uiState.cornerTimerSide
+        cornerTimerSide: uiState.cornerTimerSide,
+        clipboardMode: uiState.clipboardMode
       }));
     }
 
@@ -4795,6 +4955,35 @@
       clearTimeout(_sessionSaveTimer);
       if (immediate) write();
       else _sessionSaveTimer = setTimeout(write, 250);
+    }
+
+    function persistDiscoveryState() {
+      if (discoveryState) safeStorageSet(STORAGE_KEY_DISCOVERY, JSON.stringify(discoveryState));
+      else safeStorageRemove(STORAGE_KEY_DISCOVERY);
+    }
+
+    function startNewInterview({ keepJd = true } = {}) {
+      if (!keepJd) {
+        jdText = '';
+        uiState.uploadedJdName = '';
+        safeStorageRemove(STORAGE_KEY_JD);
+        safeStorageRemove(STORAGE_KEY_PRIVATE_CTX);
+      }
+      uiState.uploadedResumeName = '';
+      panelNotesText = '';
+      safeStorageRemove(STORAGE_KEY_PANEL_NOTES);
+      discoveryState = null;
+      safeStorageRemove(STORAGE_KEY_DISCOVERY);
+      uiState.discoveryImportDraft = '';
+      uiState.discoveryImportError = '';
+      uiState.discoveryImportNotice = '';
+      uiState.manualDiscoveryOpen = false;
+      uiState.discoveryPromptPreview = false;
+      uiState.masterPromptPreview = false;
+      uiState.customJdPillDraft = '';
+      uiState.customClaimPillDraft = '';
+      uiState.includeFullContextInFinalPrompt = false;
+      clearCandidateSession({ alsoClearCurated: true });
     }
 
     function clearCandidateSession({ alsoClearCurated = false } = {}) {
@@ -5221,59 +5410,244 @@
       return buildDraftBlueprint();
     }
 
-    function buildAiCurationPrompt() {
-      const bp = buildDraftBlueprint();
-      const selectedRoles = getSelectedRoleTracks(planState.roleIds);
-      const roleLabel = selectedRoles.map(r => r.label).join(' + ');
-      const levelObj = SENIORITY_LEVELS.find(l => l.id === planState.seniorityLevel) || SENIORITY_LEVELS[2];
-      const diffObj = getDifficultyObj(planState.difficultyLevel);
-      const fmtObj = INTERVIEW_FORMATS.find(f => f.id === planState.interviewFormat) || INTERVIEW_FORMATS[1];
-      const comps = planState.selectedCompetencies.map(id => COMPETENCY_MAP[id]).filter(Boolean);
-      const isDeep = planState.aiMode !== 'quick';
+    const SAMPLE_DISCOVERY_JSON = Object.freeze({
+      schemaVersion: 'discovery-1.0',
+      inferredTitle: 'Senior Backend, SQL & RAG Systems Interview',
+      summary: 'JD centers on high-throughput Python/Django APIs, Postgres tuning, and production RAG grounding. Candidate resume claims major latency wins and RAG architecture ownership — prioritize verifying core JD pillars plus claimed production metrics.',
+      jdCategories: [
+        { id: 'python-core', label: 'Python Core & Internals', selected: true, color: 'blue', reason: 'Mandatory basic/core category for main JD language — verify GIL, async, generators & memory at selected difficulty.' },
+        { id: 'django-core', label: 'Django / FastAPI Core', selected: true, color: 'emerald', reason: 'Mandatory basic/core category for main JD framework — test ORM, transactions, middleware & multi-tenant APIs.' },
+        { id: 'sql-core', label: 'SQL & PostgreSQL Core', selected: true, color: 'amber', reason: 'Core JD database foundation — indexes, window functions, locking & zero-downtime migrations.' },
+        { id: 'agentic-rag', label: 'Agentic AI, MCP & RAG', selected: true, color: 'violet', reason: 'Latest 2025–2026 JD AI focus — MCP tool contracts, hybrid retrieval, ACL grounding & trajectory evals.' },
+        { id: 'redis-caching', label: 'Redis Caching & Rate Limiting', selected: false, color: 'teal', reason: 'Secondary JD nice-to-have; toggle ON if extra time or strong cache focus is needed.' },
+        { id: 'k8s-cicd', label: 'Kubernetes & CI/CD Rollouts', selected: false, color: 'blue', reason: 'Listed as bonus platform familiarity in JD; optional unless probing DevOps depth.' }
+      ],
+      resumeClaims: [
+        { id: 'claim-ownership', label: 'Solo Architecture Ownership of Core RAG Pipeline', selected: true, reason: 'Resume claims end-to-end ownership — verify what candidate personally coded vs. team.' },
+        { id: 'claim-latency', label: 'Claimed 70% API Latency Reduction', selected: true, reason: 'Bold unverified speedup claim; verify baseline measurement, profiling tool, and top fix.' },
+        { id: 'claim-scale', label: '120M-Row Postgres Table Optimization', selected: true, reason: 'High-scale SQL claim; probe exact EXPLAIN ANALYZE findings and write trade-offs.' },
+        { id: 'claim-outage', label: 'Zero-Downtime Migration & Prod Incident Recovery', selected: true, reason: 'Check real debugging methodology and post-incident guardrails.' },
+        { id: 'claim-stack', label: 'Why Heavy Microservices Stack Was Chosen', selected: true, reason: 'Verify real trade-off judgment vs. resume buzzwords.' },
+        { id: 'gap-testing', label: 'Missing CI Query-Budget & Eval Automation Details', selected: false, reason: 'JD emphasizes automated CI guardrails not clearly shown on resume; optional extra probe.' },
+        { id: 'gap-security', label: 'Multi-Tenant ACL Enforcement Depth', selected: false, reason: 'JD requires strict enterprise isolation; toggle ON to probe deeper on authz.' }
+      ]
+    });
 
-      const jdBlock = (jdText || '').trim()
-        ? `\nJOB DESCRIPTION (JD):\n${jdText.trim().slice(0, 3500)}\n`
+    function buildDiscoveryPrompt() {
+      const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const jdClean = (jdText || '').trim();
+      const resumeClean = (sessionState.candidate?.resumeRaw || '').trim();
+      const notesClean = (panelNotesText || '').trim();
+
+      const jdBlock = jdClean
+        ? `\nJOB DESCRIPTION (JD — PRIMARY SOURCE FOR SKILL & TOPIC PILLS):\n${jdClean.slice(0, 6000)}\n`
+        : `\nJOB DESCRIPTION (JD): [Not pasted yet — infer balanced core backend/systems JD categories from Discovery Notes & Difficulty.]\n`;
+      const resumeBlock = resumeClean
+        ? `\nCANDIDATE PROFILE / RESUME (EXTRACT UNVERIFIED CLAIMS & JD-VS-RESUME GAPS — NEVER ECHO CANDIDATE PII INTO JSON):\n${resumeClean.slice(0, 6000)}\n`
+        : `\nCANDIDATE PROFILE / RESUME: [Not pasted yet — propose general ownership, production-debugging, and metric-verification claim probes.]\n`;
+      const notesBlock = notesClean
+        ? `\nINTERVIEWER DISCOVERY NOTES (HIGHEST PRIORITY STEERING — USE ALONGSIDE JD TO DECIDE SELECTED VS. UNSELECTED PILLS):\n${notesClean.slice(0, 2500)}\n`
+        : `\nINTERVIEWER DISCOVERY NOTES: [None provided yet.]\n`;
+
+      return [
+        `You are a Principal Structured Interview Architect. Analyze the Job Description (JD), Candidate Profile, Difficulty Level, Minutes, and Interviewer Discovery Notes below.`,
+        `Your job in STAGE 1 (DISCOVERY) is NOT to write interview questions yet — instead, output ONE single fenced \`\`\`json\`\`\` block recommending dynamic interview focus pills (which pills should be SELECTED vs. UNSELECTED/OPTIONAL).`,
+        '',
+        `INTERVIEW PARAMETERS:`,
+        `- Difficulty / Hardness Level: ${diffObj.label} (${diffObj.tip})`,
+        `- Total Interview Duration: ${planState.durationMins} minutes`,
+        jdBlock,
+        resumeBlock,
+        notesBlock,
+        `STRICT STAGE-1 DISCOVERY RULES (SCHEMA "discovery-1.0"):`,
+        `1. MOST PILLS MUST COME FROM THE JD ("jdCategories") — MANDATORY LANGUAGE, FRAMEWORK & LATEST AGENTIC CATEGORIES:`,
+        `   - Extract the key technical skills, systems, and domain topics directly from the JD (and any must-cover topics in the Interviewer Discovery Notes).`,
+        `   - MANDATORY BASIC/CORE CATEGORIES (ALWAYS SELECTED AT ${diffObj.label.toUpperCase()} DIFFICULTY): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD/Resume (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD/Resume (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD is heavily focused on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS verified at ${diffObj.label} difficulty!`,
+        `   - LATEST AGENTIC AI STACK (IF AGENTIC / GENAI ROLE): If the JD or Resume involves Agentic AI, LLMs, or GenAI, ALWAYS include dedicated "selected": true categories reflecting the LATEST 2025–2026 production agentic stack relevant to the role (e.g., MCP / Model Context Protocol & Tool Auth, A2A & Multi-Agent Orchestration, Durable Agent State / Checkpointing / Human-in-the-Loop, LangGraph / ADK / Modern Agent SDKs, Agentic RAG & Hybrid Grounding, Agent Trajectory Evals & Indirect Prompt-Injection Guardrails) — NEVER outdated 2023 toy chaining!`,
+        `   - Automatically decide which 4–6 core JD categories should have "selected": true (highest priority for this ${planState.durationMins}-minute ${diffObj.label} interview based on JD + Discovery Notes) and which 3–5 secondary/nice-to-have JD topics should have "selected": false so the interviewer can optionally toggle them ON.`,
+        `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 questions in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
+        `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims"):`,
+        `   - Cross-check the Candidate Profile against the JD and Interviewer Discovery Notes.`,
+        `   - Extract 4–6 high-signal unverified resume claims, claimed metrics/speedups, solo-ownership claims, or JD-vs-Resume gaps with "selected": true, plus 2–4 optional secondary probes with "selected": false.`,
+        `3. CLEAR 1-LINE REASONING + ZERO PII:`,
+        `   - Every pill in BOTH arrays MUST include a crisp 1-line "reason" (<= 22 words) in the simplest everyday English (keeping exact technical terms unchanged) explaining why you marked it selected or unselected.`,
+        `   - STRICT ZERO PII: NEVER include candidate names, emails, phone numbers, employer street addresses, or protected-class attributes anywhere in the JSON.`,
+        `4. Output ONLY ONE valid fenced \`\`\`json\`\`\` block matching this exact schema:`,
+        `{`,
+        `  "schemaVersion": "discovery-1.0",`,
+        `  "inferredTitle": "Concise Role & Level Interview Title",`,
+        `  "summary": "1–2 sentence synthesis of JD priorities, candidate strengths/gaps, and how Discovery Notes shaped the selection.",`,
+        `  "jdCategories": [`,
+        `    { "id": "slug-id", "label": "Short Category Name", "selected": true, "color": "blue", "reason": "1-line reason tied to JD & Discovery Notes" }`,
+        `  ],`,
+        `  "resumeClaims": [`,
+        `    { "id": "claim-slug", "label": "Short Claim or JD Gap Label", "selected": true, "reason": "1-line reason to verify this claim or gap" }`,
+        `  ]`,
+        `}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function normalizeDiscoveryPayload(obj) {
+      if (!obj || typeof obj !== 'object') {
+        return { ok: false, error: 'Discovery JSON must be a JSON object.' };
+      }
+      if (Array.isArray(obj.questions) && obj.questions.length && !Array.isArray(obj.jdCategories) && !Array.isArray(obj.resumeClaims)) {
+        return { ok: false, error: 'That looks like a Final Interview Plan JSON (contains "questions") — paste it in Step 3 ("Paste Final JSON & Load") instead!' };
+      }
+      const rawJd = Array.isArray(obj.jdCategories) ? obj.jdCategories
+        : (Array.isArray(obj.categories) ? obj.categories
+          : (Array.isArray(obj.topics) ? obj.topics
+            : (Array.isArray(obj.skills) ? obj.skills : [])));
+      const rawClaims = Array.isArray(obj.resumeClaims) ? obj.resumeClaims
+        : (Array.isArray(obj.claims) ? obj.claims
+          : (Array.isArray(obj.gaps) ? obj.gaps
+            : (Array.isArray(obj.probes) ? obj.probes : [])));
+
+      const seenJd = new Set();
+      const jdCategories = [];
+      rawJd.slice(0, 24).forEach((item, idx) => {
+        const isStr = typeof item === 'string';
+        const label = String(isStr ? item : (item?.label || item?.name || item?.title || '')).trim();
+        if (!label) return;
+        let id = slugifyCategoryId((!isStr && item?.id) || label || `jd-${idx + 1}`);
+        while (seenJd.has(id)) id = `${id}-${idx + 1}`;
+        seenJd.add(id);
+        const col = (!isStr && CATEGORY_COLORS.includes(item?.color)) ? item.color : CATEGORY_COLORS[jdCategories.length % CATEGORY_COLORS.length];
+        jdCategories.push({
+          id,
+          label,
+          selected: isStr ? true : (typeof item.selected === 'boolean' ? item.selected : true),
+          color: col,
+          reason: String((!isStr && (item.reason || item.rationale || item.why)) || 'Derived from JD & Discovery Notes').trim(),
+          custom: Boolean(!isStr && item.custom)
+        });
+      });
+
+      const seenClaim = new Set();
+      const resumeClaims = [];
+      rawClaims.slice(0, 24).forEach((item, idx) => {
+        const isStr = typeof item === 'string';
+        const label = String(isStr ? item : (item?.label || item?.name || item?.claim || item?.title || '')).trim();
+        if (!label) return;
+        let id = slugifyCategoryId((!isStr && item?.id) || `claim-${label}` || `claim-${idx + 1}`);
+        while (seenClaim.has(id)) id = `${id}-${idx + 1}`;
+        seenClaim.add(id);
+        resumeClaims.push({
+          id,
+          label,
+          selected: isStr ? true : (typeof item.selected === 'boolean' ? item.selected : true),
+          reason: String((!isStr && (item.reason || item.rationale || item.why)) || 'Candidate claim or JD gap to verify').trim(),
+          custom: Boolean(!isStr && item.custom)
+        });
+      });
+
+      if (!jdCategories.length && !resumeClaims.length) {
+        return { ok: false, error: 'Discovery JSON needs at least one pill in "jdCategories" or "resumeClaims".' };
+      }
+
+      return {
+        ok: true,
+        data: {
+          schemaVersion: 'discovery-1.0',
+          inferredTitle: String(obj.inferredTitle || obj.title || 'Dynamic Tailored Interview Plan').trim(),
+          summary: String(obj.summary || obj.rationale || '').trim(),
+          jdCategories,
+          resumeClaims
+        }
+      };
+    }
+
+    function parseDiscoveryJson(rawText) {
+      const cleaned = String(rawText || '').trim();
+      if (!cleaned) return { ok: false, error: 'Paste the LLM Discovery JSON first.' };
+      const candidates = scanBalancedJsonValues(cleaned);
+      if (!candidates.length) {
+        return { ok: false, error: 'No valid JSON object found — copy the fenced ```json``` block from your LLM Stage 1 reply.' };
+      }
+      const preferred = candidates.find(c => c && typeof c === 'object' && !Array.isArray(c) && (Array.isArray(c.jdCategories) || Array.isArray(c.resumeClaims) || Array.isArray(c.categories)))
+        || candidates.find(c => c && typeof c === 'object' && !Array.isArray(c));
+      if (!preferred) return { ok: false, error: 'Discovery payload must be a JSON object with "jdCategories" and "resumeClaims".' };
+      return normalizeDiscoveryPayload(preferred);
+    }
+
+    function buildAiCurationPrompt() {
+      const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const isDeep = planState.aiMode !== 'quick';
+      const hasDiscovery = Boolean(discoveryState && (discoveryState.jdCategories.length || discoveryState.resumeClaims.length));
+      const includeFullCtx = !hasDiscovery || Boolean(uiState.includeFullContextInFinalPrompt);
+
+      const selJd = hasDiscovery ? discoveryState.jdCategories.filter(p => p.selected) : [];
+      const unselJd = hasDiscovery ? discoveryState.jdCategories.filter(p => !p.selected) : [];
+      const selClaims = hasDiscovery ? discoveryState.resumeClaims.filter(p => p.selected) : [];
+      const unselClaims = hasDiscovery ? discoveryState.resumeClaims.filter(p => !p.selected) : [];
+
+      const jdBlock = (includeFullCtx && (jdText || '').trim())
+        ? `\nJOB DESCRIPTION (JD):\n${jdText.trim().slice(0, 5000)}\n`
         : '';
-      const resumeBlock = (sessionState.candidate?.resumeRaw || '').trim()
-        ? `\nCANDIDATE RESUME CONTEXT (USE TO TAILOR TECHNICAL DEPTH & PROBES — NEVER ECHO CANDIDATE PII INTO JSON OUTPUT):\n${sessionState.candidate.resumeRaw.trim().slice(0, 3500)}\n`
+      const resumeBlock = (includeFullCtx && (sessionState.candidate?.resumeRaw || '').trim())
+        ? `\nCANDIDATE PROFILE / RESUME (USE TO TAILOR PROBES — NEVER ECHO CANDIDATE PII INTO JSON OUTPUT):\n${sessionState.candidate.resumeRaw.trim().slice(0, 5000)}\n`
         : '';
+      const sameChatNote = (hasDiscovery && !includeFullCtx)
+        ? `\nCONTEXT MODE: SAME CHAT (COMPACT) — Use the Job Description and Candidate Profile already shared in Step 1 of this conversation, strictly applying the final pill selections and Interviewer Discovery Notes below.\n`
+        : '';
+      const discoverySelectionBlock = hasDiscovery ? [
+        '',
+        `FINAL INTERVIEWER PILL SELECTIONS (STRICTLY FOLLOW THESE):`,
+        `- Selected JD Skill & Topic Categories (MANDATORY — create a category tab with >= 5 distinct questions for EACH of these):`,
+        ...(selJd.length
+          ? selJd.map(p => `  * [id: "${p.id}", color: "${p.color}"] ${p.label}${p.reason ? ` — ${p.reason}` : ''}`)
+          : [`  * (None explicitly toggled — derive 4–5 primary categories from JD & Discovery Notes)`]),
+        ...(unselJd.length ? [
+          `- EXCLUDED / UNSELECTED JD Topics (DO NOT include as categories or waste questions on these):`,
+          `  * ${unselJd.map(p => p.label).join(' · ')}`
+        ] : []),
+        `- Selected Candidate Resume Claims & JD Gaps to Verify (MANDATORY — anchor the "Unverified Claims" category and >= 20%–35% resume-referenced questions around these):`,
+        ...(selClaims.length
+          ? selClaims.map(p => `  * ${p.label}${p.reason ? ` — ${p.reason}` : ''}`)
+          : [`  * (Probe core ownership, claimed metrics, and production failures from resume)`]),
+        ...(unselClaims.length ? [
+          `- Excluded Optional Claims (skip unless directly needed): ${unselClaims.map(p => p.label).join(' · ')}`
+        ] : [])
+      ].join('\n') : '';
+
       const panelBlock = (panelNotesText || '').trim()
-        ? `\nPANELIST CURATION NOTES & MUST-ASK DIRECTIVES (HIGHEST PRIORITY):\n${panelNotesText.trim().slice(0, 1500)}\n`
+        ? `\nINTERVIEWER DISCOVERY NOTES & MUST-ASK STEERING (HIGHEST PRIORITY):\n${panelNotesText.trim().slice(0, 2500)}\n`
         : '';
 
       return [
-        `You are a Principal Structured Interview Designer. Create a complete, live-ready, multi-category interview blueprint in ONE single fenced \`\`\`json\`\`\` block.`,
+        `You are a Principal Structured Interview Designer. Generate the FINAL, live-ready, multi-category interview blueprint in ONE single fenced \`\`\`json\`\`\` block.`,
         '',
         `INTERVIEW PROFILE:`,
-        `- Role / Track(s): ${roleLabel}`,
-        `- Seniority Level: ${levelObj.label} (${levelObj.cal})`,
-        `- Difficulty Level: ${diffObj.label} (${diffObj.tip})`,
-        `- Format: ${fmtObj.label}`,
-        `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can choose questions dynamically across categories)`,
-        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER CATEGORY (e.g., >= 5 for Python, >= 5 for SQL, >= 5 for RAG, >= 5 for every major technology/framework/skill claimed in the Candidate Resume and JD!). Let each question carry a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
-        `- Tech Stack: ${bp.interviewProfile.techStack.join(', ')}`,
+        ...(hasDiscovery && discoveryState.inferredTitle ? [`- Target Title: ${discoveryState.inferredTitle}`] : []),
+        `- Difficulty / Hardness Level: ${diffObj.label} (${diffObj.tip})`,
+        `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can navigate categories dynamically)`,
+        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY. Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
         `- Rubric Scale: ${RUBRIC_SCALES[planState.rubricScale].label}`,
-        `- Selected Competency IDs (map each question to 1–3 of these exact IDs): ${comps.map(c => `${c.id} (${c.label})`).join(', ')}`,
+        sameChatNote,
+        discoverySelectionBlock,
+        panelBlock,
         jdBlock,
         resumeBlock,
-        panelBlock,
         `STRICT RULES FOR LIVE INTERVIEW PANEL (SCHEMA v2.1):`,
-        `1. UNVERIFIED RESUME CLAIMS + >= 20% RESUME-REFERENCED QUESTIONS + >= 5 QUESTIONS PER CATEGORY:`,
-        `   - If a Candidate Resume is provided, ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short spoken questions challenging specific UNVERIFIED CLAIMS from their resume (claimed metrics/speedups, solo vs team ownership, bold scale claims, buzzword tech choices, and production failures) calibrated to ${diffObj.label} difficulty (${levelObj.label} bar).`,
-        `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions (including questions inside tech categories like Python, SQL, RAG, etc.) MUST directly reference specific projects, metrics, or technologies claimed in the Candidate Resume (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
-        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a warm, simple spoken "generalizedPrompt" (<= 26 words) like "No worries if you don’t recall that project — in general, can you explain..." testing the exact same bar if the candidate forgets old details.`,
-        `   - Extract EVERY major technology/skill claimed in the Candidate Resume, JD, Tech Stack, Role Track(s), and Panelist Notes into dedicated categories (e.g., "Python", "SQL", "RAG", "Django") with AT LEAST 5 progressive questions per category.`,
-        `2. DIRECT, INTERROGATIVE & VARIED TRANSITIONAL SPOKEN ENGLISH (ALWAYS END WITH "?" — NEVER REPETITIVE "OKAY," — NEVER VAGUE REFERENCES):`,
+        `1. UNVERIFIED RESUME CLAIMS + MANDATORY MAIN LANGUAGE, MAIN FRAMEWORK & LATEST AGENTIC CATEGORIES (>= 5 Qs EACH):`,
+        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short spoken questions challenging the selected Resume Claims & JD Gaps (claimed metrics/speedups, solo vs team ownership, bold scale claims, buzzword tech choices, and production failures) calibrated to ${diffObj.label} difficulty.`,
+        `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions calibrated strictly to ${diffObj.label} difficulty. ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — and calibrate EVEN those core/basic category questions strictly to ${diffObj.label} difficulty (e.g. at Hard/Expert, probe subtle internals, memory/concurrency edge cases, and real production failure modes — never trivial beginner syntax; at Easy/Medium, keep fundamentals sharp and practical).`,
+        `   - LATEST AGENTIC / GENAI DEPTH (IF APPLICABLE): Whenever any selected category covers Agentic AI, LLMs, or RAG, write questions grounded in the LATEST 2025–2026 production agentic stack — MCP (Model Context Protocol) tool contracts & auth scoping, A2A multi-agent handoffs, durable state/checkpointing & idempotent write tools, runaway-loop & token-budget caps, modern agent runtimes (LangGraph / ADK / Agent SDKs), hybrid agentic RAG with live ACLs, trajectory/faithfulness evals, and indirect prompt-injection defense — NOT outdated 2023 prompt-chaining trivia.`,
+        `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions MUST directly reference specific projects, metrics, or technologies from the Candidate Profile (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
+        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a warm, simple spoken "generalizedPrompt" (<= 26 words) like "No worries — in general, can you explain..." testing the exact same bar if the candidate forgets old details.`,
+        `2. SIMPLE EVERYDAY ENGLISH + THEORETICAL FIRST, THEN SCENARIO-BASED (ALWAYS END WITH "?" — NEVER REPETITIVE "OKAY," — NEVER VAGUE REFERENCES):`,
+        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order questions from THEORY / CORE CONCEPTS first (Q1–Q2: simple conceptual questions like "What is X and how does it work?" or "What is the difference between A and B?") -> then REAL-WORLD SCENARIO-BASED problems (Q3–Q5+: practical production scenarios like "Suppose a live service slows down / fails halfway / traffic jumps 10x — how would you fix it?").`,
+        `   - STRICT SPEAKING-COMMA PAUSE RULE (3–5 WORDS PER PHRASE, MAX 6): Place natural speaking commas (",") at EVERY human breath, transition, or comparison pause so the interviewer can pause fluently at every comma — e.g., "Switching into Go and Python core, how do goroutine scheduling in Go, and asyncio with the GIL in Python, handle blocking work?". Keep each comma-separated phrase short (3–5 words, max 6 words) and sense-making!`,
+        `   - SIMPLEST EVERYDAY ENGLISH + EXACT TECHNICAL TERMS (MANDATORY): Use the SIMPLEST everyday English vocabulary for all normal words ("stop", "fix", "check", "pick", "load", "split", "slow down", "make sure", "break", "change" — NEVER fancy English words like "mitigate", "remediate", "leverage", "degrade", "ensure", "guarantee", "ingest", "halting", "facilitate", "elucidate"). Keep EXACT real technical terms unchanged (e.g., GIL, asyncio, B-tree, OFFSET, SELECT FOR UPDATE, transaction.atomic(), select_related, MCP, A2A, RAG, BM25, ACL, OOM, deadlock, idempotency, Pydantic, Celery). Keep each question short (14–26 words) with natural commas or em-dashes ("—") for human breath pauses.`,
         `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in "." (e.g. NEVER "Design a rate limiter." -> ALWAYS "How would you design a rate limiter that handles 10,000 requests per second?").`,
-        `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions so the whole interview flows smoothly in continuation — e.g., "Let’s start with...", "Moving into SQL — ...", "Now suppose...", "Imagine...", "Next up, ...", "Can you walk me through...", "Switching over to...", "When building...", "Alright, ...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
+        `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions so the whole interview flows smoothly in continuation — e.g., "Let’s start with...", "Moving into SQL — ...", "Now suppose...", "Imagine...", "Next up, ...", "Can you explain...", "Switching over to...", "In simple terms, ...", "Alright, ...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
         `   - EVERY question and follow-up must be 100% SELF-CONTAINED and name the exact system, action, or failure mode explicitly.`,
         `   - STRICTLY FORBIDDEN: Never write vague back-references that depend on hidden context or prior questions — NEVER say "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", "in that case", or "the previous step"!`,
         `     * BAD (repetitive / vague): "Okay, what if an earlier step succeeded?"`,
-        `     * GOOD (varied, direct & interrogative): "Suppose step 1 already charged the user's card and step 2 times out — how do you stop duplicate charges on retry?"`,
-        `   - Keep each question short (15–28 words) in simple everyday English with natural commas or em-dashes ("—") so it reads smoothly aloud with human pauses. NO exam essays or academic jargon walls.`,
+        `     * GOOD (simple, direct & interrogative): "Suppose step 1 already charged the user's card and step 2 times out — how do you stop double charges on retry?"`,
         `3. DIFFICULTY CALIBRATION (${diffObj.label.toUpperCase()}) & ZERO PII:`,
-        `   - Scale technical depth of BOTH Unverified Claims / Resume questions AND tech-category questions strictly to ${diffObj.label} (${diffObj.tip}) while keeping the wording direct, simple, transitional, and interrogative.`,
-        `   - Cross-check Resume claims against JD requirements and include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
+        `   - Scale technical depth of BOTH Unverified Claims / Resume questions AND JD category questions strictly to ${diffObj.label} (${diffObj.tip}) while keeping the wording direct, simple, transitional, and interrogative.`,
+        `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
           ? `4. TWO DIRECT TRANSITIONAL FOLLOW-UPS (END WITH "?", VARIED OPENERS, NO ANSWERS): For every question, write 2 short direct spoken follow-ups (<= 24 words each, BOTH ending interrogatively with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] with varied conversational bridges ("Got it — ...", "Makes sense — ...", "And what happens if...", "Now push that further — ...", "Wait, what breaks if...", "Right, so ...") — NEVER repeating "Okay,"! Explicitly name the exact concrete change or scenario, with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
           : `4. TWO DIRECT TRANSITIONAL FOLLOW-UPS (END WITH "?", VARIED OPENERS, NO ANSWERS): Write 2 short direct spoken follow-ups (<= 22 words each, BOTH ending interrogatively with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] with varied natural transitions ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, what breaks if...") naming the exact concrete scenario explicitly, with ZERO answers, solutions, or hints.`,
@@ -6070,13 +6444,16 @@
     function renderHumanSpokenHtml(rawText, palette = ['blue', 'emerald', 'amber', 'violet']) {
       const clean = String(rawText || '')
         .replace(/\s+/g, ' ')
+        .replace(/\s+,/g, ',')
+        .replace(/,\s*,+/g, ',')
         .replace(/\s*[—–]\s*/g, ' — ')
         .replace(/\s+-\s+/g, ' — ')
         .replace(/\s+/g, ' ')
         .trim();
       if (!clean) return '';
 
-      // 1. Split on hard human pause boundaries (—, ?, !, ;, :, sentence-ending .)
+      // 1. STRICT hard pause boundaries: —, ?, !, ;, :, sentence-ending ., AND EVERY natural speaking comma (outside quotes)
+      const openerCommas = new Set(['okay,', 'alright,', 'so,', 'well,', 'wait,', 'now,', 'right,', 'sure,', 'next,']);
       const majorSegments = [];
       let seg = '';
       let inQuotes = false;
@@ -6095,46 +6472,70 @@
           /[?!;:]$/.test(tok) ||
           (/\.$/.test(tok) && !/^(e\.g\.|i\.e\.|vs\.|etc\.|dr\.|mr\.|ms\.|\d+\.)$/i.test(tok))
         );
+        const isCommaPause = !inQuotes && /,$/.test(tok) && i < rawTokens.length - 1;
+        const segWords = seg.trim().split(' ');
+        const isSingleOpenerComma = isCommaPause && segWords.length === 1 && openerCommas.has(tok.toLowerCase());
+
         if (isHardEnd && i < rawTokens.length - 1) {
           majorSegments.push({ text: seg.trim(), pauseAfter: 'sentence' });
+          seg = '';
+        } else if (isCommaPause && !isSingleOpenerComma) {
+          majorSegments.push({ text: seg.trim(), pauseAfter: 'comma' });
           seg = '';
         }
       }
       if (seg.trim()) majorSegments.push({ text: seg.trim(), pauseAfter: 'end' });
 
-      // Sense-making clause boundary tables
+      // Sense-making 3–5 word (max 6) fluent pause tables
       const subordStarters = new Set([
         'so', 'when', 'where', 'while', 'if', 'whether', 'because', 'since',
         'before', 'after', 'until', 'unless', 'without', 'instead', 'versus', 'vs', 'vs.'
       ]);
       const coordStarters = new Set(['and', 'or', 'but', 'yet']);
       const relativeStarters = new Set(['that', 'which', 'who']);
+      const prepStarters = new Set([
+        'to', 'for', 'with', 'from', 'on', 'in', 'inside', 'across', 'under',
+        'during', 'over', 'between', 'about', 'into', 'at', 'by', 'using'
+      ]);
+      const whStarters = new Set(['what', 'how', 'why', 'which', 'where', 'when']);
+      const actionVerbs = new Set([
+        'calls', 'call', 'stops', 'stop', 'breaks', 'break', 'fails', 'fail', 'works', 'work',
+        'runs', 'run', 'takes', 'take', 'hits', 'hit', 'sends', 'send', 'drops', 'drop',
+        'reaches', 'reach', 'never', 'still', 'actually', 'sometimes', 'usually', 'try', 'tries',
+        'need', 'needs', 'make', 'makes', 'prevent', 'prevents', 'manage', 'handles', 'handle',
+        'spend', 'spends', 'leaves', 'asks', 'gives', 'give', 'keeps', 'keep', 'starts', 'start',
+        'saves', 'save', 'loads', 'load', 'chunks', 'chunk', 'cuts', 'cut', 'picks', 'pick', 'uses', 'use'
+      ]);
       const transitiveBeforeThat = new Set([
         'change', 'changes', 'changed', 'fix', 'fixes', 'fixed', 'use', 'uses', 'used', 'using',
         'pick', 'picked', 'make', 'makes', 'made', 'do', 'does', 'did', 'add', 'adds', 'added',
         'update', 'handle', 'prevent', 'solve', 'index', 'run', 'build', 'built', 'see', 'get',
         'send', 'read', 'write', 'recall', 'remember', 'explain', 'say', 'says', 'said', 'think',
-        'know', 'check', 'measure', 'test', 'swapped', 'swap', 'drop', 'avoid', 'keep', 'scale', 'refactor'
+        'know', 'check', 'measure', 'test', 'swapped', 'swap', 'drop', 'avoid', 'keep', 'scale', 'refactor', 'stop', 'load'
       ]);
       const stickToNextStarter = new Set(['even', 'right', 'just', 'only', 'especially']);
-      const badEndings = new Set([
+      const strictBadEndings = new Set([
         'a', 'an', 'the', 'your', 'my', 'our', 'their', 'his', 'her', 'its', 'this', 'that', 'these', 'those',
         'some', 'any', 'every', 'each', 'no', 'one', 'two', 'three', 'all', 'both', 'many', 'most', 'few',
-        'in', 'of', 'to', 'for', 'with', 'on', 'at', 'by', 'from', 'into', 'about', 'as', 'over', 'under', 'between', 'through',
+        'in', 'of', 'to', 'for', 'with', 'on', 'at', 'by', 'from', 'into', 'about', 'as', 'over', 'under', 'between', 'through', 'than',
         'and', 'or', 'but', 'so', 'if', 'when', 'where', 'while', 'which', 'who', 'what', 'why', 'how', 'whether',
-        'is', 'are', 'was', 'were', 'be', 'been', 'being', 'do', 'does', 'did', 'can', 'could', 'would', 'should', 'will', 'might', 'may',
+        'be', 'been', 'being', 'do', 'does', 'did', 'can', 'could', 'would', 'should', 'will', 'might', 'may',
         'have', 'has', 'had', 'not', "don't", "doesn't", "can't", "won't", "wouldn't", "didn't", "isn't", "aren't",
-        'very', 'just', 'only', 'also', 'even', 'still', 'already', 'too', 'right',
+        'very', 'just', 'only', 'also', 'even', 'still', 'already', 'too', 'right', 'more', 'less',
         'new', 'old', 'big', 'small', 'large', 'high', 'low', 'first', 'last', 'next', 'same', 'other', 'different',
         'exact', 'external', 'internal', 'main', 'single', 'multiple', 'slow', 'fast', 'real', 'heavy', 'plain', 'raw', 'busy', 'hot', 'long', 'short',
-        'explain', 'change', 'make', 'pick', 'use', 'handle', 'prevent', 'measure', 'say', 'says', 'saying', 'walk', 'tell', 'show', 'suppose', 'imagine',
-        'indexed', 'stored', 'saved', 'cached', 'hosted', 'running', 'calling'
+        'messy', 'bad', 'good', 'best', 'worst', 'major', 'core', 'simple', 'simpler', 'mutable', 'duplicate', 'partial', 'later', 'earlier', 'restricted', 'hidden', 'multi-column', 'sql', 'python', 'django', 'rag', 'postgres', 'finance', 'wallet', 'pricing', 'user', 'system',
+        'suppose', 'imagine', 'make', 'made', 'take', 'takes', 'give', 'gives', 'keep', 'keeps', 'stop', 'stops', 'call', 'calls', 'send', 'sends', 'use', 'uses', 'pick', 'run', 'runs', 'hit', 'hits', 'put', 'puts', 'add', 'adds', 'cut', 'cuts', 'say', 'says', 'saying', 'walk', 'tell', 'show', 'let', 'lets', "let's", 'try', 'trying', 'need', 'needs', 'want', 'wants', 'sure'
       ]);
-      const normWord = w => w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9'.]+$/g, '');
+      const clauseEndOk = new Set(['is', 'are', 'was', 'were', 'you', 'we', 'they', 'it', 'them', 'me']);
+      const softBadEndings = new Set([
+        'explain', 'change', 'handle', 'prevent', 'measure', 'check', 'fix', 'build', 'built', 'write', 'read', 'load', 'loading', 'chunk', 'scale', 'index', 'indexed', 'stored', 'saved', 'cached', 'running', 'calling', 'creating', 'using', 'picking', 'getting', 'sending'
+      ]);
+      const normWord = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z0-9'-]+|[^a-z0-9'.-]+$/g, '');
 
       function splitClause(text) {
         const words = text.split(' ').filter(Boolean);
-        if (words.length <= 7) return [text];
+        if (words.length <= 5) return [text];
 
         const insideQuoteBefore = new Array(words.length).fill(false);
         let qOpen = false;
@@ -6144,15 +6545,19 @@
           if (qc % 2 === 1) qOpen = !qOpen;
         }
 
-        // Priority 1: Natural mid-clause comma (>= 3 words on each side; keeps short openers like "Okay," glued to Phrase 1)
+        const ideal = Math.min(4.5, words.length / Math.ceil(words.length / 4.5));
+
+        // Priority 1: Mid-clause comma (>= 2 words each side; keeps 1-word "Okay," attached)
         let bestComma = -1;
-        let bestCommaDist = Infinity;
-        const mid = words.length / 2;
-        for (let i = 2; i < words.length - 3; i++) {
+        let bestCommaScore = -Infinity;
+        for (let i = 1; i < words.length - 2; i++) {
           if (insideQuoteBefore[i + 1]) continue;
           if (/,$/.test(words[i])) {
-            const d = Math.abs((i + 1) - mid);
-            if (d < bestCommaDist) { bestCommaDist = d; bestComma = i; }
+            const leftLen = i + 1;
+            const rightLen = words.length - leftLen;
+            if (leftLen < 2 || rightLen < 2) continue;
+            const sc = 110 - Math.abs(leftLen - ideal) * 6;
+            if (sc > bestCommaScore) { bestCommaScore = sc; bestComma = i; }
           }
         }
         if (bestComma !== -1) {
@@ -6162,37 +6567,67 @@
           ];
         }
 
-        if (words.length <= 8) return [text];
+        const allowStrictSix = words.length === 6;
 
-        // Priority 2: Best sense-making grammatical clause starter
+        // Priority 2: Best sense-making natural breath split (target 3–5 words, max 6 words)
         let bestIdx = -1;
         let bestScore = -Infinity;
-        const ideal = Math.min(7, Math.max(4, Math.round(words.length / Math.ceil(words.length / 7))));
 
-        for (let i = 3; i <= words.length - 3; i++) {
+        for (let i = 2; i <= words.length - 2; i++) {
           if (insideQuoteBefore[i]) continue;
           const prevW = normWord(words[i - 1]);
           const nextW = normWord(words[i]);
           const nextNextW = i + 1 < words.length ? normWord(words[i + 1]) : '';
-          if (badEndings.has(prevW)) continue;
+          const leftLen = i;
+          const rightLen = words.length - i;
+
+          if (strictBadEndings.has(prevW)) continue;
+          const nextIsClauseLink = subordStarters.has(nextW) || coordStarters.has(nextW) || (stickToNextStarter.has(nextW) && (subordStarters.has(nextNextW) || coordStarters.has(nextNextW)));
+          if (clauseEndOk.has(prevW) && !nextIsClauseLink && !prepStarters.has(nextW)) continue;
+          if (leftLen < 3 && !nextIsClauseLink && !/,$/.test(words[i - 1])) continue;
+          if (rightLen < 2) continue;
 
           let score = -1;
-          if (subordStarters.has(nextW)) {
-            score = 92;
-          } else if (stickToNextStarter.has(nextW) && (subordStarters.has(nextNextW) || coordStarters.has(nextNextW))) {
-            score = 95;
+          if (stickToNextStarter.has(nextW) && (subordStarters.has(nextNextW) || coordStarters.has(nextNextW))) {
+            score = 100;
+          } else if (subordStarters.has(nextW)) {
+            score = 96;
           } else if (relativeStarters.has(nextW) && !transitiveBeforeThat.has(prevW)) {
-            score = 80;
+            score = 86;
           } else if (coordStarters.has(nextW)) {
-            score = 72;
-          } else if ((nextW === 'to' || nextW === 'for' || nextW === 'with' || nextW === 'on') && words.length >= 11 && i >= 5 && (words.length - i) >= 4) {
-            score = 35;
+            score = 80;
+          } else if (prepStarters.has(nextW) && !softBadEndings.has(prevW)) {
+            score = 68;
+          } else if (whStarters.has(nextW) && !allowStrictSix) {
+            score = 54;
+          } else if (!allowStrictSix && actionVerbs.has(nextW) && !softBadEndings.has(prevW)) {
+            score = 48;
+          } else if (!allowStrictSix && !softBadEndings.has(prevW) && words.length >= 7) {
+            score = 22;
           }
-          if (score < 0) continue;
 
-          score -= Math.abs(i - ideal) * 5;
-          if (i >= 4 && (words.length - i) >= 4) score += 12;
+          if (score < 0) continue;
+          if (softBadEndings.has(prevW)) score -= 22;
+          if (allowStrictSix && score < 76) continue;
+
+          score -= Math.abs(leftLen - ideal) * 6;
+          if (leftLen >= 3 && leftLen <= 5) score += 16;
+          if (rightLen >= 3 && rightLen <= 5) score += 14;
+          if (leftLen > 6) score -= (leftLen - 6) * 24;
           if (score > bestScore) { bestScore = score; bestIdx = i; }
+        }
+
+        if (bestIdx === -1 && words.length >= 7) {
+          for (let i = 3; i <= Math.min(6, words.length - 2); i++) {
+            if (insideQuoteBefore[i]) continue;
+            const prevW = normWord(words[i - 1]);
+            if (!strictBadEndings.has(prevW)) { bestIdx = i; break; }
+          }
+          if (bestIdx === -1) {
+            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+              if (!insideQuoteBefore[i]) { bestIdx = i; break; }
+            }
+          }
         }
 
         if (bestIdx === -1) return [text];
@@ -6208,9 +6643,11 @@
         for (let p = 0; p < parts.length; p++) {
           const isLastInSeg = p === parts.length - 1;
           const phrase = parts[p];
-          if (finalPhrases.length && phrase.split(' ').length <= 2 && finalPhrases[finalPhrases.length - 1].pauseType === 'breath') {
-            finalPhrases[finalPhrases.length - 1].text += ' ' + phrase;
-            finalPhrases[finalPhrases.length - 1].pauseType = isLastInSeg ? segObj.pauseAfter : 'breath';
+          const wCount = phrase.split(' ').length;
+          const prev = finalPhrases.length ? finalPhrases[finalPhrases.length - 1] : null;
+          if (prev && wCount === 1 && prev.pauseType === 'breath' && (prev.text.split(' ').length + wCount) <= 6) {
+            prev.text += ' ' + phrase;
+            prev.pauseType = isLastInSeg ? segObj.pauseAfter : 'breath';
           } else {
             finalPhrases.push({ text: phrase, pauseType: isLastInSeg ? segObj.pauseAfter : 'breath' });
           }
@@ -6223,7 +6660,7 @@
         if (idx < finalPhrases.length - 1) {
           if (item.pauseType === 'dash') {
             sep = '<span class="spoken-pause is-strong" aria-hidden="true">—</span>';
-          } else if (item.pauseType === 'sentence') {
+          } else if (item.pauseType === 'sentence' || item.pauseType === 'comma') {
             sep = '<span class="spoken-pause is-strong" aria-hidden="true">·</span>';
           } else {
             sep = '<span class="spoken-pause" aria-hidden="true">·</span>';
@@ -6550,6 +6987,7 @@
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     ${st.kind === 'core' ? `
+                      ${hasCatNext ? `<button class="btn btn-sm" type="button" data-deck-step="1" title="Go to next question without marking asked">Next →</button>` : ''}
                       <button class="btn btn-green btn-sm btn-ask-next" type="button" data-ask-and-next="${esc(st.key)}">
                         ${hasCatNext ? `✓ Mark Asked &amp; Next →` : (sData.asked ? '✓ Asked · Go to Decision ↓' : '✓ Mark Asked &amp; Go to Decision ↓')}
                       </button>
@@ -6892,365 +7330,308 @@
     function renderInterviewPlannerPage(bp) {
       const root = document.getElementById('planner-root');
       if (!root) return;
-      const targetQ = resolveTargetQuestionCount();
-      const filteredComps = COMPETENCY_SKILLS.filter(s => {
-        if (uiState.catalogPhase === 'selected' && !planState.selectedCompetencies.includes(s.id)) return false;
-        if (uiState.catalogPhase !== 'all' && uiState.catalogPhase !== 'selected' && s.phase !== uiState.catalogPhase) return false;
-        if (uiState.catalogSearch.trim()) {
-          const q = uiState.catalogSearch.trim().toLowerCase();
-          return s.label.toLowerCase().includes(q) || s.tip.toLowerCase().includes(q) || s.id.includes(q);
-        }
-        return true;
-      });
-      const contextFilledCount = (jdText.trim() ? 1 : 0)
-        + ((sessionState.candidate?.resumeRaw || '').trim() ? 1 : 0)
-        + (panelNotesText.trim() ? 1 : 0);
+      const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const hasDisc = Boolean(discoveryState && (discoveryState.jdCategories.length || discoveryState.resumeClaims.length));
+      const jdSel = hasDisc ? discoveryState.jdCategories.filter(p => p.selected) : [];
+      const jdUnsel = hasDisc ? discoveryState.jdCategories.filter(p => !p.selected) : [];
+      const claimSel = hasDisc ? discoveryState.resumeClaims.filter(p => p.selected) : [];
+      const claimUnsel = hasDisc ? discoveryState.resumeClaims.filter(p => !p.selected) : [];
       const optionalCount = (planState.rubricScale !== '4-point' ? 1 : 0)
-        + (planState.techStack.some(t => t !== 'Language-Agnostic') || planState.customStack.trim() ? 1 : 0)
         + (planState.panelistLabel.trim() ? 1 : 0)
         + (hasConfiguredPlannerPasscode() ? 1 : 0)
         + (planState.feedbackUrl.trim() ? 1 : 0);
-      const selectedRoleIds = Array.isArray(planState.roleIds) && planState.roleIds.length ? planState.roleIds : [planState.roleId];
 
       root.innerHTML = `
         <div class="planner-ribbon">
           <div>
-            <h1 style="margin:0;font-size:1.35rem;font-weight:700;letter-spacing:-0.02em">Interview Planner Builder</h1>
-            <p style="margin:3px 0 0;font-size:0.84rem;color:var(--ink-muted)">Configure role, level &amp; competencies, optionally curate with AI, then launch directly into Live Interview.</p>
+            <h1 style="margin:0;font-size:1.32rem;font-weight:700;letter-spacing:-0.02em">Dynamic Interview Builder</h1>
+            <p style="margin:3px 0 0;font-size:0.83rem;color:var(--ink-muted)">Step 1: JD + Candidate Profile + Discovery Notes → Step 2: Toggle AI-generated pills → Step 3: Paste Final JSON &amp; go Live.</p>
           </div>
           <div class="ribbon-steps">
-            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-1">1. Role &amp; Competencies</button>
-            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-2">2. Curate with AI</button>
-            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-3">3. Blueprint &amp; Share</button>
+            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-1">1. Context &amp; Discovery</button>
+            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-2">2. Dynamic Pills${hasDisc ? ` (${jdSel.length + claimSel.length})` : ''}</button>
+            <button class="ribbon-btn" type="button" data-scroll-planner="planner-step-3">3. Load Live</button>
+            <button class="btn btn-danger-outline btn-sm" id="btn-open-new-interview" type="button">New Interview</button>
             <button class="btn btn-primary btn-sm" id="btn-planner-start-top" type="button">Start Live Interview →</button>
           </div>
         </div>
 
-        <!-- STEP 1: Role, Level, Format, Optional Drawer & 42-Competency Catalog -->
+        <!-- STEP 1: JD, Candidate Profile, Difficulty, Minutes & Persistent Discovery Notes -->
         <section class="planner-step-card" id="planner-step-1">
           <div class="planner-step-head">
-            <div style="display:flex;align-items:center;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="step-kicker">1</span>
-              <h2 style="margin:0;font-size:1.05rem">Configure Role, Level, Format &amp; Competencies</h2>
+              <h2 style="margin:0;font-size:1.05rem">Context, Difficulty, Minutes &amp; Discovery Notes</h2>
             </div>
-            <div class="pill-wrap" aria-label="Starter presets">
-              ${Object.values(STARTER_BLUEPRINTS).map(p => `
-                <button class="pick-pill ${planState.presetId === p.id && !curatedBlueprint ? 'is-selected' : ''}" type="button"
-                        data-preset-id="${esc(p.id)}"
-                        data-inspect-kind="Starter Preset"
-                        data-inspect-title="${esc(p.shortLabel)}"
-                        data-inspect-desc="${esc(p.subtitle)}"
-                        data-inspect-cal="${p.questions.length} core questions · ${p.competencies.length} competencies">${esc(p.shortLabel)}</button>
-              `).join('')}
+            <span class="privacy-warn-pill">
+              <svg class="inline-svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              100% Local Only · Never in Shared Links / QR
+            </span>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:12px">
+            <div class="ctx-field-box">
+              <div class="ctx-field-bar">
+                <label for="pl-jd-text">Job Description (JD) ${uiState.uploadedJdName ? `<span class="chip chip-green" style="margin-left:4px;padding:1px 6px;font-size:0.68rem">📄 ${esc(uiState.uploadedJdName)}</span>` : '<span class="chip chip-blue" style="margin-left:4px;padding:1px 6px;font-size:0.68rem">Primary pill source</span>'}</label>
+                <div class="ctx-field-actions">
+                  <button class="btn btn-tonal btn-sm" id="btn-upload-jd" type="button" style="padding:3px 8px;font-size:0.72rem">↑ Upload</button>
+                  <button class="btn btn-sm" id="btn-clear-jd" type="button" style="padding:3px 8px;font-size:0.72rem">Clear</button>
+                </div>
+              </div>
+              <textarea class="field-textarea compact-textarea ctx-drop-zone" id="pl-jd-text" maxlength="12000" placeholder="Upload (.pdf/.docx/.txt/.md), drop, or paste Job Description...">${esc(jdText)}</textarea>
+              <div class="ctx-char-meta">
+                <span id="pl-jd-count">${jdText.length.toLocaleString()} / 12,000 chars</span>
+                <span>Drop or upload PDF / DOCX / TXT / MD</span>
+              </div>
+            </div>
+
+            <div class="ctx-field-box">
+              <div class="ctx-field-bar">
+                <label for="pl-resume-text">Candidate Resume ${uiState.uploadedResumeName ? `<span class="chip chip-green" style="margin-left:4px;padding:1px 6px;font-size:0.68rem">📄 ${esc(uiState.uploadedResumeName)}</span>` : ''}</label>
+                <div class="ctx-field-actions">
+                  <button class="btn btn-tonal btn-sm" id="btn-upload-resume" type="button" style="padding:3px 8px;font-size:0.72rem">↑ Upload Resume</button>
+                  <button class="btn btn-sm" id="btn-redact-resume-pii" type="button" style="padding:3px 8px;font-size:0.72rem" title="Remove emails, phone numbers, and profile URLs locally before copying prompt">Redact PII</button>
+                  <button class="btn btn-sm" id="btn-clear-resume" type="button" style="padding:3px 8px;font-size:0.72rem">Clear</button>
+                </div>
+              </div>
+              <textarea class="field-textarea compact-textarea ctx-drop-zone" id="pl-resume-text" maxlength="16000" placeholder="Upload (.pdf/.docx/.txt/.md), drop, or paste candidate resume...">${esc(sessionState.candidate.resumeRaw || '')}</textarea>
+              <div class="ctx-char-meta">
+                <span id="pl-resume-count">${(sessionState.candidate.resumeRaw || '').length.toLocaleString()} / 16,000 chars</span>
+                <span>100% local extraction · Zero PII in prompts</span>
+              </div>
             </div>
           </div>
 
-          <div class="planner-row">
-            <div class="planner-row-label">
-              <span>Role / Track</span>
-              <span style="text-transform:none;font-weight:500;color:var(--ink-muted)">Multi-select · ${selectedRoleIds.length} selected</span>
-            </div>
-            <div class="pill-wrap">
-              ${ROLE_TRACKS.map(r => {
-                const isSel = selectedRoleIds.includes(r.id);
-                return `
-                  <button class="pick-pill ${isSel ? 'is-selected' : ''}" type="button"
-                          data-set-role="${esc(r.id)}"
-                          aria-pressed="${isSel}"
-                          data-inspect-kind="Role Track (Multi-Select)"
-                          data-inspect-title="${esc(r.label)}"
-                          data-inspect-desc="${esc(r.tip)}">${isSel ? '✓ ' : ''}${esc(r.label)}</button>`;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="planner-row">
-            <div class="planner-row-label"><span>Seniority Level</span><span style="text-transform:none;font-weight:500;color:var(--ink-muted)">Hover any level to inspect bar calibration</span></div>
-            <div class="pill-wrap">
-              ${SENIORITY_LEVELS.map(l => `
-                <button class="pick-pill ${planState.seniorityLevel === l.id ? 'is-selected' : ''}" type="button"
-                        data-set-level="${esc(l.id)}"
-                        data-inspect-kind="Level Calibration"
-                        data-inspect-title="${esc(l.label)}"
-                        data-inspect-desc="${esc(l.tip)}"
-                        data-inspect-cal="${esc(l.cal)}">${esc(l.label)}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="planner-row">
-            <div class="planner-row-label"><span>Difficulty Level</span><span style="text-transform:none;font-weight:500;color:var(--ink-muted)">Medium default · tunes question depth &amp; constraints</span></div>
-            <div class="pill-wrap">
-              ${DIFFICULTY_LEVELS.map(d => `
-                <button class="pick-pill ${(planState.difficultyLevel || 'medium') === d.id ? 'is-selected' : ''}" type="button"
-                        data-set-difficulty="${esc(d.id)}"
-                        aria-pressed="${(planState.difficultyLevel || 'medium') === d.id}"
-                        data-inspect-kind="Difficulty Level"
-                        data-inspect-title="${esc(d.label)}"
-                        data-inspect-desc="${esc(d.tip)}"
-                        data-inspect-cal="${esc(d.cal)}">${esc(d.label)}${d.id === 'medium' ? ' (Default)' : ''}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="planner-row">
-            <div class="planner-row-label"><span>Interview Format</span></div>
-            <div class="pill-wrap">
-              ${INTERVIEW_FORMATS.map(f => `
-                <button class="pick-pill ${planState.interviewFormat === f.id ? 'is-selected' : ''}" type="button"
-                        data-set-format="${esc(f.id)}"
-                        data-inspect-kind="Interview Format"
-                        data-inspect-title="${esc(f.label)}"
-                        data-inspect-desc="${esc(f.tip)}">${esc(f.label)}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="planner-row" style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <div class="planner-row" style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px">
             <div>
-              <div class="planner-row-label"><span>Total Interview Time</span><span style="text-transform:none;font-weight:500;color:var(--ink-muted)">90m default · or custom</span></div>
+              <div class="planner-row-label"><span>Difficulty / Hardness Level</span></div>
+              <div class="pill-wrap">
+                ${DIFFICULTY_LEVELS.map(d => `
+                  <button class="pick-pill ${(planState.difficultyLevel || 'medium') === d.id ? 'is-selected' : ''}" type="button"
+                          data-set-difficulty="${esc(d.id)}"
+                          aria-pressed="${(planState.difficultyLevel || 'medium') === d.id}"
+                          data-inspect-kind="Difficulty Level"
+                          data-inspect-title="${esc(d.label)}"
+                          data-inspect-desc="${esc(d.tip)}"
+                          data-inspect-cal="${esc(d.cal)}">${esc(d.label)}${d.id === 'medium' ? ' (Default)' : ''}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="planner-row-label"><span>Interview Minutes</span></div>
               <div class="pill-wrap" style="align-items:center">
                 ${[60, 90, 120].map(m => `
                   <button class="pick-pill ${planState.durationMins === m ? 'is-selected' : ''}" type="button" data-set-duration="${m}">${m}m${m === 90 ? ' (Default)' : ''}</button>
                 `).join('')}
                 <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;color:var(--ink-muted);margin-left:4px">
                   <span>Custom:</span>
-                  <input class="field-input tabular" id="pl-custom-duration" type="number" min="15" max="180" step="5" value="${planState.durationMins}" style="width:74px;padding:4px 8px;font-size:0.8rem">
+                  <input class="field-input tabular" id="pl-custom-duration" type="number" min="15" max="180" step="5" value="${planState.durationMins}" style="width:70px;padding:4px 8px;font-size:0.8rem">
                   <span>min</span>
                 </label>
               </div>
             </div>
-            <div>
-              <div class="planner-row-label"><span>Number of Questions</span></div>
-              <div class="pill-wrap">
-                <span class="chip chip-blue"
-                      data-inspect-kind="LLM Question Bank"
-                      data-inspect-title="Decided by LLM (≥ 5 Qs per Category)"
-                      data-inspect-desc="The AI curation prompt requires at least 5 progressive questions per major tech/skill category from the Candidate Resume & JD (e.g., 5 Python, 5 SQL, 5 RAG, etc.).">✦ Decided by LLM (≥ 5 Qs / category · Resume &amp; JD tech)</span>
-              </div>
-            </div>
           </div>
 
-          <!-- Collapsible + Optional Context Drawer: Job Description (JD), Candidate Resume & Panelist Notes (100% Local Only) -->
-          <div class="optional-drawer" style="margin-bottom:10px">
-            <button class="optional-drawer-toggle" id="btn-toggle-context-drawer" type="button" aria-expanded="${uiState.contextDrawerOpen}">
-              <span>+ Optional: Job Description (JD), Candidate Resume &amp; Panelist Notes <span class="chip chip-blue ${contextFilledCount ? '' : 'hidden'}" id="pl-context-filled-chip" style="margin-left:6px">${contextFilledCount} filled</span></span>
-              <span style="font-size:0.78rem;color:var(--ink-muted)">100% Local Only · Zero PII ${uiState.contextDrawerOpen ? '▴' : '▾'}</span>
-            </button>
-            <div class="optional-drawer-body ${uiState.contextDrawerOpen ? '' : 'hidden'}">
-              <div class="planner-context-card">
-                <div class="planner-context-head">
-                  <div>
-                    <strong style="font-size:0.9rem">Interview Context Inputs (Feeds AI Curation Prompt &amp; Live Categories)</strong>
-                    <div style="font-size:0.76rem;color:var(--ink-muted)">Paste or drop <code>.txt</code>/<code>.md</code> files — AI extracts skill categories (e.g., Python, Django, Database), cross-checks Resume vs JD, and designs Speak-Then-Pause questions.</div>
-                  </div>
-                  <span class="privacy-warn-pill">
-                    <svg class="inline-svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                    100% Local Only · Never in Shared Links / QR
-                  </span>
-                </div>
-
-                <div class="form-grid-2">
-                  <div class="ctx-field-box">
-                    <div class="ctx-field-bar">
-                      <label for="pl-jd-text">Job Description (JD)</label>
-                      <div class="ctx-field-actions">
-                        <button class="btn btn-sm" id="btn-upload-jd" type="button" style="padding:3px 8px;font-size:0.72rem">↑ .txt/.md</button>
-                        <button class="btn btn-sm" id="btn-clear-jd" type="button" style="padding:3px 8px;font-size:0.72rem">Clear JD</button>
-                      </div>
-                    </div>
-                    <textarea class="field-textarea ctx-drop-zone" id="pl-jd-text" maxlength="12000" placeholder="Paste or drop Job Description responsibilities, required stack (e.g., Python, Django, PostgreSQL), and bar expectations...">${esc(jdText)}</textarea>
-                    <div class="ctx-char-meta">
-                      <span id="pl-jd-count">${jdText.length.toLocaleString()} / 12,000 chars</span>
-                      <span>Reusable per role</span>
-                    </div>
-                  </div>
-
-                  <div class="ctx-field-box">
-                    <div class="ctx-field-bar">
-                      <label for="pl-resume-text">Candidate Resume (Local Only)</label>
-                      <div class="ctx-field-actions">
-                        <button class="btn btn-sm" id="btn-upload-resume" type="button" style="padding:3px 8px;font-size:0.72rem">↑ .txt/.md</button>
-                        <button class="btn btn-tonal btn-sm" id="btn-redact-resume-pii" type="button" style="padding:3px 8px;font-size:0.72rem" title="Remove emails, phone numbers, and profile URLs locally before copying prompt">Redact PII</button>
-                        <button class="btn btn-sm" id="btn-clear-resume" type="button" style="padding:3px 8px;font-size:0.72rem">Clear Resume</button>
-                      </div>
-                    </div>
-                    <textarea class="field-textarea ctx-drop-zone" id="pl-resume-text" maxlength="16000" placeholder="Paste or drop anonymized candidate resume bullets, projects &amp; claims to verify live...">${esc(sessionState.candidate.resumeRaw || '')}</textarea>
-                    <div class="ctx-char-meta">
-                      <span id="pl-resume-count">${(sessionState.candidate.resumeRaw || '').length.toLocaleString()} / 16,000 chars</span>
-                      <span>Synced w/ Candidate Overview · Wiped on Clear Candidate</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="ctx-field-box">
-                  <div class="ctx-field-bar">
-                    <label for="pl-panel-notes">Panelist Curation Notes &amp; Must-Ask Directives (Optional)</label>
-                    <div class="ctx-field-actions">
-                      <button class="btn btn-sm" id="btn-clear-panel-notes" type="button" style="padding:3px 8px;font-size:0.72rem">Clear Notes</button>
-                    </div>
-                  </div>
-                  <textarea class="field-textarea" id="pl-panel-notes" maxlength="4000" style="min-height:74px" placeholder="e.g., Focus 40% on Django ORM &amp; DB locking, 30% Python async, 30% resume verification on their 10k TPS migration; skip frontend CSS...">${esc(panelNotesText)}</textarea>
-                  <div class="ctx-char-meta">
-                    <span id="pl-panel-notes-count">${panelNotesText.length.toLocaleString()} / 4,000 chars</span>
-                    <span>Highest-priority steering rules injected into AI Curation Prompt</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Collapsible Optional Drawer -->
-          <div class="optional-drawer">
-            <button class="optional-drawer-toggle" id="btn-toggle-planner-drawer" type="button" aria-expanded="${uiState.plannerDrawerOpen}">
-              <span>+ Optional: Tech Stack, Evaluation Scale &amp; Panel Settings ${optionalCount ? `<span class="chip chip-blue" style="margin-left:6px">${optionalCount} set</span>` : ''}</span>
-              <span style="font-size:0.78rem;color:var(--ink-muted)">${RUBRIC_SCALES[planState.rubricScale].label} · ${esc(planState.techStack.slice(0,2).join(', '))} ${uiState.plannerDrawerOpen ? '▴' : '▾'}</span>
-            </button>
-            <div class="optional-drawer-body ${uiState.plannerDrawerOpen ? '' : 'hidden'}">
-              <div>
-                <div class="planner-row-label"><span>Tech Stack / Language Constraints</span></div>
-                <div class="pill-wrap" style="margin-bottom:8px">
-                  ${TECH_STACKS.map(ts => `
-                    <button class="pick-pill ${planState.techStack.includes(ts) ? 'is-selected' : ''}" type="button" data-toggle-stack="${esc(ts)}">${esc(ts)}</button>
-                  `).join('')}
-                </div>
-                <input class="field-input" id="pl-custom-stack" type="text" placeholder="Optional custom stack (e.g., Kafka, Celery, Redis, GraphQL)..." value="${esc(planState.customStack)}">
-              </div>
-
-              <div>
-                <div class="planner-row-label"><span>Evaluation Rubric Scale</span></div>
-                <div class="pill-wrap">
-                  ${Object.values(RUBRIC_SCALES).map(sc => `
-                    <button class="pick-pill ${planState.rubricScale === sc.id ? 'is-selected' : ''}" type="button" data-set-scale="${esc(sc.id)}">${esc(sc.label)}</button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="form-grid-3">
-                <div class="field-group">
-                  <label for="pl-panelist">Default Panelist / Team Label</label>
-                  <input class="field-input" id="pl-panelist" type="text" placeholder="e.g., Core Platform Panel" value="${esc(planState.panelistLabel)}">
-                </div>
-                <div class="field-group">
-                  <label for="pl-passcode">Optional Planner Passcode</label>
-                  <input class="field-input" id="pl-passcode" type="password" placeholder="Blank = 1-click access" value="${esc(planState.plannerPasscode)}">
-                </div>
-                <div class="field-group">
-                  <label for="pl-feedback-url">ATS / Feedback Form URL</label>
-                  <input class="field-input" id="pl-feedback-url" type="text" placeholder="https://forms.gle/..." value="${esc(planState.feedbackUrl)}">
-                </div>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px">
-                <button class="btn btn-sm" id="btn-planner-reset-defaults" type="button">Reset Plan Defaults</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 42-Competency Catalog -->
-          <div style="margin-top:14px">
-            <div class="catalog-head">
+          <div class="ctx-field-box" style="margin-bottom:12px">
+            <div class="ctx-field-bar">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <strong style="font-size:0.9rem">Competency Catalog (${planState.selectedCompetencies.length} / 42 selected)</strong>
-                <button class="btn btn-tonal btn-sm" id="btn-comp-automatch" type="button">Auto-match</button>
-                <button class="btn btn-sm" id="btn-comp-clear" type="button">Clear</button>
+                <label for="pl-panel-notes">Interviewer Discovery Notes</label>
+                <span class="stability-badge">● Stays saved until cleared or New Interview</span>
               </div>
-              <input class="catalog-search" id="pl-comp-search" type="search" placeholder="Filter 42 competencies..." value="${esc(uiState.catalogSearch)}">
+              <div class="ctx-field-actions">
+                <button class="btn btn-sm" id="btn-clear-panel-notes" type="button" style="padding:3px 8px;font-size:0.72rem">Clear Notes</button>
+              </div>
             </div>
-
-            <div class="pill-wrap" style="margin-bottom:12px">
-              <button class="pick-pill ${uiState.catalogPhase === 'all' ? 'is-selected' : ''}" type="button" data-cat-phase="all">All (42)</button>
-              <button class="pick-pill ${uiState.catalogPhase === 'selected' ? 'is-selected' : ''}" type="button" data-cat-phase="selected">Selected (${planState.selectedCompetencies.length})</button>
-              ${COMPETENCY_PHASES.map(ph => `
-                <button class="pick-pill ${uiState.catalogPhase === ph.id ? 'is-selected' : ''}" type="button" data-cat-phase="${esc(ph.id)}">${esc(ph.short)}</button>
-              `).join('')}
-            </div>
-
-            <div id="planner-comp-groups">
-              ${COMPETENCY_PHASES.map(ph => {
-                const inPhase = filteredComps.filter(s => s.phase === ph.id);
-                if (!inPhase.length) return '';
-                const calKey = ['junior','mid'].includes(planState.seniorityLevel) ? 'junior' : (['staff','principal','manager'].includes(planState.seniorityLevel) ? 'staff' : 'senior');
-                return `
-                  <div class="comp-phase-group">
-                    <h4 class="comp-phase-title">${esc(ph.label)}</h4>
-                    <div class="pill-wrap">
-                      ${inPhase.map(sk => {
-                        const sel = planState.selectedCompetencies.includes(sk.id);
-                        return `
-                          <button class="comp-pill ${sel ? 'is-selected' : ''}" type="button"
-                                  data-toggle-comp="${esc(sk.id)}"
-                                  data-inspect-kind="${esc(ph.short)}"
-                                  data-inspect-title="${esc(sk.label)}"
-                                  data-inspect-desc="${esc(sk.tip)}"
-                                  data-inspect-cal="${esc(planState.seniorityLevel.toUpperCase())}: ${esc(sk.cal[calKey])}">
-                            <span>${sel ? '✓ ' : ''}${esc(sk.label)}</span>
-                            <span class="comp-pill-mins">${sk.mins}m</span>
-                          </button>`;
-                      }).join('')}
-                    </div>
-                  </div>`;
-              }).join('') || '<p style="font-size:0.84rem;color:var(--ink-muted)">No competencies match your current filter.</p>'}
+            <textarea class="field-textarea compact-textarea" id="pl-panel-notes" maxlength="4000" placeholder="e.g., Push hard on Postgres locking &amp; RAG latency; verify claimed 70% speedup; skip Kubernetes &amp; CSS...">${esc(panelNotesText)}</textarea>
+            <div class="ctx-char-meta">
+              <span id="pl-panel-notes-count">${panelNotesText.length.toLocaleString()} / 4,000 chars</span>
+              <span>Guides BOTH Stage 1 pill selection AND Stage 2 final questions</span>
             </div>
           </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-subtle)">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="btn-copy-discovery-prompt" type="button">Copy Discovery Prompt (Step 1)</button>
+              <button class="btn btn-sm" id="btn-toggle-discovery-preview" type="button">${uiState.discoveryPromptPreview ? 'Hide Preview' : 'Preview Prompt'}</button>
+            </div>
+            <span style="font-size:0.76rem;color:var(--ink-muted)">Paste this into Gemini / ChatGPT → LLM returns tailored Selected &amp; Optional pills JSON</span>
+          </div>
+          ${uiState.discoveryPromptPreview ? `<pre class="code-pre" style="margin-top:10px">${esc(buildDiscoveryPrompt())}</pre>` : ''}
         </section>
 
-        <!-- STEP 2: AI Curation (Deep Analysis / Quick -> Paste Single-Sequence JSON v2.0) -->
+        <!-- STEP 2: Paste Stage 1 Discovery JSON -> Toggle Dynamic Pills & Refine Notes -> Copy Final Prompt -->
         <section class="planner-step-card" id="planner-step-2">
           <div class="planner-step-head">
-            <div style="display:flex;align-items:center;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="step-kicker">2</span>
-              <h2 style="margin:0;font-size:1.05rem">Curate Custom Interview Plan with AI (Optional)</h2>
+              <h2 style="margin:0;font-size:1.05rem">Dynamic LLM Pills &amp; Final Interview Prompt</h2>
+              ${hasDisc ? `<span class="chip chip-green">${jdSel.length} JD topics · ${claimSel.length} claims selected</span>` : '<span class="chip">Waiting for Discovery JSON</span>'}
             </div>
-            <div class="pill-wrap">
-              <button class="pick-pill ${planState.aiMode === 'deep' ? 'is-selected' : ''}" type="button" data-set-aimode="deep">Deep Analysis Prompt</button>
-              <button class="pick-pill ${planState.aiMode === 'quick' ? 'is-selected' : ''}" type="button" data-set-aimode="quick">Quick Prompt</button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="btn-paste-discovery-json" type="button">
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
+                <span>Paste Discovery JSON</span>
+              </button>
+              <button class="btn btn-sm" id="btn-load-sample-discovery" type="button">Try Sample</button>
+              <button class="footer-link-btn" id="btn-toggle-manual-discovery" type="button" style="font-size:0.75rem">${uiState.manualDiscoveryOpen ? 'Hide box ▴' : 'Paste manually ▾'}</button>
+              ${hasDisc ? '<button class="btn btn-sm" id="btn-clear-discovery" type="button">Clear Pills</button>' : ''}
             </div>
           </div>
 
-          <div class="ai-split-grid">
-            <div class="ai-subcard">
-              <h3>A. Copy Curation Prompt (v2.1 · JD + Resume + Notes)</h3>
-              <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary)">Generates a single fenced <code>json</code> block (v2.1) for <strong>${esc(bp.interviewProfile.seniorityLevel)} ${esc(bp.interviewProfile.role)}</strong> (${planState.durationMins}m total · LLM decides optimal question count across categories + Speak-Then-Pause beats · zero PII).</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn btn-primary btn-sm" id="btn-copy-ai-prompt" type="button">Copy ${planState.aiMode === 'deep' ? 'Deep Analysis' : 'Quick'} Prompt</button>
-                <button class="btn btn-sm" id="btn-toggle-ai-preview" type="button">${uiState.masterPromptPreview ? 'Hide Preview' : 'Preview Prompt'}</button>
+          ${uiState.discoveryImportError ? `<div class="gate-error" style="margin-bottom:10px">${esc(uiState.discoveryImportError)}</div>` : ''}
+          ${uiState.discoveryImportNotice ? `<div class="chip chip-green" style="margin-bottom:10px">${esc(uiState.discoveryImportNotice)}</div>` : ''}
+
+          ${uiState.manualDiscoveryOpen ? `
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+              <textarea class="field-textarea mono" id="pl-discovery-input" style="min-height:68px;max-height:120px;font-size:0.76rem" placeholder="Paste Stage 1 Discovery JSON here and click Load Pills...">${esc(uiState.discoveryImportDraft)}</textarea>
+              <div><button class="btn btn-tonal btn-sm" id="btn-apply-discovery-json" type="button">Load Discovery Pills</button></div>
+            </div>
+          ` : ''}
+
+          ${hasDisc ? `
+            <div class="disc-summary-bar">
+              <div>
+                <strong style="font-size:0.92rem">${esc(discoveryState.inferredTitle)}</strong>
+                ${discoveryState.summary ? `<p style="margin:3px 0 0;font-size:0.8rem;color:var(--ink-secondary)">${esc(discoveryState.summary)}</p>` : ''}
               </div>
-              ${uiState.masterPromptPreview ? `<pre class="code-pre">${esc(buildAiCurationPrompt())}</pre>` : ''}
+              <span style="font-size:0.74rem;color:var(--ink-muted)">Click any pill to toggle ON/OFF · Hover for LLM reasoning</span>
             </div>
 
-            <div class="ai-subcard">
-              <h3>B. Paste AI JSON Reply (1-Click Load)</h3>
-              <p style="margin:0;font-size:0.8rem;color:var(--ink-secondary)">Copy the LLM's JSON reply, then click <strong>Paste JSON &amp; Load</strong> — all categories &amp; questions load straight into Live Interview.</p>
-              ${uiState.importError ? `<div class="gate-error">${esc(uiState.importError)}</div>` : ''}
-              ${uiState.importNotice ? `<div class="chip chip-green">${esc(uiState.importNotice)}</div>` : ''}
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                <button class="btn btn-primary btn-sm" id="btn-paste-clipboard-json" type="button">
-                  <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
-                  <span>Paste JSON &amp; Load</span>
-                </button>
-                <button class="btn btn-sm" id="btn-load-sample-json" type="button">Try Sample</button>
-                <button class="btn btn-sm" id="btn-upload-plan-json" type="button">Upload .json</button>
-                <button class="footer-link-btn" id="btn-toggle-manual-json" type="button" style="font-size:0.75rem">${uiState.manualJsonOpen ? 'Hide box ▴' : 'Paste manually ▾'}</button>
-                ${curatedBlueprint ? '<button class="btn btn-sm" id="btn-clear-curated-plan" type="button">Reset Draft</button>' : ''}
+            <!-- Zone 1: JD Skill & Topic Categories -->
+            <div class="disc-zone">
+              <div class="disc-zone-head">
+                <strong style="font-size:0.88rem">JD Skill &amp; Topic Categories <span class="chip chip-blue" style="margin-left:4px">${jdSel.length} selected · ${jdUnsel.length} optional</span></strong>
+                <span style="font-size:0.74rem;color:var(--ink-muted)">Each selected pill → Live Interview category tab (≥ 5 Qs)</span>
               </div>
-              ${uiState.manualJsonOpen ? `
-                <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
-                  <textarea class="field-textarea mono" id="pl-json-input" style="min-height:64px;max-height:110px;font-size:0.76rem" placeholder="Press Ctrl+V / Cmd+V here and click Load...">${esc(uiState.importDraft)}</textarea>
-                  <div><button class="btn btn-tonal btn-sm" id="btn-apply-plan-json" type="button">Load Pasted JSON</button></div>
+
+              <div>
+                <div class="disc-zone-sub">Selected (Included in Final Interview)</div>
+                <div class="pill-wrap">
+                  ${jdSel.length ? jdSel.map(p => `
+                    <button class="disc-pill is-selected" type="button"
+                            data-toggle-disc-zone="jdCategories" data-toggle-disc-id="${esc(p.id)}"
+                            aria-pressed="true"
+                            title="${esc(p.reason || 'Selected from JD')}"
+                            data-inspect-kind="JD Category · Selected"
+                            data-inspect-title="${esc(p.label)}"
+                            data-inspect-desc="${esc(p.reason || 'Selected from JD & Discovery Notes')}">
+                      <span class="cat-dot" data-color="${esc(p.color || 'blue')}"></span>
+                      <span>✓ ${esc(p.label)}</span>
+                    </button>
+                  `).join('') : '<span style="font-size:0.78rem;color:var(--ink-muted)">No JD categories selected — click optional pills below or add a custom pill.</span>'}
+                </div>
+              </div>
+
+              ${jdUnsel.length ? `
+                <div>
+                  <div class="disc-zone-sub">Optional / Unselected (Click to Add)</div>
+                  <div class="pill-wrap">
+                    ${jdUnsel.map(p => `
+                      <button class="disc-pill is-unselected" type="button"
+                              data-toggle-disc-zone="jdCategories" data-toggle-disc-id="${esc(p.id)}"
+                              aria-pressed="false"
+                              title="${esc(p.reason || 'Optional JD topic')}"
+                              data-inspect-kind="JD Category · Optional"
+                              data-inspect-title="${esc(p.label)}"
+                              data-inspect-desc="${esc(p.reason || 'Optional secondary JD topic')}">
+                        <span class="cat-dot" data-color="${esc(p.color || 'blue')}"></span>
+                        <span>+ ${esc(p.label)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
                 </div>
               ` : ''}
+
+              <form class="disc-add-form" id="form-add-jd-pill">
+                <input class="disc-add-input" id="input-add-jd-pill" type="text" maxlength="60" placeholder="+ Add custom JD topic pill (e.g., Kafka Streams, System Design)..." value="${esc(uiState.customJdPillDraft)}">
+                <button class="btn btn-sm" type="submit">Add Topic</button>
+              </form>
             </div>
+
+            <!-- Zone 2: Resume Claims & JD Gaps to Verify -->
+            <div class="disc-zone">
+              <div class="disc-zone-head">
+                <strong style="font-size:0.88rem">Resume Claims &amp; JD Gaps to Verify <span class="chip chip-amber" style="margin-left:4px">${claimSel.length} selected · ${claimUnsel.length} optional</span></strong>
+                <span style="font-size:0.74rem;color:var(--ink-muted)">Feeds Unverified Claims tab + ≥ 20% resume-anchored Qs</span>
+              </div>
+
+              <div>
+                <div class="disc-zone-sub">Selected Claims &amp; Gaps</div>
+                <div class="pill-wrap">
+                  ${claimSel.length ? claimSel.map(p => `
+                    <button class="disc-pill is-claim is-selected" type="button"
+                            data-toggle-disc-zone="resumeClaims" data-toggle-disc-id="${esc(p.id)}"
+                            aria-pressed="true"
+                            title="${esc(p.reason || 'Selected resume claim or JD gap')}"
+                            data-inspect-kind="Resume Claim / Gap · Selected"
+                            data-inspect-title="${esc(p.label)}"
+                            data-inspect-desc="${esc(p.reason || 'Probe claim depth and real ownership')}">
+                      <span>✓ ${esc(p.label)}</span>
+                    </button>
+                  `).join('') : '<span style="font-size:0.78rem;color:var(--ink-muted)">No specific claims selected — toggle any below or add one.</span>'}
+                </div>
+              </div>
+
+              ${claimUnsel.length ? `
+                <div>
+                  <div class="disc-zone-sub">Optional Claims / Gaps (Click to Add)</div>
+                  <div class="pill-wrap">
+                    ${claimUnsel.map(p => `
+                      <button class="disc-pill is-unselected" type="button"
+                              data-toggle-disc-zone="resumeClaims" data-toggle-disc-id="${esc(p.id)}"
+                              aria-pressed="false"
+                              title="${esc(p.reason || 'Optional claim probe')}"
+                              data-inspect-kind="Resume Claim / Gap · Optional"
+                              data-inspect-title="${esc(p.label)}"
+                              data-inspect-desc="${esc(p.reason || 'Optional verification probe')}">
+                        <span>+ ${esc(p.label)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <form class="disc-add-form" id="form-add-claim-pill">
+                <input class="disc-add-input" id="input-add-claim-pill" type="text" maxlength="90" placeholder="+ Add custom resume claim or gap to verify..." value="${esc(uiState.customClaimPillDraft)}">
+                <button class="btn btn-sm" type="submit">Add Claim</button>
+              </form>
+            </div>
+
+            <!-- Synced Discovery Notes right before copying Final Prompt -->
+            <div class="ctx-field-box" style="margin-bottom:12px">
+              <div class="ctx-field-bar">
+                <label for="pl-discovery-notes-step2">Discovery Notes (Synced · Stable)</label>
+                <span style="font-size:0.72rem;color:var(--ink-muted)">Refine steering after reviewing pills — stays saved automatically</span>
+              </div>
+              <textarea class="field-textarea compact-textarea" id="pl-discovery-notes-step2" maxlength="4000" placeholder="Add any final steering notes after inspecting the pills above...">${esc(panelNotesText)}</textarea>
+            </div>
+          ` : `
+            <div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-surface-alt);border:1px dashed var(--border-strong);font-size:0.82rem;color:var(--ink-secondary);margin-bottom:12px">
+              Copy <strong>Step 1 Discovery Prompt</strong> → run in your LLM → click <strong>Paste Discovery JSON</strong> above to unlock tailored Selected &amp; Unselected JD pills and Resume Claims (or click <strong>Try Sample</strong> to preview immediately).
+            </div>
+          `}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-subtle)">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="btn-copy-ai-prompt" type="button">Copy Final Interview Prompt (Step 2)</button>
+              <button class="btn btn-sm" id="btn-toggle-ai-preview" type="button">${uiState.masterPromptPreview ? 'Hide Preview' : 'Preview Prompt'}</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--ink-secondary);cursor:pointer" title="Unchecked = Same Chat (Compact, omits raw JD & Resume already in chat). Checked = Self-contained for a brand-new LLM chat.">
+              <input type="checkbox" id="chk-final-include-ctx" ${uiState.includeFullContextInFinalPrompt ? 'checked' : ''}>
+              <span>Include full JD &amp; Resume (for new chat)</span>
+            </label>
           </div>
+          ${uiState.masterPromptPreview ? `<pre class="code-pre" style="margin-top:10px">${esc(buildAiCurationPrompt())}</pre>` : ''}
         </section>
 
-        <!-- STEP 3: Blueprint Review, Launch & Share -->
+        <!-- STEP 3: Load Final JSON -> Launch Live Interview & Share -->
         <section class="planner-step-card" id="planner-step-3">
           <div class="planner-step-head">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <span class="step-kicker">3</span>
-              <h2 style="margin:0;font-size:1.05rem">Review Blueprint, Launch &amp; Share</h2>
-              ${bp.isAiCurated ? '<span class="chip chip-green">✦ AI-Curated Blueprint</span>' : '<span class="chip chip-blue">Live Draft Blueprint</span>'}
+              <h2 style="margin:0;font-size:1.05rem">Load Final Interview JSON &amp; Go Live</h2>
+              ${bp.isAiCurated ? '<span class="chip chip-green">✦ AI-Curated Live Bank</span>' : `<span class="chip chip-blue">Demo Bank · ${diffObj.label} · ${planState.durationMins}m</span>`}
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button class="btn btn-primary btn-sm" id="btn-planner-start-step3" type="button">Start Live Interview →</button>
@@ -7266,7 +7647,7 @@
                   <button class="dropdown-item" type="button" role="menuitem" data-export-pdf="interviewer-guide"><span>Export Interviewer Guide PDF</span></button>
                   <button class="dropdown-item" type="button" role="menuitem" data-export-pdf="candidate-prompt"><span>Export Candidate-Safe Prompts PDF</span></button>
                   <div class="tools-sep"></div>
-                  <button class="dropdown-item" id="btn-pl-download-json" type="button" role="menuitem"><span>Download Plan JSON (v2.0)</span></button>
+                  <button class="dropdown-item" id="btn-pl-download-json" type="button" role="menuitem"><span>Download Plan JSON (v2.1)</span></button>
                   <button class="dropdown-item" id="btn-pl-copy-md" type="button" role="menuitem"><span>Copy Markdown Guide</span></button>
                   <button class="dropdown-item" id="btn-pl-download-md" type="button" role="menuitem"><span>Download .md Guide</span></button>
                 </div>
@@ -7274,38 +7655,92 @@
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-            <div>
-              <strong style="font-size:0.96rem">${esc(bp.title)}</strong>
-              <div style="font-size:0.8rem;color:var(--ink-muted)">Warm-up (${bp.openingWarmup.minutes}m) + ${bp.questions.length} Core Questions + Q&amp;A (${bp.candidateQa.minutes}m) + Wrap-up (${bp.wrapUp.minutes}m) = ${bp.openingWarmup.minutes + bp.questions.reduce((s,q)=>s+q.minutes,0) + bp.candidateQa.minutes + bp.wrapUp.minutes}m</div>
+          ${uiState.importError ? `<div class="gate-error" style="margin-bottom:10px">${esc(uiState.importError)}</div>` : ''}
+          ${uiState.importNotice ? `<div class="chip chip-green" style="margin-bottom:10px">${esc(uiState.importNotice)}</div>` : ''}
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+            <button class="btn btn-primary btn-sm" id="btn-paste-clipboard-json" type="button">
+              <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
+              <span>Paste Final JSON &amp; Load</span>
+            </button>
+            <button class="btn btn-sm" id="btn-upload-plan-json" type="button">Upload .json</button>
+            <button class="btn btn-sm" id="btn-load-sample-json" type="button">Try Demo Bank</button>
+            <button class="footer-link-btn" id="btn-toggle-manual-json" type="button" style="font-size:0.75rem">${uiState.manualJsonOpen ? 'Hide box ▴' : 'Paste manually ▾'}</button>
+            ${curatedBlueprint ? '<button class="btn btn-sm" id="btn-clear-curated-plan" type="button">Reset Draft</button>' : ''}
+          </div>
+
+          ${uiState.manualJsonOpen ? `
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+              <textarea class="field-textarea mono" id="pl-json-input" style="min-height:68px;max-height:120px;font-size:0.76rem" placeholder="Press Ctrl+V / Cmd+V for the Final Interview JSON and click Load...">${esc(uiState.importDraft)}</textarea>
+              <div><button class="btn btn-tonal btn-sm" id="btn-apply-plan-json" type="button">Load Final JSON</button></div>
             </div>
-            <div class="pill-wrap">
-              <button class="pick-pill ${uiState.blueprintView === 'questions' ? 'is-selected' : ''}" type="button" data-bp-view="questions">Question Blueprint (${bp.questions.length})</button>
-              <button class="pick-pill ${uiState.blueprintView === 'rubrics' ? 'is-selected' : ''}" type="button" data-bp-view="rubrics">Interviewer Guide &amp; Rubrics</button>
+          ` : ''}
+
+          <!-- Collapsible Optional Panel Settings -->
+          <div class="optional-drawer" style="margin-bottom:10px">
+            <button class="optional-drawer-toggle" id="btn-toggle-planner-drawer" type="button" aria-expanded="${uiState.plannerDrawerOpen}">
+              <span>+ Optional Panel Settings ${optionalCount ? `<span class="chip chip-blue" style="margin-left:6px">${optionalCount} set</span>` : ''}</span>
+              <span style="font-size:0.78rem;color:var(--ink-muted)">${RUBRIC_SCALES[planState.rubricScale].label} ${uiState.plannerDrawerOpen ? '▴' : '▾'}</span>
+            </button>
+            <div class="optional-drawer-body ${uiState.plannerDrawerOpen ? '' : 'hidden'}">
+              <div>
+                <div class="planner-row-label"><span>Evaluation Rubric Scale</span></div>
+                <div class="pill-wrap">
+                  ${Object.values(RUBRIC_SCALES).map(sc => `
+                    <button class="pick-pill ${planState.rubricScale === sc.id ? 'is-selected' : ''}" type="button" data-set-scale="${esc(sc.id)}">${esc(sc.label)}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="pl-panelist">Default Panelist / Team Label</label>
+                  <input class="field-input" id="pl-panelist" type="text" placeholder="e.g., Core Platform Panel" value="${esc(planState.panelistLabel)}">
+                </div>
+                <div class="field-group">
+                  <label for="pl-passcode">Optional Planner Passcode</label>
+                  <input class="field-input" id="pl-passcode" type="password" placeholder="Blank = 1-click access" value="${esc(planState.plannerPasscode)}">
+                </div>
+                <div class="field-group">
+                  <label for="pl-feedback-url">ATS / Feedback Form URL</label>
+                  <input class="field-input" id="pl-feedback-url" type="text" placeholder="https://forms.gle/..." value="${esc(planState.feedbackUrl)}">
+                </div>
+              </div>
             </div>
           </div>
 
-          <div>
-            ${bp.questions.map((q, idx) => `
-              <div class="bp-item-card">
-                <div class="bp-item-head">
-                  <span class="bp-item-title">Q${idx + 1}. ${esc(q.title)}</span>
-                  <div style="display:flex;gap:5px;flex-wrap:wrap">
-                    <span class="chip tabular">${q.minutes}m</span>
-                    ${q.competencies.map(cid => `<span class="chip chip-blue">${esc(COMPETENCY_MAP[cid]?.label || cid)}</span>`).join('')}
-                  </div>
+          <!-- Compact Collapsible Loaded Blueprint Preview -->
+          <details class="live-collapse-drawer">
+            <summary>
+              <span>▸ Loaded Bank Preview · ${esc(bp.title)} (${bp.questions.length} Qs · ${(bp.categories || []).length} categories)</span>
+              <span style="font-size:0.72rem;color:var(--ink-muted)">Click to inspect</span>
+            </summary>
+            <div class="live-collapse-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <div class="pill-wrap">
+                  ${(bp.categories || []).map(c => `<span class="chip" style="gap:5px"><span class="cat-dot" data-color="${esc(c.color || 'blue')}"></span>${esc(c.label)}</span>`).join('')}
                 </div>
-                <p style="margin:7px 0 0;font-size:0.84rem;color:var(--ink-secondary)">${esc(q.candidatePrompt)}</p>
-                ${uiState.blueprintView === 'rubrics' ? `
-                  <div class="anchors-grid" style="margin-top:10px">
-                    <div class="anchor-col anchor-strong"><h4>Strong</h4><ul>${q.rubricAnchors.strong.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
-                    <div class="anchor-col anchor-mixed"><h4>Mixed</h4><ul>${q.rubricAnchors.mixed.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
-                    <div class="anchor-col anchor-concern"><h4>Concern</h4><ul>${q.rubricAnchors.concern.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
-                  </div>
-                ` : ''}
+                <div class="pill-wrap">
+                  <button class="pick-pill ${uiState.blueprintView === 'questions' ? 'is-selected' : ''}" type="button" data-bp-view="questions">Questions (${bp.questions.length})</button>
+                  <button class="pick-pill ${uiState.blueprintView === 'rubrics' ? 'is-selected' : ''}" type="button" data-bp-view="rubrics">Rubrics</button>
+                </div>
               </div>
-            `).join('')}
-          </div>
+              ${bp.questions.map((q, idx) => `
+                <div class="bp-item-card" style="margin:0">
+                  <div class="bp-item-head">
+                    <span class="bp-item-title">${q.categoryLabel ? `[${esc(q.categoryLabel)}] ` : ''}Q${idx + 1}. ${esc(q.title)}</span>
+                  </div>
+                  <p style="margin:5px 0 0;font-size:0.83rem;color:var(--ink-secondary)">${esc(q.candidatePrompt)}</p>
+                  ${uiState.blueprintView === 'rubrics' ? `
+                    <div class="anchors-grid" style="margin-top:8px">
+                      <div class="anchor-col anchor-strong"><h4>Strong</h4><ul>${q.rubricAnchors.strong.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+                      <div class="anchor-col anchor-mixed"><h4>Mixed</h4><ul>${q.rubricAnchors.mixed.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+                      <div class="anchor-col anchor-concern"><h4>Concern</h4><ul>${q.rubricAnchors.concern.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </details>
         </section>
       `;
     }
@@ -7918,7 +8353,19 @@
         clearCandidateSession({ alsoClearCurated: alsoCur });
         closeModalById('modal-clear-candidate');
         renderAll();
-        showToast(alsoCur ? 'Candidate data & curated blueprint cleared — Role JD & Plan preserved' : 'Candidate data cleared — JD, Panelist Notes & Plan preserved');
+        showToast(alsoCur ? 'Candidate data & curated blueprint cleared — Role JD & Discovery Notes preserved' : 'Candidate data cleared — JD & Discovery Notes preserved');
+      });
+
+      // Start New Interview Modal
+      document.getElementById('btn-confirm-new-interview')?.addEventListener('click', () => {
+        const keepJdChk = document.getElementById('chk-new-iv-keep-jd');
+        const keepJd = keepJdChk ? Boolean(keepJdChk.checked) : true;
+        startNewInterview({ keepJd });
+        closeModalById('modal-new-interview');
+        uiState.activeView = 'planner';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(keepJd ? 'New Interview ready — JD preserved, Discovery Notes & Candidate cleared' : 'New Interview ready — all context & Discovery Notes cleared');
       });
 
       // Legal & Rubric Modal Actions
@@ -8045,32 +8492,213 @@
         reader.readAsText(file);
       });
 
-      // Local-Only .txt/.md Upload & Drag-Drop Helper for JD and Candidate Resume (512 KB cap)
-      const loadContextTextFile = (file, kind) => {
-        if (!file) return;
-        if (!/\.(txt|md|markdown)$/i.test(file.name) && !(file.type || '').startsWith('text/')) {
-          showToast('Plain .txt or .md files only — copy & paste text from PDF or Word files.');
-          return;
+      // Local-Only Zero-Dependency Upload & Drag-Drop Extractor (.pdf, .docx, .txt, .md, .rtf · 5 MB cap)
+      const inflateBytes = async (bytes, format) => {
+        if (typeof DecompressionStream !== 'function') return null;
+        try {
+          const ds = new DecompressionStream(format);
+          const writer = ds.writable.getWriter();
+          const readPromise = new Response(ds.readable).arrayBuffer();
+          writer.write(bytes).catch(() => {});
+          writer.close().catch(() => {});
+          const out = await readPromise;
+          return new Uint8Array(out);
+        } catch {
+          return null;
         }
-        if (file.size > 512 * 1024) {
-          showToast(`"${file.name}" exceeds the 512 KB text limit.`);
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const text = String(reader.result || '');
-          if (kind === 'jd') {
-            jdText = text.slice(0, 12000);
-            safeStorageSet(STORAGE_KEY_JD, jdText);
-            showToast(`Loaded JD (${jdText.length.toLocaleString()} chars · Local Only)`);
-          } else {
-            sessionState.candidate.resumeRaw = text.slice(0, 16000);
-            persistSessionState({ immediate: true });
-            showToast(`Loaded Candidate Resume (${sessionState.candidate.resumeRaw.length.toLocaleString()} chars · Local Only)`);
+      };
+
+      const extractDocxTextLocal = async (arrayBuffer) => {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+        // Locate ZIP local file headers (PK\x03\x04) for word/document.xml
+        let xmlText = '';
+        for (let i = 0; i + 30 < bytes.length; i++) {
+          if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x03 && bytes[i + 3] === 0x04) {
+            const compMethod = view.getUint16(i + 8, true);
+            let compSize = view.getUint32(i + 18, true);
+            const nameLen = view.getUint16(i + 26, true);
+            const extraLen = view.getUint16(i + 28, true);
+            const nameStart = i + 30;
+            const fname = new TextDecoder('utf-8').decode(bytes.subarray(nameStart, nameStart + nameLen));
+            const dataStart = nameStart + nameLen + extraLen;
+            if (fname === 'word/document.xml') {
+              // If bit 3 (data descriptor) set and compSize === 0, scan for next PK header
+              if (compSize === 0) {
+                let end = bytes.length;
+                for (let j = dataStart; j + 4 < bytes.length; j++) {
+                  if (bytes[j] === 0x50 && bytes[j + 1] === 0x4b && (bytes[j + 2] === 0x01 || bytes[j + 2] === 0x03 || bytes[j + 2] === 0x07)) {
+                    end = j; break;
+                  }
+                }
+                compSize = Math.max(0, end - dataStart);
+              }
+              const slice = bytes.subarray(dataStart, dataStart + compSize);
+              if (compMethod === 0) {
+                xmlText = new TextDecoder('utf-8').decode(slice);
+              } else if (compMethod === 8) {
+                const inflated = await inflateBytes(slice, 'deflate-raw');
+                if (inflated) xmlText = new TextDecoder('utf-8').decode(inflated);
+              }
+              break;
+            }
+            if (compSize > 0) i = dataStart + compSize - 1;
           }
-          renderAll();
-        };
-        reader.readAsText(file);
+        }
+        if (!xmlText) return '';
+        return xmlText
+          .replace(/<w:tab\b[^>]*\/>/gi, '\t')
+          .replace(/<w:br\b[^>]*\/>/gi, '\n')
+          .replace(/<\/w:p>/gi, '\n')
+          .replace(/<\/w:tr>/gi, '\n')
+          .replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+          .replace(/\r/g, '')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      };
+
+      const decodePdfLiteral = (raw) => {
+        let out = '';
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (ch === '\\' && i + 1 < raw.length) {
+            const nxt = raw[++i];
+            if (nxt === 'n') out += '\n';
+            else if (nxt === 'r') out += '\n';
+            else if (nxt === 't') out += ' ';
+            else if (nxt === '(' || nxt === ')' || nxt === '\\') out += nxt;
+            else if (/[0-7]/.test(nxt)) {
+              let oct = nxt;
+              if (i + 1 < raw.length && /[0-7]/.test(raw[i + 1])) oct += raw[++i];
+              if (i + 1 < raw.length && /[0-7]/.test(raw[i + 1])) oct += raw[++i];
+              out += String.fromCharCode(parseInt(oct, 8));
+            }
+          } else {
+            out += ch;
+          }
+        }
+        return out;
+      };
+
+      const decodePdfHex = (hex) => {
+        const clean = hex.replace(/[^0-9a-fA-F]/g, '');
+        if (!clean) return '';
+        const padded = clean.length % 2 ? `${clean}0` : clean;
+        const arr = [];
+        for (let i = 0; i < padded.length; i += 2) arr.push(parseInt(padded.slice(i, i + 2), 16));
+        if (arr.length >= 2 && arr[0] === 0xfe && arr[1] === 0xff) {
+          let s = '';
+          for (let i = 2; i + 1 < arr.length; i += 2) s += String.fromCharCode((arr[i] << 8) | arr[i + 1]);
+          return s;
+        }
+        return arr.map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : (b === 10 || b === 13 ? '\n' : ' ')).join('');
+      };
+
+      const parsePdfContentStream = (str) => {
+        const pieces = [];
+        const btBlocks = str.match(/BT[\s\S]*?ET/g) || [];
+        for (const blk of btBlocks) {
+          const lines = [];
+          const opRegex = /\(((?:\\.|[^\\)])*)\)\s*Tj|<([0-9a-fA-F\s]+)>\s*Tj|\[((?:[^\]])*?)\]\s*TJ/g;
+          let m;
+          while ((m = opRegex.exec(blk)) !== null) {
+            if (m[1] !== undefined) lines.push(decodePdfLiteral(m[1]));
+            else if (m[2] !== undefined) lines.push(decodePdfHex(m[2]));
+            else if (m[3] !== undefined) {
+              let seg = '';
+              const inner = /\(((?:\\.|[^\\)])*)\)|<([0-9a-fA-F\s]+)>|(-?\d+(?:\.\d+)?)/g;
+              let im;
+              while ((im = inner.exec(m[3])) !== null) {
+                if (im[1] !== undefined) seg += decodePdfLiteral(im[1]);
+                else if (im[2] !== undefined) seg += decodePdfHex(im[2]);
+                else if (im[3] !== undefined && Number(im[3]) < -140) seg += ' ';
+              }
+              if (seg) lines.push(seg);
+            }
+          }
+          if (lines.length) pieces.push(lines.join(' '));
+        }
+        return pieces.join('\n');
+      };
+
+      const extractPdfTextLocal = async (arrayBuffer) => {
+        const bytes = new Uint8Array(arrayBuffer);
+        const latin = new TextDecoder('latin1').decode(bytes);
+        const chunks = [];
+        const streamRe = /stream\r?\n([\s\S]*?)endstream/g;
+        let m;
+        while ((m = streamRe.exec(latin)) !== null) {
+          const startIdx = m.index + m[0].indexOf('\n') + 1;
+          let endIdx = m.index + m[0].lastIndexOf('endstream');
+          while (endIdx > startIdx && (bytes[endIdx - 1] === 0x0a || bytes[endIdx - 1] === 0x0d)) endIdx--;
+          const headerSlice = latin.slice(Math.max(0, m.index - 260), m.index);
+          const rawBytes = bytes.subarray(startIdx, Math.max(startIdx, endIdx));
+          let decodedStr = '';
+          if (/\/FlateDecode/i.test(headerSlice)) {
+            const inf = (await inflateBytes(rawBytes, 'deflate')) || (await inflateBytes(rawBytes, 'deflate-raw'));
+            if (inf) decodedStr = new TextDecoder('latin1').decode(inf);
+          } else {
+            decodedStr = m[1];
+          }
+          if (decodedStr && decodedStr.includes('BT')) {
+            const parsed = parsePdfContentStream(decodedStr);
+            if (parsed.trim()) chunks.push(parsed.trim());
+          }
+        }
+        const combined = chunks.join('\n')
+          .replace(/[^\x09\x0a\x20-\x7e\u00a0-\u024f]/g, ' ')
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+        // Sanity check readability (reject garbled custom-CMap font dumps)
+        const alphaCount = (combined.match(/[A-Za-z]/g) || []).length;
+        return alphaCount >= 20 ? combined : '';
+      };
+
+      const loadContextTextFile = async (file, kind) => {
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+          showToast(`"${file.name}" exceeds the 5 MB local upload limit.`);
+          return;
+        }
+        const name = file.name || 'file';
+        const lower = name.toLowerCase();
+        let text = '';
+        try {
+          if (lower.endsWith('.docx') || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+            text = await extractDocxTextLocal(await file.arrayBuffer());
+            if (!text) { showToast(`Could not read text from "${name}" — copy & paste text from Word.`); return; }
+          } else if (lower.endsWith('.pdf') || file.type === 'application/pdf') {
+            text = await extractPdfTextLocal(await file.arrayBuffer());
+            if (!text) { showToast(`"${name}" uses custom font encoding or is a scanned PDF — open it, press Ctrl+A / Ctrl+C, and paste here.`); return; }
+          } else if (lower.endsWith('.rtf')) {
+            const raw = await file.text();
+            text = raw.replace(/\\par[d]?/g, '\n').replace(/\{\\[^{}]+\}/g, '').replace(/\\[a-z]+\d* ?/gi, '').replace(/[{}]/g, '').trim();
+          } else if (/\.(txt|md|markdown|csv|json|text)$/i.test(lower) || (file.type || '').startsWith('text/')) {
+            text = await file.text();
+          } else {
+            showToast('Supported uploads: .pdf, .docx, .txt, .md, .rtf');
+            return;
+          }
+        } catch {
+          showToast(`Could not parse "${name}" locally — copy & paste its text directly.`);
+          return;
+        }
+
+        if (kind === 'jd') {
+          jdText = text.slice(0, 12000);
+          uiState.uploadedJdName = name;
+          safeStorageSet(STORAGE_KEY_JD, jdText);
+          showToast(`Uploaded JD "${name}" (${jdText.length.toLocaleString()} chars · Local Only)`);
+        } else {
+          sessionState.candidate.resumeRaw = text.slice(0, 16000);
+          uiState.uploadedResumeName = name;
+          persistSessionState({ immediate: true });
+          showToast(`Uploaded Resume "${name}" (${sessionState.candidate.resumeRaw.length.toLocaleString()} chars · Local Only)`);
+        }
+        renderAll();
       };
       document.getElementById('jd-file-input')?.addEventListener('change', e => {
         loadContextTextFile(e.target.files?.[0], 'jd');
@@ -8474,7 +9102,7 @@
         // Planner Upfront JD / Resume / Panelist Notes Buttons
         if (e.target.closest('#btn-upload-jd')) { document.getElementById('jd-file-input')?.click(); return; }
         if (e.target.closest('#btn-clear-jd')) {
-          jdText = ''; safeStorageRemove(STORAGE_KEY_JD); safeStorageRemove(STORAGE_KEY_PRIVATE_CTX);
+          jdText = ''; uiState.uploadedJdName = ''; safeStorageRemove(STORAGE_KEY_JD); safeStorageRemove(STORAGE_KEY_PRIVATE_CTX);
           renderAll(); showToast('Job Description cleared'); return;
         }
         if (e.target.closest('#btn-upload-resume')) { document.getElementById('resume-file-input')?.click(); return; }
@@ -8488,12 +9116,13 @@
         }
         if (e.target.closest('#btn-clear-resume')) {
           sessionState.candidate.resumeRaw = '';
+          uiState.uploadedResumeName = '';
           persistSessionState({ immediate: true });
           renderAll(); showToast('Candidate Resume cleared (JD & Plan preserved)'); return;
         }
         if (e.target.closest('#btn-clear-panel-notes')) {
           panelNotesText = ''; safeStorageRemove(STORAGE_KEY_PANEL_NOTES);
-          renderAll(); showToast('Panelist Notes cleared'); return;
+          renderAll(); showToast('Discovery Notes cleared'); return;
         }
 
         const copyRaw = e.target.closest('[data-copy-raw]');
@@ -8721,7 +9350,128 @@
 
         const aiBtn = e.target.closest('[data-set-aimode]');
         if (aiBtn) { planState.aiMode = aiBtn.getAttribute('data-set-aimode'); persistPlanState(); renderInterviewPlannerPage(getActiveBlueprint()); return; }
-        if (e.target.closest('#btn-copy-ai-prompt')) { copyText(buildAiCurationPrompt(), e.target.closest('#btn-copy-ai-prompt'), 'AI Curation Prompt copied (v2.1)'); return; }
+
+        // 2-Stage Dynamic Interview Builder Actions
+        if (e.target.closest('#btn-open-new-interview')) {
+          const keepJdChk = document.getElementById('chk-new-iv-keep-jd');
+          if (keepJdChk) keepJdChk.checked = true;
+          openModal('modal-new-interview', e.target.closest('#btn-open-new-interview'));
+          return;
+        }
+        if (e.target.closest('#btn-copy-discovery-prompt')) {
+          copyText(buildDiscoveryPrompt(), e.target.closest('#btn-copy-discovery-prompt'), 'Stage 1 Discovery Prompt copied');
+          return;
+        }
+        if (e.target.closest('#btn-toggle-discovery-preview')) {
+          uiState.discoveryPromptPreview = !uiState.discoveryPromptPreview;
+          renderInterviewPlannerPage(getActiveBlueprint());
+          return;
+        }
+        if (e.target.closest('#btn-toggle-manual-discovery')) {
+          uiState.manualDiscoveryOpen = !uiState.manualDiscoveryOpen;
+          renderInterviewPlannerPage(getActiveBlueprint());
+          if (uiState.manualDiscoveryOpen) setTimeout(() => document.getElementById('pl-discovery-input')?.focus(), 20);
+          return;
+        }
+        const applyParsedDiscovery = (res) => {
+          discoveryState = res.data;
+          persistDiscoveryState();
+          uiState.manualDiscoveryOpen = false;
+          uiState.discoveryImportError = '';
+          const jSel = discoveryState.jdCategories.filter(p => p.selected).length;
+          const jOpt = discoveryState.jdCategories.length - jSel;
+          const cSel = discoveryState.resumeClaims.filter(p => p.selected).length;
+          uiState.discoveryImportNotice = `Loaded ${jSel} selected + ${jOpt} optional JD topics, and ${cSel} resume claims/gaps.`;
+          renderInterviewPlannerPage(getActiveBlueprint());
+          showToast('Dynamic pills loaded — toggle ON/OFF, then copy Final Prompt');
+        };
+
+        // Direct synchronous user-gesture clipboard reader (never await before readText() or browsers drop user activation!)
+        const readClipboardTextSmart = (onText, onNeedNativePaste) => {
+          if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+            let p;
+            try {
+              p = navigator.clipboard.readText();
+            } catch {
+              onNeedNativePaste('Clipboard read blocked — press Ctrl+V / Cmd+V below (auto-loads instantly).');
+              return;
+            }
+            p.then(clipText => {
+              onText(String(clipText || '').trim());
+            }).catch(() => {
+              onNeedNativePaste('Clipboard permission blocked — press Ctrl+V / Cmd+V below (auto-loads instantly, no popup).');
+            });
+          } else {
+            onNeedNativePaste('Press Ctrl+V / Cmd+V below — auto-loads instantly.');
+          }
+        };
+
+        if (e.target.closest('#btn-paste-discovery-json')) {
+          const openDiscFallback = (msg) => {
+            uiState.manualDiscoveryOpen = true;
+            uiState.discoveryImportError = '';
+            renderInterviewPlannerPage(getActiveBlueprint());
+            setTimeout(() => document.getElementById('pl-discovery-input')?.focus(), 25);
+            showToast(msg);
+          };
+          readClipboardTextSmart(txt => {
+            if (!txt) { openDiscFallback('Clipboard is empty — press Ctrl+V / Cmd+V below.'); return; }
+            uiState.discoveryImportDraft = txt;
+            const res = parseDiscoveryJson(txt);
+            if (!res.ok) {
+              uiState.manualDiscoveryOpen = true;
+              uiState.discoveryImportError = res.error;
+              uiState.discoveryImportNotice = '';
+              renderInterviewPlannerPage(getActiveBlueprint());
+              return;
+            }
+            applyParsedDiscovery(res);
+          }, openDiscFallback);
+          return;
+        }
+        if (e.target.closest('#btn-apply-discovery-json')) {
+          const ta = document.getElementById('pl-discovery-input');
+          uiState.discoveryImportDraft = ta ? ta.value : uiState.discoveryImportDraft;
+          const res = parseDiscoveryJson(uiState.discoveryImportDraft);
+          if (!res.ok) {
+            uiState.discoveryImportError = res.error;
+            uiState.discoveryImportNotice = '';
+            renderInterviewPlannerPage(getActiveBlueprint());
+            return;
+          }
+          applyParsedDiscovery(res);
+          return;
+        }
+        if (e.target.closest('#btn-load-sample-discovery')) {
+          const sampleClone = JSON.parse(JSON.stringify(SAMPLE_DISCOVERY_JSON));
+          applyParsedDiscovery({ ok: true, data: sampleClone });
+          return;
+        }
+        if (e.target.closest('#btn-clear-discovery')) {
+          discoveryState = null;
+          persistDiscoveryState();
+          uiState.discoveryImportDraft = '';
+          uiState.discoveryImportError = '';
+          uiState.discoveryImportNotice = '';
+          renderInterviewPlannerPage(getActiveBlueprint());
+          showToast('Dynamic pills cleared (Discovery Notes preserved)');
+          return;
+        }
+        const discPillBtn = e.target.closest('[data-toggle-disc-zone][data-toggle-disc-id]');
+        if (discPillBtn && discoveryState) {
+          const zone = discPillBtn.getAttribute('data-toggle-disc-zone');
+          const pid = discPillBtn.getAttribute('data-toggle-disc-id');
+          const arr = Array.isArray(discoveryState[zone]) ? discoveryState[zone] : null;
+          const item = arr ? arr.find(x => x.id === pid) : null;
+          if (item) {
+            item.selected = !item.selected;
+            persistDiscoveryState();
+            renderInterviewPlannerPage(getActiveBlueprint());
+          }
+          return;
+        }
+
+        if (e.target.closest('#btn-copy-ai-prompt')) { copyText(buildAiCurationPrompt(), e.target.closest('#btn-copy-ai-prompt'), 'Stage 2 Final Interview Prompt copied'); return; }
         if (e.target.closest('#btn-toggle-ai-preview')) { uiState.masterPromptPreview = !uiState.masterPromptPreview; renderInterviewPlannerPage(getActiveBlueprint()); return; }
         if (e.target.closest('#btn-toggle-manual-json')) {
           uiState.manualJsonOpen = !uiState.manualJsonOpen;
@@ -8739,29 +9489,22 @@
             setTimeout(() => document.getElementById('pl-json-input')?.focus(), 25);
             showToast(msg);
           };
-          if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
-            navigator.clipboard.readText().then(clipText => {
-              const txt = String(clipText || '').trim();
-              if (!txt) { openManualFallback('Clipboard is empty — paste manually below.'); return; }
-              uiState.importDraft = txt;
-              const res = parseCuratedInterviewJson(txt);
-              if (!res.ok) {
-                uiState.manualJsonOpen = true;
-                uiState.importError = res.error;
-                uiState.importNotice = '';
-                renderInterviewPlannerPage(getActiveBlueprint());
-                return;
-              }
-              uiState.manualJsonOpen = false;
-              applyImportedCuratedPlan(res);
-              renderAll();
-              focusActiveLiveQuestion();
-            }).catch(() => {
-              openManualFallback('Browser blocked direct clipboard read — press Ctrl+V / Cmd+V below.');
-            });
-          } else {
-            openManualFallback('Press Ctrl+V / Cmd+V in the compact paste box below.');
-          }
+          readClipboardTextSmart(txt => {
+            if (!txt) { openManualFallback('Clipboard is empty — press Ctrl+V / Cmd+V below.'); return; }
+            uiState.importDraft = txt;
+            const res = parseCuratedInterviewJson(txt);
+            if (!res.ok) {
+              uiState.manualJsonOpen = true;
+              uiState.importError = res.error;
+              uiState.importNotice = '';
+              renderInterviewPlannerPage(getActiveBlueprint());
+              return;
+            }
+            uiState.manualJsonOpen = false;
+            applyImportedCuratedPlan(res);
+            renderAll();
+            focusActiveLiveQuestion();
+          }, openManualFallback);
           return;
         }
         if (e.target.closest('#btn-apply-plan-json')) {
@@ -8795,8 +9538,10 @@
           uiState.importDraft = JSON.stringify(sample, null, 2);
           uiState.manualJsonOpen = false;
           applyImportedCuratedPlan({ ok: true, data: sample, suggestedClaims: [] });
-          uiState.importNotice = `Sample v2.1 JSON loaded ("${sample.title}" · ${sample.questions.length} Qs: 5 Unverified Claims, 5 Python, 5 SQL, 5 RAG, 5 Django).`;
-          renderAll(); return;
+          uiState.importNotice = `Demo Bank loaded ("${sample.title}" · ${sample.questions.length} Qs: 5 Unverified Claims, 5 Python, 5 SQL, 5 RAG, 5 Django).`;
+          renderAll();
+          focusActiveLiveQuestion();
+          return;
         }
         if (e.target.closest('#btn-upload-plan-json')) { document.getElementById('plan-json-file-input')?.click(); return; }
         if (e.target.closest('#btn-clear-curated-plan')) {
@@ -8880,14 +9625,20 @@
           syncContextFilledChip();
           return;
         }
-        if (t.id === 'pl-panel-notes') {
+        if (t.id === 'pl-panel-notes' || t.id === 'pl-discovery-notes-step2') {
           panelNotesText = t.value.slice(0, 4000);
           safeStorageSet(STORAGE_KEY_PANEL_NOTES, panelNotesText);
           const cnt = document.getElementById('pl-panel-notes-count');
           if (cnt) cnt.textContent = `${panelNotesText.length.toLocaleString()} / 4,000 chars`;
+          const otherId = t.id === 'pl-panel-notes' ? 'pl-discovery-notes-step2' : 'pl-panel-notes';
+          const otherEl = document.getElementById(otherId);
+          if (otherEl && otherEl.value !== panelNotesText) otherEl.value = panelNotesText;
           syncContextFilledChip();
           return;
         }
+        if (t.id === 'pl-discovery-input') { uiState.discoveryImportDraft = t.value; return; }
+        if (t.id === 'input-add-jd-pill') { uiState.customJdPillDraft = t.value; return; }
+        if (t.id === 'input-add-claim-pill') { uiState.customClaimPillDraft = t.value; return; }
         if (t.id === 'pl-comp-search') { uiState.catalogSearch = t.value; renderInterviewPlannerPage(getActiveBlueprint()); const s = document.getElementById('pl-comp-search'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } return; }
         if (t.id === 'pl-json-input') { uiState.importDraft = t.value; return; }
         if (t.id === 'pl-custom-stack') { planState.customStack = t.value; persistPlanState(); return; }
@@ -8912,6 +9663,9 @@
           sData.checkedProbes = Array.from(set);
           persistSessionState({ immediate: true });
           renderAll();
+        } else if (t.id === 'chk-final-include-ctx') {
+          uiState.includeFullContextInFinalPrompt = Boolean(t.checked);
+          if (uiState.masterPromptPreview) renderInterviewPlannerPage(getActiveBlueprint());
         } else if (t.id === 'pl-custom-duration') {
           const v = Math.max(15, Math.min(180, Math.round(Number(t.value) || 90)));
           planState.durationMins = v;
@@ -8921,6 +9675,140 @@
           const clean = normalizeSafeExternalUrl(t.value);
           if (clean) { planState.feedbackUrl = clean; t.value = clean; persistPlanState(); }
           else showToast('Enter a valid http(s) ATS or feedback URL.');
+        }
+      });
+
+      // Delegated Form Submits for Inline "+ Add custom pill" inputs in Stage 2
+      document.addEventListener('submit', e => {
+        const form = e.target;
+        if (!form || !discoveryState) return;
+        if (form.id === 'form-add-jd-pill') {
+          e.preventDefault();
+          const inp = document.getElementById('input-add-jd-pill');
+          const label = String(inp?.value || uiState.customJdPillDraft || '').trim().slice(0, 60);
+          if (!label) return;
+          let id = slugifyCategoryId(label);
+          const existing = new Set(discoveryState.jdCategories.map(p => p.id));
+          if (existing.has(id)) id = `${id}-${Date.now().toString(36).slice(-3)}`;
+          discoveryState.jdCategories.push({
+            id,
+            label,
+            selected: true,
+            color: CATEGORY_COLORS[discoveryState.jdCategories.length % CATEGORY_COLORS.length],
+            reason: 'Added manually by interviewer',
+            custom: true
+          });
+          uiState.customJdPillDraft = '';
+          persistDiscoveryState();
+          renderInterviewPlannerPage(getActiveBlueprint());
+          setTimeout(() => document.getElementById('input-add-jd-pill')?.focus(), 15);
+          showToast(`Added JD topic "${label}"`);
+          return;
+        }
+        if (form.id === 'form-add-claim-pill') {
+          e.preventDefault();
+          const inp = document.getElementById('input-add-claim-pill');
+          const label = String(inp?.value || uiState.customClaimPillDraft || '').trim().slice(0, 90);
+          if (!label) return;
+          let id = slugifyCategoryId(`claim-${label}`);
+          const existing = new Set(discoveryState.resumeClaims.map(p => p.id));
+          if (existing.has(id)) id = `${id}-${Date.now().toString(36).slice(-3)}`;
+          discoveryState.resumeClaims.push({
+            id,
+            label,
+            selected: true,
+            reason: 'Added manually by interviewer',
+            custom: true
+          });
+          uiState.customClaimPillDraft = '';
+          persistDiscoveryState();
+          renderInterviewPlannerPage(getActiveBlueprint());
+          setTimeout(() => document.getElementById('input-add-claim-pill')?.focus(), 15);
+          showToast(`Added claim probe "${label}"`);
+          return;
+        }
+      });
+
+      // Zero-Permission Native Paste Auto-Loader (Ctrl+V / Cmd+V anywhere on Planner or inside paste boxes — NEVER triggers browser clipboard permission popup!)
+      document.addEventListener('paste', e => {
+        if (authGateState.gated || uiState.activeView !== 'planner') return;
+        const target = e.target;
+        const tid = target?.id || '';
+        const isDiscoveryBox = tid === 'pl-discovery-input';
+        const isFinalJsonBox = tid === 'pl-json-input';
+        const isEditableOther = !isDiscoveryBox && !isFinalJsonBox && (
+          target?.tagName === 'TEXTAREA' || target?.tagName === 'INPUT' || target?.isContentEditable
+        );
+        if (isEditableOther) return;
+
+        const txt = String(e.clipboardData?.getData('text/plain') || e.clipboardData?.getData('text') || '').trim();
+        if (!txt) return;
+
+        if (isDiscoveryBox) {
+          e.preventDefault();
+          uiState.discoveryImportDraft = txt;
+          const res = parseDiscoveryJson(txt);
+          if (!res.ok) {
+            uiState.discoveryImportError = res.error;
+            uiState.discoveryImportNotice = '';
+            renderInterviewPlannerPage(getActiveBlueprint());
+            return;
+          }
+          discoveryState = res.data;
+          persistDiscoveryState();
+          uiState.manualDiscoveryOpen = false;
+          uiState.discoveryImportError = '';
+          const jSel = discoveryState.jdCategories.filter(p => p.selected).length;
+          const jOpt = discoveryState.jdCategories.length - jSel;
+          const cSel = discoveryState.resumeClaims.filter(p => p.selected).length;
+          uiState.discoveryImportNotice = `Loaded ${jSel} selected + ${jOpt} optional JD topics, and ${cSel} resume claims/gaps.`;
+          renderInterviewPlannerPage(getActiveBlueprint());
+          showToast('Dynamic pills loaded instantly via Ctrl+V!');
+          return;
+        }
+
+        if (isFinalJsonBox) {
+          e.preventDefault();
+          uiState.importDraft = txt;
+          const res = parseCuratedInterviewJson(txt);
+          if (!res.ok) {
+            uiState.importError = res.error;
+            uiState.importNotice = '';
+            renderInterviewPlannerPage(getActiveBlueprint());
+            return;
+          }
+          uiState.manualJsonOpen = false;
+          applyImportedCuratedPlan(res);
+          renderAll();
+          focusActiveLiveQuestion();
+          return;
+        }
+
+        // Global Planner Ctrl+V auto-detects Discovery JSON vs Final Interview JSON!
+        if (!txt.includes('{')) return;
+        const discRes = parseDiscoveryJson(txt);
+        if (discRes.ok) {
+          e.preventDefault();
+          discoveryState = discRes.data;
+          persistDiscoveryState();
+          uiState.manualDiscoveryOpen = false;
+          uiState.discoveryImportError = '';
+          const jSel = discoveryState.jdCategories.filter(p => p.selected).length;
+          const jOpt = discoveryState.jdCategories.length - jSel;
+          const cSel = discoveryState.resumeClaims.filter(p => p.selected).length;
+          uiState.discoveryImportNotice = `Loaded ${jSel} selected + ${jOpt} optional JD topics, and ${cSel} resume claims/gaps.`;
+          renderInterviewPlannerPage(getActiveBlueprint());
+          showToast('Auto-loaded Stage 1 Discovery Pills via Ctrl+V!');
+          return;
+        }
+        const finalRes = parseCuratedInterviewJson(txt);
+        if (finalRes.ok) {
+          e.preventDefault();
+          uiState.manualJsonOpen = false;
+          applyImportedCuratedPlan(finalRes);
+          renderAll();
+          focusActiveLiveQuestion();
+          return;
         }
       });
 
