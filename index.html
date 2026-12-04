@@ -1257,10 +1257,34 @@
       stroke-linejoin: round;
     }
 
+    .btn .inline-svg-icon,
+    .nav-mode-btn .inline-svg-icon,
+    .os-picker-btn .inline-svg-icon,
+    .dropdown-item .inline-svg-icon,
+    .os-picker-opt .inline-svg-icon {
+      vertical-align: 0;
+    }
+
+    .btn-icon .inline-svg-icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .nav-icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .chip.session-valid-chip {
       background: var(--g-green-soft);
       color: var(--g-green-text);
       border-color: color-mix(in srgb, var(--g-green) 35%, transparent);
+    }
+
+    .chip.print-only-track-chip {
+      display: none;
     }
 
     a {
@@ -5509,20 +5533,25 @@
       white-space: nowrap;
     }
 
-    /* Clean Print Stylesheets (Client Workshop Document vs Host Runbook) */
+    /* Exact Webpage-Format Print / PDF Stylesheet */
     @media print {
       @page {
-        margin: 14mm 14mm 16mm;
+        margin: 10mm 10mm 12mm;
       }
-      .google-accent-bar,
-      .site-header,
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .site-header .nav-mode-switch,
+      .site-header .header-actions,
       #navbar-pill-inspector,
       #host-switch-pop,
-      #hero-section,
+      #print-doc-cover,
       .sticky-progress-bar,
       .nav-shell,
       .mode-bar,
       .hero-footer-bar,
+      .hero-setup-drawer,
       .modal-backdrop,
       .toast,
       .talk-toggle,
@@ -5561,6 +5590,8 @@
       .welcome-loop-banner {
         display: none !important;
       }
+      body.is-auth-gated .google-accent-bar,
+      body.is-auth-gated .site-header,
       body.is-auth-gated #page-candidate,
       body.is-auth-gated #page-custom,
       body.is-auth-gated #page-cheatbook,
@@ -5568,54 +5599,41 @@
       body.is-auth-gated .site-footer {
         display: none !important;
       }
+      .google-accent-bar {
+        display: grid !important;
+        position: static !important;
+      }
+      .site-header {
+        display: block !important;
+        position: static !important;
+        background: var(--bg-surface) !important;
+        border-bottom: 1px solid var(--border-subtle) !important;
+        box-shadow: none !important;
+      }
+      .site-header .header-inner {
+        padding: 10px 14px !important;
+      }
+      #hero-section {
+        display: flex !important;
+      }
+      .print-only-track-chip {
+        display: inline-flex !important;
+      }
       .print-legal-note {
         display: block !important;
-        margin-top: 10px;
+        margin-top: 8px;
         padding-top: 7px;
-        border-top: 1px solid #dadce0;
-        font-size: 8pt;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 7.8pt;
         line-height: 1.4;
-        color: #5f6368;
+        color: var(--ink-muted);
       }
       .site-footer {
-        border-top: 1px solid #dadce0 !important;
+        border-top: 1px solid var(--border-subtle) !important;
         margin-top: 14px !important;
-        padding: 8px 0 0 !important;
+        padding: 10px 0 0 !important;
         font-size: 8pt !important;
-        color: #5f6368 !important;
-      }
-      .print-doc-cover {
-        display: block !important;
-        padding: 0 0 14px;
-        margin-bottom: 14px;
-        border-bottom: 2px solid #1a73e8;
-      }
-      .print-doc-cover-kicker {
-        font-size: 9pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #14499b;
-        margin-bottom: 4px;
-      }
-      .print-doc-cover h1 {
-        margin: 0 0 6px;
-        font-size: 18pt;
-        font-weight: 700;
-        color: #1f1f1f;
-      }
-      .print-doc-cover-sub {
-        margin: 0 0 8px;
-        font-size: 10.5pt;
-        color: #3c4043;
-        line-height: 1.45;
-      }
-      .print-doc-cover-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        font-size: 9pt;
-        color: #52575c;
+        color: var(--ink-muted) !important;
       }
       .step-card.is-folded .step-body {
         display: block !important;
@@ -5638,40 +5656,34 @@
       body.focus-mode .blueprint-sub,
       body.focus-mode .takeaway-tile p {
         opacity: 1 !important;
-        background-color: transparent !important;
       }
       .finale-input {
         border: none !important;
-        border-bottom: 1.5px dashed #5f6368 !important;
+        border-bottom: 1.5px dashed var(--ink-muted) !important;
         border-radius: 0 !important;
         background: transparent !important;
       }
       .checkpoint-tab-panel {
         display: flex !important;
       }
-      body {
-        background: #ffffff !important;
-        color: #202124 !important;
-        font-size: 11pt;
+      html, body {
+        background: var(--bg-page) !important;
+        color: var(--ink-primary) !important;
       }
       .container {
         max-width: 100%;
-        padding: 0;
+        padding: 14px 10px 20px;
       }
       .step-card, .action-item {
-        box-shadow: none !important;
         break-inside: auto;
-        border: 1px solid #dadce0 !important;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
       }
       .step-head, .action-head, .action-label-kicker {
         break-after: avoid;
       }
-      .hero-card, .l10-divider, .step-goal-box {
-        box-shadow: none !important;
+      .hero-card, .hero-strip, .l10-divider, .step-goal-box {
         break-inside: avoid;
-        border: 1px solid #dadce0 !important;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
       }
       /* Client Doc PDF: hide ALL internal host talk tracks, speaker bubbles & host suffixes */
       body.print-student .talk-panel,
@@ -8266,100 +8278,8 @@
       }
     }
 
-    /* Final Print Routing Overrides (placed after all screen page-routing rules) */
+    /* Final Print Routing Overrides (preserves exact webpage visual format & active Light/Dark theme) */
     @media print {
-      /* Force crisp Daylight high-contrast print tokens even when printing from Dark Mode */
-      :root,
-      html,
-      html[data-theme="dark"],
-      html[data-theme="light"] {
-        color-scheme: light !important;
-        --g-blue: #1a73e8;
-        --g-blue-hover: #1557b0;
-        --g-blue-soft: #e8f0fe;
-        --g-blue-text: #14499b;
-        --g-red: #d93025;
-        --g-red-soft: #fce8e6;
-        --g-red-text: #a50e0e;
-        --g-yellow: #f9ab00;
-        --g-amber: #b06000;
-        --g-amber-soft: #fef7e0;
-        --g-amber-text: #7a4100;
-        --g-green: #137333;
-        --g-green-soft: #e6f4ea;
-        --g-green-text: #0d652d;
-
-        --act-click: #1a73e8;
-        --act-click-soft: #e8f0fe;
-        --act-click-text: #14499b;
-        --act-run: #137333;
-        --act-run-soft: #e6f4ea;
-        --act-run-text: #0d652d;
-        --act-prompt: #3949ab;
-        --act-prompt-soft: #e8eaf6;
-        --act-prompt-text: #222e80;
-        --act-ssh: #b06000;
-        --act-ssh-soft: #fef7e0;
-        --act-ssh-text: #7a4100;
-        --act-verify: #007b83;
-        --act-verify-soft: #e4f7fb;
-        --act-verify-text: #00545c;
-
-        --os-linux: #137333;
-        --os-linux-soft: #e6f4ea;
-        --os-linux-border: #81c995;
-        --os-linux-text: #0d652d;
-        --os-mac: #1a73e8;
-        --os-mac-soft: #e8f0fe;
-        --os-mac-border: #8ab4f8;
-        --os-mac-text: #14499b;
-        --os-win: #b06000;
-        --os-win-soft: #fef7e0;
-        --os-win-border: #f0c36d;
-        --os-win-text: #7a4100;
-
-        --bg-page: #ffffff;
-        --bg-surface: #ffffff;
-        --bg-surface-alt: #f7f9fc;
-        --bg-surface-2: #edf2f8;
-        --bg-card: #ffffff;
-        --bg-card-head: #f2f5fa;
-        --bg-card-head-alt: #e9eff7;
-        --bg-cell-light: #ffffff;
-        --bg-cell-dark: #eef2f7;
-        --bg-cell-border: #d4dce6;
-        --bg-tonal: #e8edf3;
-        --bg-code: #f4f6fa;
-        --bg-talk: #fef9e7;
-        --border-talk: #e8c978;
-
-        --ink-primary: #1f1f1f;
-        --ink-secondary: #3c4043;
-        --ink-muted: #52575c;
-        --ink-code: #111827;
-        --ink-on-accent: #ffffff;
-        --border-subtle: #dadce0;
-        --border-strong: #bdc1c6;
-        --shadow-sm: none;
-        --shadow-md: none;
-        --shadow-lg: none;
-      }
-
-      [data-theme="dark"] .wd-dot-p1 { background: #1a73e8 !important; }
-      [data-theme="dark"] .wd-dot-p2 { background: #7b1fa2 !important; }
-      [data-theme="dark"] .wd-dot-p3 { background: #c5221f !important; }
-      [data-theme="dark"] .wd-dot-p4 { background: #137333 !important; }
-      [data-theme="dark"] .wd-dot-p5 { background: #b06000 !important; }
-      [data-theme="dark"] .wd-dot-p6 { background: #007b83 !important; }
-      [data-theme="dark"] .wd-dot-p7 { background: #e37400 !important; }
-      html[data-theme="dark"] .step-card { box-shadow: none !important; }
-
-      body.print-custom #wd-proposal-pane,
-      body.is-custom-page:not(.print-student):not(.print-facilitator):not(.print-cheatbook) #wd-proposal-pane {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
       body.print-student #page-candidate,
       body.print-facilitator #page-candidate,
       body.is-cheatbook-page.print-student #page-candidate,
@@ -8381,7 +8301,7 @@
       body.print-custom #page-custom,
       body.is-custom-page:not(.print-student):not(.print-facilitator):not(.print-cheatbook) #page-custom {
         display: block !important;
-        padding: 0 !important;
+        padding: 14px 10px 20px !important;
         max-width: 100% !important;
       }
       body.print-custom #page-candidate,
@@ -8411,13 +8331,12 @@
       body.print-custom .wd-proposal-card,
       body.is-custom-page:not(.print-student):not(.print-facilitator):not(.print-cheatbook) .wd-proposal-card {
         break-inside: avoid;
-        box-shadow: none !important;
         margin-bottom: 14px;
       }
       body.print-cheatbook #page-cheatbook,
       body.is-cheatbook-page:not(.print-student):not(.print-facilitator) #page-cheatbook {
         display: block !important;
-        padding: 0 !important;
+        padding: 14px 10px 20px !important;
       }
       body.print-cheatbook #page-candidate,
       body.print-cheatbook #page-custom,
@@ -8434,13 +8353,11 @@
       body.print-cheatbook .cb-grid,
       body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        gap: 12px !important;
       }
       body.print-cheatbook .cb-card,
       body.is-cheatbook-page:not(.print-student):not(.print-facilitator) .cb-card {
         break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #dadce0 !important;
       }
     }
   </style>
@@ -8509,18 +8426,18 @@
 
       <nav class="nav-mode-switch" aria-label="Main views">
         <button class="nav-mode-btn is-active" id="btn-nav-steps" type="button" data-btn-name="Nav · Workshop">
-          <span class="material-symbols-outlined" aria-hidden="true">checklist</span>
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4M9 17h6"/></svg>
           <span>Workshop</span>
         </button>
         <button class="nav-mode-btn" id="btn-open-ref" type="button" data-btn-name="Nav · Cheat Book"
                 data-tip="Search commands, quick tutorials, and copyable prompts.">
-          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>
           <span>Cheat Book</span>
         </button>
         <button class="nav-mode-btn" id="btn-nav-host" type="button" aria-expanded="false" aria-controls="host-switch-pop"
                 data-btn-name="Nav · Host & Designer"
                 data-tip="Customize workshop context, skills, AI prompts, and share links.">
-          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2.2" fill="currentColor"/></svg>
           <span>Host</span>
         </button>
       </nav>
@@ -8528,6 +8445,7 @@
       <div class="header-actions">
         <button class="btn" id="btn-open-brd" type="button" data-btn-name="Header · BRD.md"
                 data-tip="View, copy, or download BRD.md.">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg>
           <span>BRD.md</span>
         </button>
 
@@ -8536,51 +8454,62 @@
           <button class="os-picker-btn os-pick-windows" id="btn-os-picker" type="button" aria-expanded="false" aria-controls="os-picker-menu"
                   data-btn-name="Header · OS Selector"
                   data-tip="Switch OS (Windows, macOS, Linux).">
-            <span class="material-symbols-outlined" id="os-picker-icon" aria-hidden="true">desktop_windows</span>
+            <span class="nav-icon-slot" id="os-picker-icon" aria-hidden="true"><svg class="inline-svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
             <span id="os-picker-label">Windows</span>
-            <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">expand_more</span>
+            <svg class="inline-svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="dropdown-pop os-picker-menu" id="os-picker-menu" role="menu" aria-label="Choose OS">
             <button class="os-picker-opt active" type="button" role="menuitem" data-pick-os="windows" data-btn-name="OS Menu · Windows">
               <span class="os-picker-opt-left">
-                <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
                 <span>Windows</span>
               </span>
-              <span class="material-symbols-outlined os-pick-check" style="font-size:16px" aria-hidden="true">check</span>
+              <svg class="inline-svg-icon os-pick-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
             </button>
             <button class="os-picker-opt" type="button" role="menuitem" data-pick-os="mac" data-btn-name="OS Menu · macOS">
               <span class="os-picker-opt-left">
-                <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
                 <span>macOS</span>
               </span>
-              <span class="material-symbols-outlined os-pick-check hidden" style="font-size:16px" aria-hidden="true">check</span>
+              <svg class="inline-svg-icon os-pick-check hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
             </button>
             <button class="os-picker-opt" type="button" role="menuitem" data-pick-os="linux" data-btn-name="OS Menu · Linux">
               <span class="os-picker-opt-left">
-                <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
                 <span>Linux</span>
               </span>
-              <span class="material-symbols-outlined os-pick-check hidden" style="font-size:16px" aria-hidden="true">check</span>
+              <svg class="inline-svg-icon os-pick-check hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
             </button>
           </div>
         </div>
 
         <button class="btn admin-only host-only" id="btn-presenter" type="button" aria-pressed="false" data-btn-name="Header · Talk Track"
                 data-tip="Expand or collapse all Talk Track notes.">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H6l-3 2 1.2-4.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg>
           <span>Talk Track</span>
         </button>
         <button class="btn host-tip-only" id="btn-teleprompter-dock" type="button" aria-pressed="false" data-btn-name="Header · Prompter"
                 data-tip="Open floating Talk Track Prompter.">
-          <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">mic</span>
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>
           <span>Prompter</span>
         </button>
 
-        <!-- Compact Tools Menu (Text size, Templates, Laser, Export PDF) -->
+        <button class="btn btn-icon" id="btn-header-qr" type="button" aria-label="Share link or QR code" data-btn-name="Header · Share QR"
+                data-tip="Share same-day link or project QR code.">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+        </button>
+
+        <button class="btn btn-icon" id="btn-header-pdf" type="button" aria-label="Export PDF" data-btn-name="Header · Export PDF"
+                data-tip="Export PDF in the exact webpage format.">
+          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+        </button>
+
+        <!-- Compact Tools Menu (Text size, Templates, Laser, Export PDF, Sign Out) -->
         <div class="menu-wrap" id="tools-menu-wrap">
           <button class="btn btn-icon" id="btn-tools-menu" type="button" aria-label="Display and export tools" aria-expanded="false" aria-controls="tools-dropdown"
                   data-btn-name="Header · Tools"
                   data-tip="Text size, Templates, Laser pointer, and PDF Export.">
-            <span class="material-symbols-outlined">more_vert</span>
+            <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor" stroke="none"/></svg>
           </button>
           <div class="dropdown-pop tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools">
             <div class="tools-row">
@@ -8594,7 +8523,7 @@
             <div class="tools-sep"></div>
             <button class="dropdown-item" id="btn-open-kit" type="button" role="menuitem" data-btn-name="Tools · Templates">
               <span class="dropdown-item-left">
-                <span class="material-symbols-outlined" aria-hidden="true">folder_code</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>
                 <span>Templates (.agents/)</span>
               </span>
             </button>
@@ -8608,13 +8537,13 @@
             <div class="tools-sep"></div>
             <button class="dropdown-item" id="btn-print-student" type="button" role="menuitem" data-btn-name="Tools · Export Workshop PDF">
               <span class="dropdown-item-left">
-                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
                 <span>Export Workshop PDF</span>
               </span>
             </button>
             <button class="dropdown-item admin-only host-only" id="btn-print-facilitator" type="button" role="menuitem" data-btn-name="Tools · Export Host Runbook PDF">
               <span class="dropdown-item-left">
-                <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
                 <span>Export Host Runbook PDF</span>
               </span>
             </button>
@@ -8630,7 +8559,7 @@
 
         <button class="btn btn-icon" id="btn-theme" type="button" aria-label="Toggle theme" data-btn-name="Header · Theme"
                 data-tip="Switch Light / Dark theme.">
-          <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+          <span class="nav-icon-slot" id="theme-icon" aria-hidden="true"><svg class="inline-svg-icon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg></span>
         </button>
       </div>
     </div>
@@ -9157,16 +9086,10 @@
             </div>
           </div>
 
-          <!-- AI-Curated JSON Offline HTML Guidance -->
+          <!-- AI-Curated JSON PDF Export Guidance -->
           <div class="qr-curated-notice hidden" id="qr-curated-notice">
-            <span><strong>AI-Curated Workshop active:</strong> Shared QR/URLs open your Live Draft from selected skills. For the exact AI-Curated JSON, share Offline HTML:</span>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <label class="qr-check-inline" style="font-size:0.74rem">
-                <input type="checkbox" id="qr-offline-no-expiry">
-                <span>No expiry for offline file</span>
-              </label>
-              <button class="btn btn-sm btn-primary" id="btn-qr-download-offline" type="button">Download Offline HTML</button>
-            </div>
+            <span><strong>AI-Curated Workshop active:</strong> Shared QR/URLs open your Live Draft from selected skills. To share the exact AI-Curated workshop in the same format as the webpage, export it as PDF:</span>
+            <button class="btn btn-sm btn-primary" id="btn-qr-export-pdf" type="button">Export PDF</button>
           </div>
         </div>
 
@@ -15346,9 +15269,16 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
 
     function checkIconsLoadedOffline() {
       try {
-        if (!document.fonts || !document.fonts.check) return;
-        const loaded = document.fonts.check('20px "Material Symbols Outlined"');
-        document.documentElement.classList.toggle('icons-offline', !loaded);
+        if (authGateState && authGateState.gated) return;
+        const probe = document.createElement('span');
+        probe.className = 'material-symbols-outlined';
+        probe.textContent = 'checklist';
+        probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;font-size:24px;visibility:hidden;pointer-events:none;white-space:nowrap;display:inline-block !important;';
+        document.body.appendChild(probe);
+        const w = probe.getBoundingClientRect().width;
+        probe.remove();
+        // Loaded Material Symbols ligature collapses 'checklist' to ~24px; fallback text renders >60px
+        document.documentElement.classList.toggle('icons-offline', w > 48);
       } catch { /* ignore */ }
     }
 
@@ -15677,14 +15607,19 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       }
       if (focusLbl) focusLbl.textContent = focusOn ? 'Focus' : 'Focus: Off';
 
-      // Sync compact single-pill OS selector in header (shows ONLY active OS when closed)
+      // Sync compact single-pill OS selector in header (crisp zero-dependency inline SVGs)
+      const OS_NAV_SVGS = {
+        windows: '<svg class="inline-svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+        mac: '<svg class="inline-svg-icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>',
+        linux: '<svg class="inline-svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>'
+      };
       const osPickerBtn = document.getElementById('btn-os-picker');
       const osPickerIcon = document.getElementById('os-picker-icon');
       const osPickerLabel = document.getElementById('os-picker-label');
       if (osPickerBtn && osPickerIcon && osPickerLabel) {
         osPickerBtn.classList.remove('os-pick-windows', 'os-pick-mac', 'os-pick-linux');
         osPickerBtn.classList.add(`os-pick-${c.os.id}`);
-        osPickerIcon.textContent = c.os.icon;
+        osPickerIcon.innerHTML = OS_NAV_SVGS[c.os.id] || OS_NAV_SVGS.windows;
         osPickerLabel.textContent = c.os.label;
         osPickerBtn.setAttribute('data-tip', `OS: ${c.os.label} (${c.os.shell}). Click to switch.`);
       }
@@ -15705,7 +15640,11 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       if (laserBadge) laserBadge.textContent = laserOn ? 'On' : 'Off';
 
       const themeIcon = document.getElementById('theme-icon');
-      if (themeIcon) themeIcon.textContent = state.theme === 'dark' ? 'light_mode' : 'dark_mode';
+      if (themeIcon) {
+        themeIcon.innerHTML = state.theme === 'dark'
+          ? '<svg class="inline-svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+          : '<svg class="inline-svg-icon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>';
+      }
 
       const presBtn = document.getElementById('btn-presenter');
       if (presBtn) {
@@ -16104,7 +16043,8 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
 
       const trackControlsHtml = state.trackLocked
         ? `<span class="chip chip-blue">${esc(lockedBadgeLabel)}</span>`
-        : `<div class="track-pill-bar" role="tablist" aria-label="Choose workshop track">
+        : `<span class="chip chip-blue print-only-track-chip">${esc(lockedBadgeLabel)}</span>
+           <div class="track-pill-bar" role="tablist" aria-label="Choose workshop track">
             ${FIXED_TRACKS.map(t => {
               const isAct = state.workshopSource === 'standard' && state.activeTab === t.id;
               return `
@@ -16144,7 +16084,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
             <span>Share / QR</span>
           </button>
           <button class="btn btn-tonal btn-sm" id="btn-workshop-export-pdf" type="button" data-btn-name="Workshop · Export PDF">
-            <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">picture_as_pdf</span>
+            <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
             <span>Export PDF</span>
           </button>
           ${!state.attendeeLocked ? `
@@ -16180,6 +16120,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
           </div>
         </div>
         ${prereqHtml ? `<div class="hero-setup-drawer ${setupDrawerOpen ? 'open' : ''}" id="hero-setup-drawer">${prereqHtml}</div>` : ''}
+        <div class="print-legal-note">Unofficial educational workshop guide · Not an official Google or Google Cloud product, documentation, endorsement, or SLA · Provided AS IS for educational use only; verify all AI-generated code and configurations before production use.</div>
       `;
     }
 
@@ -18009,7 +17950,7 @@ document.getElementById('q').addEventListener('input',async e=>{
                   <div class="cb-prompt-bar">
                     <span>Prompt</span>
                     <div class="cb-card-actions">
-                      ${starter ? `<button class="btn btn-sm" type="button" data-cb-starter="${esc(card.starterKey)}">Starter .html</button>` : ''}
+                      ${starter ? `<button class="btn btn-sm" type="button" data-cb-starter="${esc(card.starterKey)}">Copy Starter Code</button>` : ''}
                       <button class="btn btn-sm copy-btn prompt-copy-primary" type="button" data-copy-target="${esc(preId)}" data-copy-prompt="1">
                         <span class="material-symbols-outlined" style="font-size:14px" aria-hidden="true">content_copy</span>
                         <span>Copy Prompt</span>
@@ -21393,10 +21334,6 @@ document.getElementById('q').addEventListener('input',async e=>{
                     <button class="dropdown-item" id="btn-copy-admin-link" type="button" role="menuitem" data-btn-name="Share · Copy Host Link">
                       <span>Copy Host Link</span>
                     </button>
-                    <button class="dropdown-item" id="btn-download-html" type="button" role="menuitem" data-btn-name="Share · Download Offline HTML">
-                      <span>Download Offline HTML</span>
-                      ${isCurated ? '<span class="wd-menu-rec-tag">Recommended</span>' : ''}
-                    </button>
                     <div class="tools-sep"></div>
                     <button class="dropdown-item" id="btn-step3-export-runbook-pdf" type="button" role="menuitem" data-btn-name="Share · Export Host Runbook PDF">
                       <span>Export Host Runbook PDF</span>
@@ -21892,6 +21829,7 @@ document.getElementById('q').addEventListener('input',async e=>{
     }
 
     let _savedDocumentTitle = '';
+    let _savedPrintWorkshopSource = null;
     let _printCleanupTimer = null;
     let _openHostPopoverFn = null;
 
@@ -21903,6 +21841,11 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (_savedDocumentTitle) {
         document.title = _savedDocumentTitle;
         _savedDocumentTitle = '';
+      }
+      if (_savedPrintWorkshopSource !== null) {
+        state.workshopSource = _savedPrintWorkshopSource;
+        _savedPrintWorkshopSource = null;
+        renderAll();
       }
       if (_printCleanupTimer) {
         clearTimeout(_printCleanupTimer);
@@ -22422,7 +22365,6 @@ document.getElementById('q').addEventListener('input',async e=>{
       target: 'workshop', // 'workshop' | 'cheatbook' | 'feedback' | 'custom'
       expiresOn: getLocalIsoDate(0),
       exactDayOnly: false,
-      offlineNoExpiry: false,
       previewLocalAnyway: false,
       hostedBaseUrl: safeStorageGet(STORAGE_KEY_HOSTED_BASE_URL, '') || '',
       customUrl: '',
@@ -22479,112 +22421,6 @@ document.getElementById('q').addEventListener('input',async e=>{
 
     function buildCustomShareUrl() {
       return buildShareUrl(1);
-    }
-
-    function downloadCustomerStandaloneHtml({ forceCurated = false, expiresOn = '', validFrom = '', noExpiry = false } = {}) {
-      const effectiveSource = (forceCurated || importedCuratedWorkshop) ? 'curated' : state.workshopSource;
-      const passHash = (typeof state.hostPasscode === 'string' && state.hostPasscode.trim())
-        ? hashHostPasscode(state.hostPasscode)
-        : (typeof state.hostPassHash === 'string' ? state.hostPassHash.trim() : '');
-      const effExp = noExpiry ? '' : (isValidIsoDate(expiresOn) ? expiresOn : (qrUi.offlineNoExpiry ? '' : (qrUi.expiresOn || getLocalIsoDate(0))));
-      const effNbf = (!noExpiry && !qrUi.offlineNoExpiry && (isValidIsoDate(validFrom) || qrUi.exactDayOnly))
-        ? (isValidIsoDate(validFrom) ? validFrom : effExp)
-        : '';
-
-      const bakedObj = {
-        ...state,
-        workshopSource: effectiveSource,
-        admin: 0,
-        locked: true,
-        attendeeLocked: true,
-        trackLocked: effectiveSource === 'curated' || state.activeTab !== 'all',
-        presenterMode: false,
-        hostPasscode: '',
-        hostPassHash: passHash,
-        customGoal: '',
-        exp: effExp,
-        nbf: effNbf,
-        curatedWorkshop: importedCuratedWorkshop
-      };
-      delete bakedObj._bootNeedsPasscodePrompt;
-      delete bakedObj.linkExpiresOn;
-      delete bakedObj.linkValidFrom;
-
-      const safeJson = JSON.stringify(bakedObj).replace(/<\//g, '<\\/');
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('.modal-backdrop.open, .dropdown-pop.open, .os-picker-menu.open, .checkpoint-tab-panel.open').forEach(el => el.classList.remove('open'));
-      clone.querySelectorAll('.is-projector-backdrop').forEach(el => el.classList.remove('is-projector-backdrop'));
-      clone.querySelectorAll('.qr-modal-dialog.is-projector').forEach(el => el.classList.remove('is-projector'));
-      clone.querySelectorAll('.focus-target-arrive, .prompt-spotlight, .btn-copied, .is-listening, .is-done, .is-folded').forEach(el => el.classList.remove('focus-target-arrive', 'prompt-spotlight', 'btn-copied', 'is-listening', 'is-done', 'is-folded'));
-      clone.querySelectorAll('.tt-sent.tt-done, .tt-sent.tt-next').forEach(el => el.classList.remove('tt-done', 'tt-next'));
-      clone.querySelectorAll('.is-act-done').forEach(el => el.classList.remove('is-act-done'));
-      clone.querySelectorAll('button.action-num[data-point-label]').forEach(btn => {
-        btn.textContent = btn.getAttribute('data-point-label') || '';
-        btn.setAttribute('aria-pressed', 'false');
-      });
-      clone.querySelectorAll('.finale-input').forEach(inp => { inp.value = ''; inp.setAttribute('value', ''); });
-      clone.querySelectorAll('.finale-preset-chip.is-active').forEach(ch => ch.classList.remove('is-active'));
-      const cloneSpec = getFinaleSpec(state.activeTab, getCtx());
-      const cloneFinalePre = clone.querySelector('#prompt-FINALE');
-      if (cloneFinalePre) cloneFinalePre.textContent = cloneSpec.assemblePrompt({});
-      const cloneFinaleStatus = clone.querySelector('[data-finale-status]');
-      if (cloneFinaleStatus) {
-        cloneFinaleStatus.innerHTML = `<strong>0/${cloneSpec.fields.length}</strong> filled · Updates live`;
-      }
-      // Scrub dynamic Host & Designer DOM and sensitive form fields from attendee Offline HTML
-      ['wd-step2-inner', 'cw-output-head', 'cw-step-list', 'wd-proposal-pane', 'qr-svg-container'].forEach(id => {
-        const el = clone.querySelector(`#${id}`);
-        if (el) el.innerHTML = '';
-      });
-      ['f-hostpass', 'cw-goal', 'wd-json-input', 'gate-username', 'gate-password', 'qr-hosted-base-input', 'qr-custom-url-input'].forEach(id => {
-        const inp = clone.querySelector(`#${id}`);
-        if (inp) { inp.value = ''; inp.setAttribute('value', ''); if (inp.tagName === 'TEXTAREA') inp.textContent = ''; }
-      });
-      const cloneToast = clone.querySelector('#toast');
-      if (cloneToast) { cloneToast.classList.remove('show'); cloneToast.textContent = ''; }
-      const cloneHeader = clone.querySelector('#site-header');
-      if (cloneHeader) cloneHeader.classList.remove('is-pill-inspecting', 'is-pill-touch');
-      const cloneInspector = clone.querySelector('#navbar-pill-inspector');
-      if (cloneInspector) {
-        cloneInspector.innerHTML = '';
-        cloneInspector.setAttribute('aria-hidden', 'true');
-      }
-      const cloneTip = clone.querySelector('#g-tooltip');
-      if (cloneTip) { cloneTip.classList.remove('visible'); cloneTip.setAttribute('aria-hidden', 'true'); }
-      const cloneTalkTip = clone.querySelector('#talk-tooltip');
-      if (cloneTalkTip) {
-        cloneTalkTip.classList.remove('visible', 'is-pinned');
-        cloneTalkTip.setAttribute('aria-hidden', 'true');
-        const tb = cloneTalkTip.querySelector('#talk-tip-body');
-        if (tb) tb.innerHTML = '';
-      }
-      const cloneDock = clone.querySelector('#talk-prompter-dock');
-      if (cloneDock) {
-        cloneDock.classList.remove('open');
-        cloneDock.setAttribute('aria-hidden', 'true');
-        const db = cloneDock.querySelector('#talk-dock-body');
-        if (db) db.innerHTML = '';
-      }
-      const cloneBody = clone.querySelector('body');
-      if (cloneBody) {
-        cloneBody.classList.remove(
-          'is-admin', 'is-cheatbook-page', 'is-custom-page', 'modal-open',
-          'print-student', 'print-facilitator', 'print-cheatbook',
-          'print-custom', 'print-hide-talk', 'print-include-talk'
-        );
-        cloneBody.classList.add('is-auth-gated', 'is-locked', 'is-attendee-locked');
-        cloneBody.classList.toggle('show-host-tips', Boolean(state.showHostTipsToCandidates));
-        cloneBody.classList.toggle('hide-cheatbook', state.showCheatBook === false);
-      }
-      const bakedTag = clone.querySelector('#workshop-baked-state');
-      if (bakedTag) bakedTag.textContent = safeJson;
-      const slug = ((state.clientName || state.industry || 'custom')
-        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'antigravity');
-      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-      downloadFile(`${slug}-antigravity-guide.html`, html, 'text/html;charset=utf-8');
-      showToast(effExp
-        ? `Downloaded ${slug}-antigravity-guide.html (expires after ${formatReadableIsoDate(effExp)})`
-        : `Downloaded ${slug}-antigravity-guide.html`);
     }
 
     // Accessible Modal Lifecycle (Body Scroll Lock + Focus Trap + Opener Focus Restore)
@@ -22758,8 +22594,6 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       const showCuratedNotice = qrUi.target === 'workshop' && Boolean(importedCuratedWorkshop) && !isAttendee;
       if (curatedNotice) curatedNotice.classList.toggle('hidden', !showCuratedNotice);
-      const offNoExpChk = document.getElementById('qr-offline-no-expiry');
-      if (offNoExpChk) offNoExpChk.checked = Boolean(qrUi.offlineNoExpiry);
 
       // Build target URL & labels
       let targetUrl = '';
@@ -22832,7 +22666,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         qrUi.lastQrResult = res.ok ? res : null;
         if (!res.ok) {
           if (svgBox) {
-            svgBox.innerHTML = `<div style="width:248px;height:248px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;color:#b3261e;font-size:0.8rem;line-height:1.45;text-align:center;gap:6px"><strong>URL exceeds QR capacity (${res.byteLength} bytes)</strong><span>Use a shortlink in Custom Link or Download Offline HTML.</span></div>`;
+            svgBox.innerHTML = `<div style="width:248px;height:248px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;color:#b3261e;font-size:0.8rem;line-height:1.45;text-align:center;gap:6px"><strong>URL exceeds QR capacity (${res.byteLength} bytes)</strong><span>Use a shortlink in Custom Link or Export PDF.</span></div>`;
           }
           densityHtml = `<span class="qr-density-badge is-overflow">Too long (${res.byteLength} B)</span>`;
         } else {
@@ -22881,16 +22715,24 @@ document.getElementById('q').addEventListener('input',async e=>{
       const c = getCtx();
       const slugClient = (c.client || 'Antigravity').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'Antigravity';
       const isCheatbook = mode === 'cheatbook';
-      const printHostCustom = !isCheatbook && (
+      const isExplicitProposal = mode === 'proposal';
+      const wantTalk = mode === 'facilitator' || Boolean(includeTalkTrack);
+      const fromHostCustom = !isCheatbook && !isExplicitProposal && (
         target === 'custom' ||
         mode === 'custom' ||
-        (target === 'auto' && hostDesignerOpen && (mode === 'workshop-doc' || mode === 'facilitator'))
+        (target === 'auto' && hostDesignerOpen)
       );
-      const wantTalk = mode === 'facilitator' || Boolean(includeTalkTrack);
+
+      // Export PDF ALWAYS prints the exact webpage format (#page-candidate) unless explicitly printing the Proposal preview
+      if (fromHostCustom && state.workshopSource !== 'curated' && (importedCuratedWorkshop || getOrderedSelectedSkillIds().length > 0)) {
+        _savedPrintWorkshopSource = state.workshopSource;
+        state.workshopSource = 'curated';
+        renderAll();
+      }
 
       if (isCheatbook) {
         document.body.classList.add('print-cheatbook');
-      } else if (printHostCustom) {
+      } else if (isExplicitProposal) {
         document.body.classList.add('print-custom', wantTalk ? 'print-include-talk' : 'print-hide-talk');
       } else {
         document.body.classList.add(
@@ -22904,7 +22746,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         ? `${slugClient}-Antigravity-Cheat-Book`
         : `${slugClient}-Antigravity-${wantTalk ? 'Host-Runbook' : 'Workshop-Guide'}`;
 
-      showToast("Tip: Choose 'Save as PDF' in the print dialog to share as a document.");
+      showToast("Tip: Choose 'Save as PDF' (with Background graphics enabled) to export in exact webpage format.");
       // Never strip print classes after 1.5s while Print Preview is open — clean up on afterprint / focus / 60s safety net
       _printCleanupTimer = setTimeout(clearPrintBodyClasses, 60000);
       const onFocusCleanup = () => {
@@ -24652,7 +24494,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           copyText(link, copyStudentBtn);
           const expText = expIso === getLocalIsoDate(0) ? 'valid today only' : `expires after ${formatReadableIsoDate(expIso)}`;
           if (importedCuratedWorkshop !== null) {
-            showToast(`Attendee Link copied (${expText} · opens Live Draft from selected skills). For full AI-Curated JSON, use Offline HTML or PDF.`);
+            showToast(`Attendee Link copied (${expText} · opens Live Draft from selected skills). For full AI-Curated JSON, use Export PDF.`);
           } else {
             showToast(`Attendee Link copied (${expText})`);
           }
@@ -24664,12 +24506,6 @@ document.getElementById('q').addEventListener('input',async e=>{
           closeShareExportMenu();
           copyText(buildShareUrl(1), copyAdminBtn);
           showToast('Host Link copied');
-          return;
-        }
-
-        if (e.target.closest('#btn-download-html')) {
-          closeShareExportMenu();
-          downloadCustomerStandaloneHtml({ forceCurated: true });
           return;
         }
 
@@ -25160,7 +24996,7 @@ document.getElementById('q').addEventListener('input',async e=>{
 
         const printPropBtn = e.target.closest('[data-wd-print-proposal]');
         if (printPropBtn) {
-          triggerPrint('workshop-doc', { target: 'custom', includeTalkTrack: Boolean(wdUi.pdfIncludeTalkTrack) });
+          triggerPrint('proposal', { includeTalkTrack: Boolean(wdUi.pdfIncludeTalkTrack) });
           return;
         }
       });
@@ -25219,18 +25055,36 @@ document.getElementById('q').addEventListener('input',async e=>{
           const key = starterBtn.getAttribute('data-cb-starter');
           const file = key && STARTER_HTML_FILES[key];
           if (file) {
-            downloadFile(file.filename, file.html, 'text/html;charset=utf-8');
-            flashButtonState(starterBtn, { icon: 'check', text: 'Downloaded', duration: 1600 });
+            copyText(file.html, starterBtn);
+            showToast(`Copied starter code (${file.filename})`);
           }
           return;
         }
       });
 
       // Header & modal buttons
-      document.getElementById('btn-open-brd')?.addEventListener('click', () => openModal('modal-brd'));
-      document.getElementById('btn-open-kit')?.addEventListener('click', () => {
+      document.getElementById('btn-open-brd')?.addEventListener('click', e => openModal('modal-brd', e.currentTarget));
+      document.getElementById('btn-header-qr')?.addEventListener('click', e => {
         closeToolsMenu();
-        openModal('modal-kit');
+        closeOsPicker();
+        closeHostPopover();
+        closeShareExportMenu();
+        openQrModal({ defaultTarget: cheatBookOpen ? 'cheatbook' : 'workshop', triggerEl: e.currentTarget });
+      });
+      document.getElementById('btn-header-pdf')?.addEventListener('click', () => {
+        closeToolsMenu();
+        closeOsPicker();
+        closeHostPopover();
+        closeShareExportMenu();
+        if (cheatBookOpen) {
+          triggerPrint('cheatbook');
+        } else {
+          triggerPrint('workshop-doc', { target: 'auto', includeTalkTrack: Boolean(hostDesignerOpen && wdUi.pdfIncludeTalkTrack) });
+        }
+      });
+      document.getElementById('btn-open-kit')?.addEventListener('click', e => {
+        closeToolsMenu();
+        openModal('modal-kit', e.currentTarget);
       });
 
       document.getElementById('btn-teleprompter-dock')?.addEventListener('click', () => {
@@ -25341,10 +25195,6 @@ document.getElementById('q').addEventListener('input',async e=>{
         renderQrModal();
       });
 
-      document.getElementById('qr-offline-no-expiry')?.addEventListener('change', e => {
-        qrUi.offlineNoExpiry = Boolean(e.target.checked);
-      });
-
       function saveHostedBaseUrl() {
         const inp = document.getElementById('qr-hosted-base-input');
         const raw = inp ? inp.value.trim() : '';
@@ -25394,8 +25244,9 @@ document.getElementById('q').addEventListener('input',async e=>{
         renderQrModal();
       });
 
-      document.getElementById('btn-qr-download-offline')?.addEventListener('click', () => {
-        downloadCustomerStandaloneHtml({ forceCurated: true, noExpiry: Boolean(qrUi.offlineNoExpiry) });
+      document.getElementById('btn-qr-export-pdf')?.addEventListener('click', () => {
+        closeModalById('modal-qr');
+        triggerPrint('workshop-doc', { target: 'auto', includeTalkTrack: Boolean(hostDesignerOpen && wdUi.pdfIncludeTalkTrack) });
       });
 
       document.getElementById('btn-qr-copy-link')?.addEventListener('click', e => {
