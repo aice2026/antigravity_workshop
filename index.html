@@ -11220,7 +11220,7 @@
       return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
     }
 
-    const GATE_EXPECTED_DIGEST = hashSaltedDigest([65, 71, 89, 58, 65, 71, 89].map(c => String.fromCharCode(c)).join(''), 'agy-gate-v1');
+    const GATE_EXPECTED_DIGEST = hashSaltedDigest([103, 99, 108, 111, 117, 100, 58, 103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''), 'agy-gate-v1');
     const GATE_SESSION_TOKEN = hashSaltedDigest(GATE_EXPECTED_DIGEST, 'agy-session-v1');
 
     function verifyGateCredentials(user, pass) {
